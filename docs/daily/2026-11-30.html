@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-11-30</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-11-30</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天最值得上手的是“让 AI 落在已有工作流里”：视频剪辑能交给 Agent 起粗稿、图像超分与本地模型有清晰的模型卡和部署说明，密码库填充、安卓预装组件管理也有具体工具可查。但“有仓库或商店页面”只表示来源可核查，并不等于本期已经安装、做性能复测或审计安全性。安全与隐私方面，Character.AI 私聊数据拟议拍卖提醒我们：交给 AI 产品的敏感对话也可能进入破产交易争议，不能把拟出售写成已出售。
+
+本期从X List页面有界采样（覆盖不完整）：采到131条记录、37位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Scarlet：把口播粗剪交给 Agent，再逐刀审核</div>
+  <div class="section"><div class="section-label event">一句话</div><p>开源桌面剪辑器把语音、字幕和画面时间轴交给编码 Agent 处理，原素材保持不破坏式版本记录。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>导入访谈或录屏，连已有 Claude Code、Codex 或 Gemini，在指定片段要求“删掉卡壳和重复录制”，逐项检查 Needs review，最后输出 MP4 或给 Resolve/Final Cut/Premiere 的交接包。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/lxfater/status/2127060045804274095" target="_blank"><span class="handle">@lxfater</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Forward-Future/scarlet" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYTV1uqWQAAiJQi?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYTV1uqWQAAiJQi?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HXsMDDraIAA1gUk?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HXsMDDraIAA1gUk?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ sakuga-vfx：十二个动漫式反馈控件，给网页关键操作加动效</div>
+  <div class="section"><div class="section-label event">一句话</div><p>按钮、滑杆、切换开关、提示和进度条等控件以 Canvas 和 Web Component 绘制打击、烟雾和弹簧反馈。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先看画廊，再按 README 把单个组件 JS 放进站点并以自定义标签使用；也可用 shadcn CLI 拉取单个控件。适合游戏化落地页和演示原型，不宜把高强度动效覆盖所有表单。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127042762533183776" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/finktheartist/sakuga-vfx" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://sakuga-vfx.vercel.app/gallery/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2127042682564616193/img/-Z_B84nPkgeNnwI7.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2127042682564616193/img/-Z_B84nPkgeNnwI7.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ WardType：Bitwarden 密码库延伸到桌面软件登录框</div>
+  <div class="section"><div class="section-label event">一句话</div><p>第三方桌面伴侣通过官方 Bitwarden CLI 解锁保管库，用快捷键搜条目并模拟键盘输入到当前应用。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>Windows 10/11 或 macOS 15+ 用户先核对下载包、许可与所需辅助功能权限，再连接自己的 Bitwarden/Vaultwarden，在 VPN 客户端或数据库客户端的账号框里试用；填充前留意目标窗口匹配，敏感账号先用测试数据。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2127078512578158690" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://meta.appinn.net/t/topic/97242" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/baixi233/WardType" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://wardtype.com" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kandinsky ImageSR 2.0：一套权重把图片放大二倍或四倍</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方 Diffusers 模型卡给出同一 Transformer 权重支持 ×2/×4 的本地超分管线。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按模型卡安装兼容的 PyTorch 与 Diffusers 0.41+，从预训练模型加载管线，把一张测试图传给 upscale_factor=2 或 4；先对比边缘、文字和细节是否被“脑补”，再决定是否用于图片修复或电商素材。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2127178148689109172" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2126825350751719424/img/DRS92Q-t8gMVyXED.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2126825350751719424/img/DRS92Q-t8gMVyXED.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Verre 预览版：给 Inkling 2 Mini 换一种对话风格</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Moeru AI 发布 Verre-26B-A3B-Preview-1129，提供模型卡与量化/本地运行方向，面向多语聊天、创作和角色扮演。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>已有 llama.cpp 或 vLLM 环境的用户先读模型卡，再按官方示例加载对应权重或另选 GGUF；用自己常用的中文问题、创作和代码任务和原模型盲测，别仅凭官方展示的对话表格下结论。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2127141460021506415" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/moeru-ai/Verre-26B-A3B-Preview-1129" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://blog.moeru.ai/introducing-verre/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Strata 0.2.23：本地跑 Inkling-2-Mini，留意新旧版本性能反转</div>
+  <div class="section"><div class="section-label event">一句话</div><p>新 release 提供不同大小的模型文件和 DFlash 2 推测解码；既能在资源有限的机器上探索，也必须区分模型驻留与混合内存运行。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读 release 与 Appinn 的测试条件，再选择 SQ-10 等文件；已在用旧 SQ-20 的用户先保存原文件，不要覆盖。适合希望比较本地 Agent/聊天吞吐、模型内存占用的人。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2126957455573700749" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://appinn.com/strata-0-2-23/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Niko1221/Strata/releases/tag/v0.2.23" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYR4iPXWMAAgXp5?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYR4iPXWMAAgXp5?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ TelemetryCleaner：先看预装组件和权限，再决定是否卸载</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Android 工具通过 Shizuku（或 Root）查看运营商相关系统组件，并按用户空间尝试卸载及恢复。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>Android 10+ 用户先在测试机按 README 配好 Shizuku，只扫描包名、权限和机型对应支持情况；确有需要再逐项评估卸载，记录原状态，避免直接开启周期自动清理。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2126970042587795708" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://appinn.com/telemetrycleaner/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Eynnzerr/TelemetryCleaner" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYSD-5-WYAACai5?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYSD-5-WYAACai5?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Rewind for X：在浏览器本机找回刚刷走的帖子</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Chrome 商店说明可保留 Home 时间线里看到的最近三千条，按作者和文字查找，也可选择本地图中文字识别。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>核对商店页权限后安装扩展，在 Home 滚动时由扩展记录，再从工具栏或快捷键打开抽屉搜索；适合找刚看过但刷新消失的教程或链接。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/yetone/status/2126995150761292220" target="_blank"><span class="handle">@yetone</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://chromewebstore.google.com/detail/rewind-for-x/ejigodeghgpnkcicikcfmhiedgdecdal" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HWrfQW5bMAAUNBu?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HWrfQW5bMAAUNBu?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Character.AI 私聊记录拟议拍卖遭多州检察长反对</div>
+  <div class="section"><div class="section-label event">事件</div><p>康涅狄格州总检察长 11 月24日声明称，多州检察长要求破产法院拒绝一项拟于12月1日拍卖的平台资产交易；提案涉及超过2100万个美国账号的私聊，其中逾210万个账号注册者为未成年人。买方的数据保护义务是争议焦点。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>用户和企业不能默认聊天记录永远只受最初产品的隐私承诺约束；对敏感对话应提前评估导出、删除与供应商退出机制。但法院是否批准、交易是否完成尚未获本期证实，不能写作“已经卖出”。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2127031545051619390" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://portal.ct.gov/ag/press-releases/2026-press-releases/attorney-general-tong-challenges-plan-to-auction-off-character-ai-private-chats" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYS76DjaUAAzJxu?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYS76DjaUAAzJxu?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>codeany 的远端 Agent SSH 导入：开发者自称已添加连接和工作区切换；尚无已核正式权限说明及可复现安装入口，证据待补，尤其别先给生产服务器授权 <a href="https://x.com/idoubicc/status/2127037801099358406" target="_blank">→</a></li>
+    <li>R3 Code 的常驻 Bot：转述称有 Hatch Bot、Routines 和独立 Memory，但仓库地址尚未核定、一次候选地址返回404；现在仅作项目线索，不能认定已可安装或验证许可 <a href="https://x.com/lxfater/status/2126966704190177760" target="_blank">→</a></li>
+    <li>MeMo 的“可询问记忆模型”：转述区分了推理时不查向量库与语料外部知识；原论文、实现、评测尚待核，绝非“RAG 已死”的证据 <a href="https://x.com/shao__meng/status/2127190859829645389" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>2048、黎曼猜想和模型蓄意削弱等重大断言保留待核，未写成事实。</li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
