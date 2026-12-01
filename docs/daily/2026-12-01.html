@@ -59,6 +59,9 @@
   .nav .brand { font-size: 16px; font-weight: 700; }
   .nav .brand a { color: var(--text); }
   .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+/* Local preview only: line wrap for mobile and separate thesis paragraphs. */
+.topic .section a { overflow-wrap: anywhere; }
+.main-thesis p { white-space: pre-line; }
 </style>
 </head>
 <body>
@@ -70,15 +73,51 @@
   <div class="date">2026-12-01</div>
   <div class="main-thesis">
     <div class="label">🔥 今日主线</div>
-    <p>今天的变化不只是“又多了一个模型”：Cursor 正式并入 Grok Build 品牌，编码代理的桌面、终端与云端协作成为同一个产品线；Google Cloud 则把有明确教师/学生模型范围的蒸馏微调写入文档。落地层面，图文视频统一检索、跨网络真机调试、安全代理的审计闸门和设计参考接入编码代理，都有可读的项目入口。以下“已核实”指读过来源，不等于我们安装、做了性能复测或安全审计。不要把模型/厂商宣传中的速度和能力扩展成无条件保证。
+    <p>今天要分开验证两件事：代理离开桌面后究竟在哪里干活，以及小模型在你的任务上究竟省不省钱。TRAE 的「云端电脑」可以脱离本机继续；Grok Build TUI 的手机远控则说得很清楚，命令、文件改动和测试仍在原机器上跑。[3][6] 两种能力都叫「远程」，但关机后的结果不同。Clipstral 和 Google Cloud 蒸馏也不能按一个标准评估：前者是找素材，后者才是用教师答案改善学生的推理。[1][2]
+
+优先级一｜如果团队正在用 Cursor，先查 Slack、GitHub 等触发模板里的 @Cursor，12 月 7 日起按公告验证 @Build；现有 agent 命令先做回归，不跟着品牌批量改名。[3] 优先级二｜有中文图像或短视频库，先拿 Clipstral 和现有模型做同料对照，别急着重建索引。[1] 优先级三｜只有手上有一组教师确实答得更好的多步任务，才为蒸馏开预算；没有这个差距，先不训练。[2] 需要离开工位继续开发的人，则先按任务需要的运行位置，在 TRAE 云端和 RoamRun 真机桥接之间选，而不是把两者当成同类替代品。[4][6]
+
+以下是文档证据与建议试法，不是本期实测；未安装项目、未跑模型或云任务。文中编号对应文末来源索引，原帖和补证也在各卡。安全治理条目 ARTEX 列入「行业动态」，只讨论治理与纯离线审批演练。关注清单不另列：Anthropic 预训练延期、量子算法冲击 ML-KEM、Qwen4-Max 速度与价格等线索未取得足够证据，不写成已发生的事。
 
 本期采集覆盖不完整。本期从X List页面有界采样：采到117条记录、34位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
   </div>
 </div>
 <div class="topic">
-  <div class="topic-title">🛠️ Google Cloud 蒸馏微调：让大模型给小模型生成训练答案</div>
-  <div class="section"><div class="section-label event">一句话</div><p>Google Cloud 文档展示用指定教师模型生成答案，再微调 Qwen3 等较小学生模型的托管流程，与防止他人窃取推理轨迹的“对抗性蒸馏”不是一回事。</p></div>
-  <div class="section"><div class="section-label analysis">怎么玩</div><p>先在有账单的 Cloud 项目确认模型和区域、准备领域内多步推理训练集，按官方 distillation fine-tuning 流程设置教师和学生，再用保留的测试题比较前后正确率；文档列 GLM 5.2 MaaS 为教师，Qwen3 4B/8B/14B/32B 等为学生。</p></div>
+  <div class="topic-title">🛠️ Clipstral：先测中文镜头检索，别拿它替换 OCR</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Mistral 的 1.24B 开权重双编码器把自然图像、短视频和多语文本放进同一个 1024 维向量空间，适合让文字去找画面，也能反过来用画面找相似素材。[1]</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" target="_blank">https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B ↗</a></p>
+    <p><a href="https://github.com/mistralai/mistral-multimodal-embed" target="_blank">https://github.com/mistralai/mistral-multimodal-embed ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读模型卡和仓库示例，用非敏感素材看一次文搜图或视频；自用前审查并固定模型代码版本，官方示例会加载自定义代码。小试只取 40 段授权短片，同样切段、各取 16 帧，准备 20 条有人标注正确镜头的中文查询，混入构图相近但动作不同的干扰片。与现有模型或 Qwen3-VL-Embedding-2B 共用候选库，各用文档推荐的预处理；在同一台机器记录首条命中率 R@1 和查询延迟 P95。过关线先写好：比现有方案多找对至少 2 条，且 P95 不变差，再考虑扩大样本；否则保留原索引。这个门槛是试验建议，不是官方承诺。[1]</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方同一零样本协议下，Clipstral 图像/视频检索 R@1 为 80.2/64.0，Qwen3-VL-Embedding-2B 是 77.5/61.9，但 8B 的 82.7/66.2 仍更高。表中是双向检索平均、每个数据集取各模型最佳分辨率和变换，不等于固定配置下的中文文搜视频成绩。官方训练短片约一分钟以内，训练和评估用 16 帧；长片先切镜，短暂出现的物体可能采不到。模型卡明确不覆盖文档、密集 OCR 和代码；macOS 示例默认 CPU，也别拿官方 GPU 口径预估自己机器的吞吐。[1]</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>宣传片素材库里，用「人物在雨夜撑红伞过街」一类中文句子找候选镜头；先按镜头建立索引，再回原片复核动作和时间点。</li>
+    <li>给同一批横版、竖版素材做相似镜头筛选，保留人工确认；要找字幕里的准确人名、票据号或 PDF 段落，继续走 OCR／文档检索。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127437157430411738" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/mistralai/mistral-multimodal-embed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://mistral.ai/news/mistral-multimodal-embed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Google Cloud 蒸馏微调：先证明老师值得请，再付训练费</div>
+  <div class="section"><div class="section-label event">一句话</div><p>托管流程用指定教师生成训练答案，再微调较小的学生；文档列的教师是 GLM 5.2 MaaS，学生含 Qwen3 4B/8B/14B/32B 与部分 Gemma 3，不是任意模型组合。[2]</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning" target="_blank">https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>拿无客户资料、答案可人工核对的内部报价或库存规则题，按题型拆开训练集和不用于训练的 40 道盲测题。先用同一套评分规则对比教师与未调优学生：不仅看最终数值，还看折扣顺序、单位换算等关键步骤。建议门槛是教师至少多答对 6 题，否则不建调优任务。过了才核对项目账单、区域和教师配额，按官方流程做小规模训练；在原盲测题上，建议学生至少补回 3 道，关键规则无新增错误，按预期请求量估算的推理节省又能覆盖教师生成与训练成本，才继续；不要用盲测答错的题反复调到过线。[2]</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方明确把收益场景限定在教师显著领先的多步推理，短答案检索或师生差距小的任务收益有限。托管流程减少的是接线工作，不是评估与计费责任：教师调用和训练分别计费，教师配额也与训练任务配额分开，还要计入存储和预测；对区域有硬约束就不要默认用自动选区的 global。[2]</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>把稳定的阶梯计价、折扣叠加或库存补货规则交给轻量学生处理，保留异常样本和人工回退。</li>
+    <li>若任务只是在文档中找现行条款和原文出处，优先检索；文档改版频繁、教师又不占优势时，蒸馏只会增加更新和回归成本。</li>
+  </ul></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
@@ -86,67 +125,43 @@
       <a class="source-link" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
     </div>
   </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYaZ5R1XIAAdaHB?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYaZ5R1XIAAdaHB?format=jpg&amp;name=medium" loading="lazy" /></a>
-    <a href="https://pbs.twimg.com/media/HYP4MBuWYAEiCBl?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYP4MBuWYAEiCBl?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
 </div>
 
 <div class="topic">
-  <div class="topic-title">🛠️ Clipstral：同一向量空间查图片、短视频与多语文字</div>
-  <div class="section"><div class="section-label event">一句话</div><p>Mistral 的约 1.24B 参数开权重模型把图、视频和多语文本映射到 1024 维，用于跨模态检索、零样本分类和素材去重。</p></div>
-  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读模型卡和 GitHub 示例，在示例库运行 `uv sync`、`uv run python app.py` 看文搜图/视频；再以自己的短视频片段和中文查询建小型检索集，与现有嵌入模型在召回和延迟上同题对照。</p></div>
-  <div class="sources">
-    <div class="label">原文链接</div>
-    <div class="source-links">
-      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127437157430411738" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
-      <a class="source-link" href="https://mistral.ai/news/mistral-multimodal-embed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
-      <a class="source-link" href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
-      <a class="source-link" href="https://github.com/mistralai/mistral-multimodal-embed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
-    </div>
+  <div class="topic-title">🛠️ RoamRun：把跨 Wi-Fi 真机调试和设备控制分开</div>
+  <div class="section"><div class="section-label event">一句话</div><p>RoamRun 让已配对的 Xcode 通过 Tailscale 访问另一张网的 iPhone 或 iPad；构建仍在 Mac 上完成，不会把 iPhone 变成构建机。[4]</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/mh-mobile/RoamRun" target="_blank">https://github.com/mh-mobile/RoamRun ↗</a></p>
+    <p><a href="https://weekly.tw93.fun/posts/292" target="_blank">https://weekly.tw93.fun/posts/292 ↗</a></p>
   </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYYs0F5bgAEWqYi?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYYs0F5bgAEWqYi?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
-</div>
-
-<div class="topic">
-  <div class="topic-title">🛠️ ARTEX：给自动渗透测试代理装上审批和预算刹车</div>
-  <div class="section"><div class="section-label event">一句话</div><p>公开的英文维护分支展示规划代理拆目标、工作代理调用工具、双图谱记录资产和探索过程，并把请求证据关联至发现。</p></div>
-  <div class="section"><div class="section-label analysis">怎么玩</div><p>只在自己的隔离实验环境或明示授权的范围，按仓库 Docker Compose 文档启动并配置模型，先设范围、审批规则、回合/Token 预算及请求速率，再查看所记录请求/响应与复测结论；不要让它扫描未授权站点。</p></div>
-  <div class="sources">
-    <div class="label">原文链接</div>
-    <div class="source-links">
-      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127427347888607606" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
-      <a class="source-link" href="https://github.com/BaaRai/ARTEX" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
-    </div>
-  </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYYjwf2awAA0Rn0?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYYjwf2awAA0Rn0?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
-</div>
-
-<div class="topic">
-  <div class="topic-title">🛠️ RoamRun：让编码代理跨网络连接 iOS 真机</div>
-  <div class="section"><div class="section-label event">一句话</div><p>用 Tailscale 桥接 Mac 上 Xcode 与另一网络的 iPhone/iPad，使远程构建、安装、调试可通过命令或代理继续进行。</p></div>
-  <div class="section"><div class="section-label analysis">怎么玩</div><p>Apple Silicon Mac 装 Xcode、设备和 Mac 加入同一 Tailnet，按项目 README 配对设备并执行 `brew install --cask mh-mobile/tap/roamrun`；先试 `roamrun doctor`、`roamrun up`，确认 Xcode 正常看到设备后再按需 `roamrun init` 配置编码代理。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>用自己的 Apple Silicon Mac 和测试设备，按 README 在近场完成 Xcode 配对，再让两端接入同一个 tailnet。先在同网用一个只显示「构建 A」的小项目确认基线；之后把手机切到另一条有网 Wi-Fi，等状态变为 Ready for Xcode，再装显示「构建 B」的新版本。过关不是看见设备名，而是手机确实打开 B、Xcode 断点能停住；换网后重连再做一次。若仍失败，用 README 的诊断入口先区分配对与网络，首轮不接入编码代理，也不开读屏或点屏。[4]</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>对写 iOS 的人，省掉的是「测试机要在同一张网」的限制，不是对 Xcode、签名和供电的依赖。README 将普通调试门槛写为 iOS 17.4+ 和与设备兼容的 Xcode；单靠蜂窝网络不能发起桥接，两端休眠可能中断。读屏/点屏则是更高权限的另一功能，需要 iOS 27+，并可能把画面带入托管代理会话，不能和构建调试一起默认启用。[4]</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>出差时让家中 Mac 构建一版自有测试 App，在手边 iPhone 真机看深色模式或键盘遮挡，断点由自己确认。</li>
+    <li>只是让外部同事点开预览，或者 Mac 必须长时间离线，优先考虑现有分发流程；跨网桥接不解决二进制分发与无人值守。</li>
+  </ul></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
       <a class="source-link" href="https://x.com/HiTw93/status/2127386676809056422" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
-      <a class="source-link" href="https://weekly.tw93.fun/posts/292" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
       <a class="source-link" href="https://github.com/mh-mobile/RoamRun" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://weekly.tw93.fun/posts/292" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
     </div>
-  </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYX-5kZbQAA_33y?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYX-5kZbQAA_33y?format=jpg&amp;name=medium" loading="lazy" /></a>
   </div>
 </div>
 
 <div class="topic">
-  <div class="topic-title">🛠️ 乔木 UI 学习 Antigravity 插件：把设计样例交给编码代理</div>
-  <div class="section"><div class="section-label event">一句话</div><p>将设计图库、双语组件词典和视觉风格图鉴放入 Antigravity 侧边栏，复制参考与复刻提示词给 Agent，不必跨应用整理需求。</p></div>
-  <div class="section"><div class="section-label analysis">怎么玩</div><p>已有 Node.js 22+ 和 `agy` 的用户按 README 使用 `agy plugin install` 加下方仓库 URL 安装；在侧栏选择一个 SaaS 仪表盘参考，先让 Agent 输出组件结构与色彩约束，再生成页面并人工比对布局。v0.1.1 发布说明还修了沙盒 iframe 复制的回退路径。</p></div>
+  <div class="topic-title">🛠️ 乔木 UI 学习 Antigravity 插件：先提炼设计约束，不要直接叫代理复刻</div>
+  <div class="section"><div class="section-label event">一句话</div><p>它把设计图库、双语组件词典和视觉风格样例放在 Antigravity 侧栏，使参考能进入编码代理的上下文。[5]</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank">https://github.com/joeseesun/qiaomu-ui-learn-agy ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>已有 Node.js 22+ 和 agy 的读者，可按 README 从仓库入口装到用于原型的环境；先选一个参考，用 v0.1.1 的复制入口传一条不含私有素材的提示词，再要求 Agent 只列布局规则。用同一测试项目、相同数据做两个草案：A 只用文字描述，B 再加参考提炼出的约束。对照桌面三列、窄屏折叠、键盘焦点可见三项；复制的文本完整、B 三项全过且比 A 少一次返工，才把它纳入流程。只提炼布局、层级和交互，不把图库图像或承载品牌识别的素材打包进项目。[5][10]</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>价值在「看到了什么」能变成代理可执行、你能验收的规则，不在图库数大。v0.1.1 发布说明确实修复了沙盒 iframe 的复制回退，但并不保证每一端都复制成功，所以应先检查剪贴板内容。第三方声明写明图库是 Kombai 公开元数据的衍生索引，缩略图按需取用，权利仍归原持有人；MIT 插件许可并不授予这些素材的版权。[9][10]</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>给 SaaS 仪表盘交一份结构明确的首稿：顶部摘要、数据表空态、窄屏和键盘规则先定，再让 Agent 写组件。</li>
+    <li>用组件词典对齐中英术语和交互描述；已有定型设计系统、或素材必须离线和可再分发的项目，优先用自有组件与授权参考。</li>
+  </ul></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
@@ -157,15 +172,20 @@
       <a class="source-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/releases/tag/v0.1.1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
     </div>
   </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYWy7ufacAA7a8R?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYWy7ufacAA7a8R?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
 </div>
 
 <div class="topic">
-  <div class="topic-title">🛠️ TRAE 宝 2.0：手机交办编码任务，云端继续执行</div>
-  <div class="section"><div class="section-label event">一句话</div><p>TRAE 官方说明手机端可查看开发任务与产物、补充要求；交给云电脑执行的工作在本地电脑关闭后仍可继续，定时结果可回传。</p></div>
-  <div class="section"><div class="section-label analysis">怎么玩</div><p>在 TRAE 更新并进入个人助理，先用低敏感度测试项目试手机同账号派活和云端产物检查，再明确哪些任务需要操作本地电脑，确认代码仓库、凭据和通知权限后才接入正式项目。</p></div>
+  <div class="topic-title">🛠️ TRAE 宝 2.0：用一次断开本机的试验分清云端和远控</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方称，同账号手机可交办和看产物，选在云端电脑运行的任务能在本机关机后继续；需要操作本机的任务仍要求它在线。[6]</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://mp.weixin.qq.com/s/1KCZDmzgr3lZxQby44xYiQ" target="_blank">https://mp.weixin.qq.com/s/1KCZDmzgr3lZxQby44xYiQ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>更新后先确认账号确实已开通移动端。用不含密钥、无生产权限的测试仓库，只交给云端执行一个任务：给示例 CSV 加一条缺列检查，交付小改动和测试输出。看到开始执行后再关闭自己的测试 Mac，等手机看到进度后补一句「空文件也报错」。过关线是机器离线时仍有新进度、云端产物含两项改动和对应测试结果、手机端能查看；回到电脑自己审差异，不自动合并。没有开通、看不到产物或无法区分执行位置，就先不接真仓库。[6]</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>移动端的价值是把「我能看进度」变成「任务在我不在时还能交付可审的产物」。官方明确移动端分批开放，定时结果能回传，会员限免上限 500 轮只是该公告口径，不能据此做长期成本预算。出于凭据、设备或内网限制必须在本地做的工作，不要误交给云电脑；若需要的是手边 iPhone 的硬件验证，也不是这类云任务能替代的。[6]</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>通勤时补充公开样例项目的边界条件，回来只看改动和测试，不把「任务完成」提示当验收。</li>
+    <li>让无生产写权限的周期性作业汇报文档链接检查结果；若通知收不到，先查回传，而不是把执行状态也判成失败。</li>
+  </ul></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
@@ -173,15 +193,13 @@
       <a class="source-link" href="https://mp.weixin.qq.com/s/1KCZDmzgr3lZxQby44xYiQ" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
     </div>
   </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYWtztzbcAA4P4Y?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYWtztzbcAA4P4Y?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
 </div>
 
 <div class="topic">
-  <div class="topic-title">📡 Cursor 正式统一为 Grok Build：桌面和终端同一品牌</div>
-  <div class="section"><div class="section-label event">事件</div><p>Cursor 官方论坛链接至 Grok 公告，说明 Cursor 成为 Grok Build 桌面应用，终端采用原有代理 harness 与第三方模型，新 Agents Window 开放公测；官方自述窗口响应提升 3 倍，部分用户仍需等待推广。</p></div>
-  <div class="section"><div class="section-label impact">影响评估</div><p>团队应先核对旧项目会话、CLI 和集成路径；官方表示 `agent` 命令现有自动化保持可用，部分集成将从12月7日起使用 `@Build` 替换 `@Cursor`。原帖“3—10倍”并无与公告一致的测试口径，不能视为实测；具体迁移应按官方说明验证。</p></div>
+  <div class="topic-title">📡 Cursor 统一为 Grok Build：12 月 7 日先核对消息触发，不急着改 CLI</div>
+  <div class="section"><div class="section-label event">事件</div><p>Cursor 官方论坛指向 Grok 公告，Cursor 变成 Grok Build 桌面应用，终端 TUI 接入 Cursor 的代理运行框架并支持第三方模型，新 Agents Window 开放公测、将逐步推广。[3][12]</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>要拆开品牌、集成入口和应用响应三件事。公告说从 12 月 7 日起在 Slack、GitHub、Linear、Jira 等用 @Build 代替 @Cursor，同时说 CLI/API 里调用 agent 的自动化照旧。官方「3 倍」说的是 Agents Window 响应，不是生成代码、完成任务或测试的耗时；原帖「3—10 倍」不采用。[3]</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>有团队自动化的读者应列出旧提及模板和 agent 调用各一份。换日前后在非生产项目验证「提及触发一次、正确回帖且现有 CLI 不回归」，有问题再按入口分开处理，不一次性重写脚本。没用消息集成的人可等公测覆盖，先对照旧会话与团队权限的连续性，不因更名安排全组迁移。[3]</p></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
@@ -190,16 +208,13 @@
       <a class="source-link" href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
     </div>
   </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYaZ95RacAAlseE?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYaZ95RacAAlseE?format=jpg&amp;name=medium" loading="lazy" /></a>
-    <a href="https://pbs.twimg.com/media/HXtHTdLaIAEEko5?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HXtHTdLaIAEEko5?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
 </div>
 
 <div class="topic">
-  <div class="topic-title">📡 AsmEvo：让代理在编译后 AMD GPU 汇编中寻找优化</div>
-  <div class="section"><div class="section-label event">事件</div><p>AMD 与南科大论文介绍从已编译 AMDGPU code object 恢复汇编、保持 ABI 重建并用原二进制做差分验证的流程；在 MI308X 的 30 个所选 KernelBench 算子中改善 29 个，几何平均 1.35 倍、最大 3.88 倍。</p></div>
-  <div class="section"><div class="section-label impact">影响评估</div><p>当部署算子没有可编辑源码时，后编译优化提供另一条路线，但“最高3.88倍”只属论文特定算子的峰值，不是每个 GPU 工作负载的普遍收益。论文结果尚待独立复现，不能当作可直接替换生产算子的通用工具。</p></div>
+  <div class="topic-title">📡 AsmEvo：真正值得看的是正确性闸门，不是 3.88 倍峰值</div>
+  <div class="section"><div class="section-label event">事件</div><p>AMD 与南科大论文研究无可编辑源码时的 AMDGPU 算子优化：从已编译对象恢复汇编，保留调用 ABI，以原二进制在相同输入和启动条件下做差分，再计时。MI308X 上选定的 30 个 KernelBench 算子里 29 个改善，几何平均 1.35 倍、峰值 3.88 倍；MI300X 论文所测的 AITer 与 vLLM/SGLang Triton 组几何平均分别只有 1.09 倍和 1.18 倍。[7]</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>更接近部署环境的两组数字比峰值更适合做预算，且都是算子，不是端到端服务吞吐。差分验证能拦住已测输入上的错误，不能为所有张量形状、精度和硬件组合兜底。[7]</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>只在 AMD 热点算子确实拖慢服务、又没有可编辑源码时值得跟进。下一份有用证据应包括真实输入组合上的正确性、服务级 P95 或吞吐，以及回滚成本；如果耗时主要在队列或内存搬运，不要按论文峰值安排容量，也别直接替换生产二进制。</p></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
@@ -208,15 +223,13 @@
       <a class="source-link" href="https://arxiv.org/html/2608.20711v1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
     </div>
   </div>
-  <div class="tweet-images">
-    <a href="https://pbs.twimg.com/media/HYY45FdWsAAdQNM?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYY45FdWsAAdQNM?format=jpg&amp;name=medium" loading="lazy" /></a>
-  </div>
 </div>
 
 <div class="topic">
-  <div class="topic-title">📡 Gemini Notebook 的可编程接口：先区分企业版与个人版</div>
-  <div class="section"><div class="section-label event">事件</div><p>Google Cloud 的 Gemini Notebook for business 文档提供管理笔记本的 REST API，可创建、获取与共享；需项目、许可、IAM 权限及用户身份令牌。第三方已有非官方 Python 库和 MCP 集成，但不等于 Google 发布了个人版公共 API 或官方 MCP。</p></div>
-  <div class="section"><div class="section-label impact">影响评估</div><p>企业资料自动导入先走有明确许可的官方文档；个人账户若尝试社区非公开接口，可能需要复用会话、服务随时变动，敏感笔记不宜交给未经审查的连接器。本期核的是企业接口与第三方风险，原帖笼统“开放API和配套MCP”的表述必须收窄。</p></div>
+  <div class="topic-title">📡 Gemini Notebook：企业管理 API 有文档，个人版和官方 MCP 不能类推</div>
+  <div class="section"><div class="section-label event">事件</div><p>Google Cloud 文档列出 Gemini Notebook for business 的 REST 笔记本管理接口，可创建、读取、共享；这些方法要求有有效企业许可证的已认证用户，并涉及项目与 IAM 角色。[8]</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>「能管笔记本」不等于个人版开放公共 API，也不等于官方 MCP 已发布。现有第三方说明指出一些社区连接器操作登录浏览器或复用账户会话，这比经明确授权的企业接口多了一层信任与维护风险。[8][11]</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>已有企业许可的团队，先让管理员在测试笔记本核对谁能创建、谁能读以及外部共享能否被预期地限制，范围对了才评估导入。个人账户若只想把摘要交给别的助手，先用手动导出，不把公司资料和已登录的账户会话交给未审查的连接器。</p></div>
   <div class="sources">
     <div class="label">原文链接</div>
     <div class="source-links">
@@ -227,19 +240,47 @@
   </div>
 </div>
 
+<div class="topic">
+  <div class="topic-title">📡 ARTEX：自动化安全工具能否被审计，比功能清单重要</div>
+  <div class="section"><div class="section-label event">事件</div><p>本期原帖与公开维护分支的文档描述了人工审批、范围和预算约束及活动留痕；原上游不再公开，所见为延续分支。以上是文件里的设计声明，不是独立安全审计或对约束实际生效的验证。[13]</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>审批按钮不等于有权限边界，写了日志也不等于事后能追责。此类项目首先应作为治理议题：谁批准了什么、记录是否可核对、超出授权是否必须重新审批；没证据就留待验证。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>安全团队可纯离线拿纸面审批单和合成审计日志做桌面演练，只查审批、责任人、时间顺序及记录完整性：任选一条记录应能回溯到审批编号，并能辨认缺号的异常记录；缺链就记录为未通过，不推进工具接入。不运行代理，不接触任何目标或漏洞证据。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127427347888607606" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/BaaRai/ARTEX" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
 <div class="opportunities">
   <h2>🌱 刚露头/早期信号</h2>
   <ul class="opp-list">
-    <li>Seed Audio 1.5 的视频配声线索：原帖称可按画面生成对白、音效和音乐，单次6分钟、多角色参考；已读第三方介绍页称该模型在其平台“即将上线”，示例还由其他模型制作。未读到可直接使用的官方入口或独立效果验证，现不列为可上手 <a href="https://x.com/xiaohu/status/2127431043032707225" target="_blank">→</a></li>
+    <li>Seed Audio 1.5 视频配声：原帖称可按画面生成对白、音效和音乐，单次最长六分钟且支持多角色参考；既有核验只找到第三方待上线页面，其示例并非该模型的可复核产物。[14] 先等官方可用入口和注明此版本的同片段样例，再看角色声音能否跨镜保持一致、对白与音效能否独立修订；目前不据此替换配音流程。 <a href="https://x.com/xiaohu/status/2127431043032707225" target="_blank">→</a></li>
   </ul>
 </div>
 
-<div class="watchlist">
-  <h2>🎯 值得关注</h2>
-  <ul class="watch-list">
-    <li>KEM、Qwen4-Max 速度与价格等说法尚缺足够可读的原始证据，保持待核，不写成事实。</li>
+
+<section class="opportunities" id="source-index" aria-labelledby="source-index-title">
+  <h2 id="source-index-title">来源索引</h2>
+  <ul class="opp-list">
+    <li><a class="topic-link" href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B">[1] https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B</a></li>
+    <li><a class="topic-link" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning">[2] https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning</a></li>
+    <li><a class="topic-link" href="https://grok.com/news/cursor-is-now-grok-build">[3] https://grok.com/news/cursor-is-now-grok-build</a></li>
+    <li><a class="topic-link" href="https://github.com/mh-mobile/RoamRun">[4] https://github.com/mh-mobile/RoamRun</a></li>
+    <li><a class="topic-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/main/README.md">[5] https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/main/README.md</a></li>
+    <li><a class="topic-link" href="https://mp.weixin.qq.com/s/1KCZDmzgr3lZxQby44xYiQ">[6] https://mp.weixin.qq.com/s/1KCZDmzgr3lZxQby44xYiQ</a></li>
+    <li><a class="topic-link" href="https://arxiv.org/html/2608.20711v1">[7] https://arxiv.org/html/2608.20711v1</a></li>
+    <li><a class="topic-link" href="https://cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks">[8] https://cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks</a></li>
+    <li><a class="topic-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/main/THIRD_PARTY_NOTICES.md">[9] https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/main/THIRD_PARTY_NOTICES.md</a></li>
+    <li><a class="topic-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/releases/tag/v0.1.1">[10] https://github.com/joeseesun/qiaomu-ui-learn-agy/releases/tag/v0.1.1</a></li>
+    <li><a class="topic-link" href="https://www.notebooktools.com/blog/notebooklm-mcp">[11] https://www.notebooktools.com/blog/notebooklm-mcp</a></li>
+    <li><a class="topic-link" href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">[12] https://forum.cursor.com/t/cursor-is-now-grok-build/179623</a></li>
+    <li><a class="topic-link" href="https://x.com/Gorden_Sun/status/2127427347888607606">[13] https://x.com/Gorden_Sun/status/2127427347888607606</a></li>
+    <li><a class="topic-link" href="https://x.com/xiaohu/status/2127431043032707225">[14] https://x.com/xiaohu/status/2127431043032707225</a></li>
   </ul>
-</div>
+</section>
 
 <div class="footer">
   由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
