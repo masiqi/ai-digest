@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-01</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-01</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天的变化不只是“又多了一个模型”：Cursor 正式并入 Grok Build 品牌，编码代理的桌面、终端与云端协作成为同一个产品线；Google Cloud 则把有明确教师/学生模型范围的蒸馏微调写入文档。落地层面，图文视频统一检索、跨网络真机调试、安全代理的审计闸门和设计参考接入编码代理，都有可读的项目入口。以下“已核实”指读过来源，不等于我们安装、做了性能复测或安全审计。不要把模型/厂商宣传中的速度和能力扩展成无条件保证。
+
+本期采集覆盖不完整。本期从X List页面有界采样：采到117条记录、34位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Google Cloud 蒸馏微调：让大模型给小模型生成训练答案</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Google Cloud 文档展示用指定教师模型生成答案，再微调 Qwen3 等较小学生模型的托管流程，与防止他人窃取推理轨迹的“对抗性蒸馏”不是一回事。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先在有账单的 Cloud 项目确认模型和区域、准备领域内多步推理训练集，按官方 distillation fine-tuning 流程设置教师和学生，再用保留的测试题比较前后正确率；文档列 GLM 5.2 MaaS 为教师，Qwen3 4B/8B/14B/32B 等为学生。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/lxfater/status/2127557086468788597" target="_blank"><span class="handle">@lxfater</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYaZ5R1XIAAdaHB?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYaZ5R1XIAAdaHB?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYP4MBuWYAEiCBl?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYP4MBuWYAEiCBl?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Clipstral：同一向量空间查图片、短视频与多语文字</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Mistral 的约 1.24B 参数开权重模型把图、视频和多语文本映射到 1024 维，用于跨模态检索、零样本分类和素材去重。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读模型卡和 GitHub 示例，在示例库运行 `uv sync`、`uv run python app.py` 看文搜图/视频；再以自己的短视频片段和中文查询建小型检索集，与现有嵌入模型在召回和延迟上同题对照。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127437157430411738" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://mistral.ai/news/mistral-multimodal-embed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/mistralai/mistral-multimodal-embed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYYs0F5bgAEWqYi?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYYs0F5bgAEWqYi?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ ARTEX：给自动渗透测试代理装上审批和预算刹车</div>
+  <div class="section"><div class="section-label event">一句话</div><p>公开的英文维护分支展示规划代理拆目标、工作代理调用工具、双图谱记录资产和探索过程，并把请求证据关联至发现。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>只在自己的隔离实验环境或明示授权的范围，按仓库 Docker Compose 文档启动并配置模型，先设范围、审批规则、回合/Token 预算及请求速率，再查看所记录请求/响应与复测结论；不要让它扫描未授权站点。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127427347888607606" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/BaaRai/ARTEX" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYYjwf2awAA0Rn0?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYYjwf2awAA0Rn0?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ RoamRun：让编码代理跨网络连接 iOS 真机</div>
+  <div class="section"><div class="section-label event">一句话</div><p>用 Tailscale 桥接 Mac 上 Xcode 与另一网络的 iPhone/iPad，使远程构建、安装、调试可通过命令或代理继续进行。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>Apple Silicon Mac 装 Xcode、设备和 Mac 加入同一 Tailnet，按项目 README 配对设备并执行 `brew install --cask mh-mobile/tap/roamrun`；先试 `roamrun doctor`、`roamrun up`，确认 Xcode 正常看到设备后再按需 `roamrun init` 配置编码代理。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/HiTw93/status/2127386676809056422" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://weekly.tw93.fun/posts/292" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/mh-mobile/RoamRun" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYX-5kZbQAA_33y?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYX-5kZbQAA_33y?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 乔木 UI 学习 Antigravity 插件：把设计样例交给编码代理</div>
+  <div class="section"><div class="section-label event">一句话</div><p>将设计图库、双语组件词典和视觉风格图鉴放入 Antigravity 侧边栏，复制参考与复刻提示词给 Agent，不必跨应用整理需求。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>已有 Node.js 22+ 和 `agy` 的用户按 README 使用 `agy plugin install` 加下方仓库 URL 安装；在侧栏选择一个 SaaS 仪表盘参考，先让 Agent 输出组件结构与色彩约束，再生成页面并人工比对布局。v0.1.1 发布说明还修了沙盒 iframe 复制的回退路径。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2127304046705098824" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/main/THIRD_PARTY_NOTICES.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/qiaomu-ui-learn-agy/releases/tag/v0.1.1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYWy7ufacAA7a8R?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYWy7ufacAA7a8R?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ TRAE 宝 2.0：手机交办编码任务，云端继续执行</div>
+  <div class="section"><div class="section-label event">一句话</div><p>TRAE 官方说明手机端可查看开发任务与产物、补充要求；交给云电脑执行的工作在本地电脑关闭后仍可继续，定时结果可回传。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在 TRAE 更新并进入个人助理，先用低敏感度测试项目试手机同账号派活和云端产物检查，再明确哪些任务需要操作本地电脑，确认代码仓库、凭据和通知权限后才接入正式项目。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiaohu/status/2127297664098484705" target="_blank"><span class="handle">@xiaohu</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://mp.weixin.qq.com/s/1KCZDmzgr3lZxQby44xYiQ" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYWtztzbcAA4P4Y?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYWtztzbcAA4P4Y?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Cursor 正式统一为 Grok Build：桌面和终端同一品牌</div>
+  <div class="section"><div class="section-label event">事件</div><p>Cursor 官方论坛链接至 Grok 公告，说明 Cursor 成为 Grok Build 桌面应用，终端采用原有代理 harness 与第三方模型，新 Agents Window 开放公测；官方自述窗口响应提升 3 倍，部分用户仍需等待推广。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>团队应先核对旧项目会话、CLI 和集成路径；官方表示 `agent` 命令现有自动化保持可用，部分集成将从12月7日起使用 `@Build` 替换 `@Cursor`。原帖“3—10倍”并无与公告一致的测试口径，不能视为实测；具体迁移应按官方说明验证。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2127557171403805058" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://grok.com/news/cursor-is-now-grok-build" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYaZ95RacAAlseE?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYaZ95RacAAlseE?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HXtHTdLaIAEEko5?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HXtHTdLaIAEEko5?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 AsmEvo：让代理在编译后 AMD GPU 汇编中寻找优化</div>
+  <div class="section"><div class="section-label event">事件</div><p>AMD 与南科大论文介绍从已编译 AMDGPU code object 恢复汇编、保持 ABI 重建并用原二进制做差分验证的流程；在 MI308X 的 30 个所选 KernelBench 算子中改善 29 个，几何平均 1.35 倍、最大 3.88 倍。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>当部署算子没有可编辑源码时，后编译优化提供另一条路线，但“最高3.88倍”只属论文特定算子的峰值，不是每个 GPU 工作负载的普遍收益。论文结果尚待独立复现，不能当作可直接替换生产算子的通用工具。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/lxfater/status/2127450430158291147" target="_blank"><span class="handle">@lxfater</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/abs/2608.20711" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/html/2608.20711v1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYY45FdWsAAdQNM?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYY45FdWsAAdQNM?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Gemini Notebook 的可编程接口：先区分企业版与个人版</div>
+  <div class="section"><div class="section-label event">事件</div><p>Google Cloud 的 Gemini Notebook for business 文档提供管理笔记本的 REST API，可创建、获取与共享；需项目、许可、IAM 权限及用户身份令牌。第三方已有非官方 Python 库和 MCP 集成，但不等于 Google 发布了个人版公共 API 或官方 MCP。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>企业资料自动导入先走有明确许可的官方文档；个人账户若尝试社区非公开接口，可能需要复用会话、服务随时变动，敏感笔记不宜交给未经审查的连接器。本期核的是企业接口与第三方风险，原帖笼统“开放API和配套MCP”的表述必须收窄。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127301459582829041" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.notebooktools.com/blog/notebooklm-mcp" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Seed Audio 1.5 的视频配声线索：原帖称可按画面生成对白、音效和音乐，单次6分钟、多角色参考；已读第三方介绍页称该模型在其平台“即将上线”，示例还由其他模型制作。未读到可直接使用的官方入口或独立效果验证，现不列为可上手 <a href="https://x.com/xiaohu/status/2127431043032707225" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>KEM、Qwen4-Max 速度与价格等说法尚缺足够可读的原始证据，保持待核，不写成事实。</li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
