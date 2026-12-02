@@ -5,15 +5,23 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:44:37 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:43:21 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/02 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-02.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-02.html</guid>
+      <description>今天最值得动手的是把“新模型”与“能运行的工程”分开：Amazon Ergo 已有 Bedrock 入口与权重，但最小权重包仍达 626GB；DeepInfer 开放的是受硬件约束的离线推理框架，不能直接等同完整生产托管服务。视频创作另有两套可比较的广播漫剧 Skill，以及让成片保持可编辑的 BaoCut。所有工具均只阅读来源、未安装实测，厂商性能与用户晒单不当作本报验证。
+本期从X List页面有界采样，覆盖不完整：采到127条记录、36位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</description>
+      <pubDate>2026-12-02T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/01 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-01.html</link>
       <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-01.html</guid>
-      <description>今天要分开验证两件事：代理离开桌面后究竟在哪里干活，以及小模型在你的任务上究竟省不省钱。TRAE 的「云端电脑」可以脱离本机继续；Grok Build TUI 的手机远控则说得很清楚，命令、文件改动和测试仍在原机器上跑。 两种能力都叫「远程」，但关机后的结果不同。Clipstral 和 Google Cloud 蒸馏也不能按一个标准评估：前者是找素材，后者才是用教师答案改善学生的推理。以下是文档证据与建议试法，不是本期实测；未安装项目、未跑模型或云任务。
+      <description>今天要分开验证两件事：代理离开桌面后究竟在哪里干活，以及小模型在你的任务上究竟省不省钱。TRAE 的「云端电脑」可以脱离本机继续；Grok Build TUI 的手机远控则说得很清楚，命令、文件改动和测试仍在原机器上跑。[3][6] 两种能力都叫「远程」，但关机后的结果不同。Clipstral 和 Google Cloud 蒸馏也不能按一个标准评估：前者是找素材，后者才是用教师答案改善学生的推理。[1][2]
 
-本期采集覆盖不完整。本期从X List页面有界采样：采到117条记录、34位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</description>
+优先级一｜如果团队正在用 Cursor，先查 Slack、GitHub 等触发模板里的 @Cursor，12 月 7 日起按公告验证 @Build；现有 agent 命令先做回归，不跟...</description>
       <pubDate>2026-12-01T08:30:00+08:00</pubDate>
     </item>
     <item>

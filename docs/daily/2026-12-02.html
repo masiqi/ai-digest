@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-02</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-02</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天最值得动手的是把“新模型”与“能运行的工程”分开：Amazon Ergo 已有 Bedrock 入口与权重，但最小权重包仍达 626GB；DeepInfer 开放的是受硬件约束的离线推理框架，不能直接等同完整生产托管服务。视频创作另有两套可比较的广播漫剧 Skill，以及让成片保持可编辑的 BaoCut。所有工具均只阅读来源、未安装实测，厂商性能与用户晒单不当作本报验证。
+本期从X List页面有界采样，覆盖不完整：采到127条记录、36位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Amazon Ergo：Bedrock 即用与开放权重是两条成本完全不同的路</div>
+  <div class="section"><div class="section-label event">一句话</div><p>亚马逊 12 月 1 日发布面向编码与长期 Agent 任务的 1.1T 总参数、每 token 55B 激活 MoE；可走 Bedrock，也可获取开放权重。
+原文：https://x.com/dotey/status/2127885185647579533</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank">https://www.aboutamazon.com/amazon-ergo ↗</a></p>
+    <p><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank">https://huggingface.co/Amazon-FMR/Ergo ↗</a></p>
+    <p><a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" target="_blank">https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先在有权限的 Bedrock 账户看模型卡与地域，用一个可复现的小代码修复任务比较现用模型的通过率、总 token 与费用；不要为了初体验下载超大权重。若确需自托管，再核 MXFP4 626GB、MXFP8 1.17TB 与 BF16 2.22TB 下载量及推理环境。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方卡给 Bedrock 每百万输入/输出 token 1/3 美元、缓存输入 0.03 美元，1M 上下文；但 400+ token/s 与评测均是发布方条件口径。文本模型不能读截图；固定推理对简单任务也可能更贵。许可允许商用产品，作为模型托管服务且关联方连续12个月总收入超过 2000 万美元须先与 Amazon 签约；不能叫“无限制开源”。未运行模型。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2127885185647579533" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.aboutamazon.com/amazon-ergo" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ DeepInfer：开放离线推理框架，不是开箱生产 API</div>
+  <div class="section"><div class="section-label event">一句话</div><p>DeepSeek 开源服务自身大规模推理所用框架的离线核心，包含异步调度、结构化输出及推测解码等能力。
+原文：https://x.com/Gorden_Sun/status/2127784457176494490</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/deepseek-ai/DeepInfer" target="_blank">https://github.com/deepseek-ai/DeepInfer ↗</a></p>
+    <p><a href="https://github.com/deepseek-ai/DeepInfer/blob/main/examples/README.md" target="_blank">https://github.com/deepseek-ai/DeepInfer/blob/main/examples/README.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>有适配集群的工程团队先读仓库环境要求，在隔离 Linux 节点用官方 examples/offline_inference.py 复现短样例和 JSON 结构化输出；再按自己的 batch/延迟目标做基线。暂不把仓库直接接生产流量。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>仓库目前列出的模型是 DeepSeek-V4.1-Flash，硬件是 NVIDIA SM100 或华为昇腾950；要求 Python 3.12、对应 CUDA 13/CANN 9.2。完整服务所需 KV cache、prefill/decode 分离和跨副本负载均衡未随此发布交付。Apache-2.0 代码可读，但原帖“昇腾每百万 token 更便宜”的租金推算不是官方横评，本报未验证。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2127784457176494490" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/deepseek-ai/DeepInfer" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/deepseek-ai/DeepInfer/blob/main/examples/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYdoqm5aoAAE2VJ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYdoqm5aoAAE2VJ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ colab-unlimited-svg：把图片转可编辑 SVG 的 Colab 部署做成 Agent Skill</div>
+  <div class="section"><div class="section-label event">一句话</div><p>九原客的仓库封装百度 Unlimited-SVG 部署、权重缓存、访问码与网页预览流程，让有 GPU 配额的人试图像到 SVG。
+原文：https://x.com/9hills/status/2127725226247225590</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ninehills/colab-unlimited-svg" target="_blank">https://github.com/ninehills/colab-unlimited-svg ↗</a></p>
+    <p><a href="https://github.com/baidu/Unlimited-SVG" target="_blank">https://github.com/baidu/Unlimited-SVG ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读百度模型的 x86-64 Linux/NVIDIA BF16 前提、再读 Skill 的部署预检；用自己有版权的一张简单图做输入，评估文字、轮廓和 SVG 元素的可修改性。不在公开聊天或版本库贴访问码，任何临时隧道先做权限与到期清理。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>项目把 Colab 会话重建后的 Google Drive 权重恢复与单 GPU 队列写成操作流程；这比只贴拥挤的演示站有用。但 Colab GPU、OAuth、权重下载及 Cloudflare Quick Tunnel 都有资源/安全成本；公开仓库只能证明方案与文档存在，不保证配额、吞吐或本报部署成功。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/9hills/status/2127725226247225590" target="_blank"><span class="handle">@9hills</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ninehills/colab-unlimited-svg" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/baidu/Unlimited-SVG" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2127723014569721856/img/V0lhMpBPx8Uu6nWW.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2127723014569721856/img/V0lhMpBPx8Uu6nWW.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 广播漫剧双路线：ListenHub 的本地舞台与歸藏的即梦 Skill</div>
+  <div class="section"><div class="section-label event">一句话</div><p>两套独立开源工作流都用音频+静态插画+代码动画做成片，而非逐秒调用视频生成模型；前者围绕 ListenHub API 与舞台引擎，后者用即梦 CLI/HyperFrames。
+原文：https://x.com/oran_ge/status/2127764444583477702</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/marswaveai/listenhub-audio-drama" target="_blank">https://github.com/marswaveai/listenhub-audio-drama ↗</a></p>
+    <p><a href="https://github.com/op7418/guizang-audio-drama-skill" target="_blank">https://github.com/op7418/guizang-audio-drama-skill ↗</a></p>
+    <p><a href="https://raw.githubusercontent.com/marswaveai/listenhub-audio-drama/main/LICENSE" target="_blank">https://raw.githubusercontent.com/marswaveai/listenhub-audio-drama/main/LICENSE ↗</a></p>
+    <p><a href="https://raw.githubusercontent.com/op7418/guizang-audio-drama-skill/main/LICENSE" target="_blank">https://raw.githubusercontent.com/op7418/guizang-audio-drama-skill/main/LICENSE ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>拿一段有改编权的 30 秒旁白，选一条路线先读 SKILL/README、核账号和报价、限制积分；先生成配音、审字稿、再以静态图驱动镜头，导出后逐句听字幕和角色一致性。ListenHub 仓库带预览签收门，未签收拒渲染。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>可把声音、镜头和版权成本分开审；ListenHub 路线仓库 MIT、需 ffmpeg/Chrome 和可选 API Key，歸藏路线仓库 AGPL-3.0，额外需要即梦账号与积分。作者公布的五分钟积分比较仅是其特定报价/素材前提，不能当普遍省钱结论；本报未生成视频。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/oran_ge/status/2127764444583477702" target="_blank"><span class="handle">@oran_ge</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/marswaveai/listenhub-audio-drama" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/op7418/guizang-audio-drama-skill" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://raw.githubusercontent.com/marswaveai/listenhub-audio-drama/main/LICENSE" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://raw.githubusercontent.com/op7418/guizang-audio-drama-skill/main/LICENSE" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Glisse：给 React 增加液态玻璃视觉控件，别当作行为组件库</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Glisse 提供带样式的 React 按钮、开关等视觉组件及配套 Agent Skill；与此前已刊的 Vercel UI SDK 行为原语不同。
+原文：https://x.com/lxfater/status/2127770374964203838</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/0kzh/glisse/blob/main/README.md" target="_blank">https://github.com/0kzh/glisse/blob/main/README.md ↗</a></p>
+    <p><a href="https://raw.githubusercontent.com/0kzh/glisse/main/package.json" target="_blank">https://raw.githubusercontent.com/0kzh/glisse/main/package.json ↗</a></p>
+    <p><a href="https://github.com/0kzh/glisse/tree/main/skills/glisse" target="_blank">https://github.com/0kzh/glisse/tree/main/skills/glisse ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在隔离 React 18+ 原型里先 npm install glisse，替换一个设置页按钮和开关；对比启用前后的键盘导航、文本对比度、滚动动画以及低性能设备表现。需要 Agent 生成控件时才另读技能规则。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方 package.json 写 1.0.1、MIT，README 给了具体导入示例与 Skill 目录；新意是可装的视觉库，不是又发一个 UI SDK。原帖“23 个组件、120fps”尚未逐项核与跑分；玻璃效果可能牺牲可读性和电量，别替换严肃表单的可访问性基线。本报未安装。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/lxfater/status/2127770374964203838" target="_blank"><span class="handle">@lxfater</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/0kzh/glisse/blob/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://raw.githubusercontent.com/0kzh/glisse/main/package.json" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/0kzh/glisse/tree/main/skills/glisse" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2127436908615593984/img/lxBbDakLu39LLvtr.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2127436908615593984/img/lxBbDakLu39LLvtr.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ BaoCut：Agent 剪辑之后，时间线仍能逐句改</div>
+  <div class="section"><div class="section-label event">一句话</div><p>桌面剪辑器允许 Agent 经 CLI/MCP 做字幕、翻译与粗剪，人可回时间线只修一句字幕或一处镜头，再导出。
+原文：https://x.com/dotey/status/2127818243327029532</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/jimliu/baocut" target="_blank">https://github.com/jimliu/baocut ↗</a></p>
+    <p><a href="https://baocut.com" target="_blank">https://baocut.com ↗</a></p>
+    <p><a href="https://github.com/JimLiu/open-artifact" target="_blank">https://github.com/JimLiu/open-artifact ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读 BaoCut 官网与许可证，按平台安装后以一段自有 30 秒口播跑转写、双语字幕，再人工改错句并检查导出 MP4/SRT；Open Artifact 是同作者另一个本地可编辑内容工程，仅供比较，不是 BaoCut 的必装依赖。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相较只出一次性 MP4，保留可编辑字幕和撤销记录更适合人工最后一轮审核。macOS 要 Apple Silicon/macOS14+，Windows x64；视频处理需 ffmpeg/ffprobe，Agent 功能还需已登录的代理引擎。源码可见但 BaoCut Community License 对转卖/托管软件本身有限制；模型或云端配音会另行计费并传数据。作者原帖称某模型效果最好只是其体验，未被本报验证；未安装。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2127818243327029532" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/jimliu/baocut" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://baocut.com" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/JimLiu/open-artifact" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYeGs5wXoAI2JPI?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYeGs5wXoAI2JPI?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Mirai Mac 助手：原帖称电脑可按口头意图操作；已读官网主要介绍端侧模型/推理栈及征集未来自动化需求，当前助手功能、权限和下载入口尚未核清，不把愿景写成已可用 <a href="https://x.com/trymirai/status/2127795017045479852" target="_blank">→</a></li>
+    <li>Claude Apple Watch：采样帖称支持语音对话、日历提醒只读及 Wi-Fi 使用；定向检索未取得官方说明，功能、资格与脱离 iPhone 的边界均待补证 <a href="https://x.com/xiaohu/status/2127915959948341624" target="_blank">→</a></li>
+    <li>文本转海报 Mac App：作者称选中文字后按快捷键生成海报，预计周末开源；目前没有可核的发布入口，不建议按“已发布”安装 <a href="https://x.com/vista8/status/2127884888040944053" target="_blank">→</a></li>
+    <li>NYU AI 研究所：NYU Courant 账号称将整合跨学科研究者，同批帖提及领导人；组织安排仍待正式公告，不能据此推断具体研究成果 <a href="https://x.com/NYU_Courant/status/2127876017184260567" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
