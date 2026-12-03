@@ -5,8 +5,17 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:43:21 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:43:02 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/03 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-03.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-03.html</guid>
+      <description>今天的线索不是“Agent 又能做一件事”，而是工作流开始出现明确的接口和责任边界：Shopify 把购物动作做成浏览器可调用的工具，并保留买家下单确认；Apple 应用的构建尝试交给托管 CI；视频翻拍把节拍与关键帧变成可检查的中间产物。发布页面、模型成绩和省时数字都只代表来源方的说法，本期未安装或实测这些产品。
+
+覆盖不完整：本期从X List页面有界采样：采到111条记录、29位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</description>
+      <pubDate>2026-12-03T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/02 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-02.html</link>

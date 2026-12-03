@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-03</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-03</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天的线索不是“Agent 又能做一件事”，而是工作流开始出现明确的接口和责任边界：Shopify 把购物动作做成浏览器可调用的工具，并保留买家下单确认；Apple 应用的构建尝试交给托管 CI；视频翻拍把节拍与关键帧变成可检查的中间产物。发布页面、模型成绩和省时数字都只代表来源方的说法，本期未安装或实测这些产品。
+
+覆盖不完整：本期从X List页面有界采样：采到111条记录、29位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Shopify WebMCP：把店面和结账动作交给浏览器里的 Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Shopify 在 Liquid 店面及符合条件的 Hydrogen 店面注册搜索商品、管理购物车、进入结账等工具；结账工具允许读取或更新订单状态，最后下单仍需买家确认。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>开发者先读店面与 Checkout WebMCP 文档，在支持 WebMCP 的浏览器/Agent 中查看 getTools() 返回的工具，针对测试店面做只读查商品与购物车的流程；不要把自动结账当作无确认的付款能力。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>结构化工具可免去截图找按钮的脆弱流程；Shopify 自测结账耗时 10.3 秒对 27.4 秒、成本低 58%，但不是通用基准。当前 Agent 支持有限，导航后要重取工具列表，用户及支付流程仍可能需要接管；本报只核文档。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2127951065450762440" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://shopify.engineering/webmcp" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://shopify.dev/docs/api/web-mcp" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://shopify.dev/docs/agents/carts-and-checkout/checkout-webmcp" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYgAMVbaEAAMWmK?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYgAMVbaEAAMWmK?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Haya Build：让 Apple 平台的编码 Agent 接上托管构建</div>
+  <div class="section"><div class="section-label event">一句话</div><p>为 iOS/macOS 等 Apple 项目提供托管 GitHub Actions runner、按仓库保留构建缓存，并有模拟器截图与 TestFlight 上传路线。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先阅读官网与 agent-setup 文档，评估现有 CI 工作流哪些 macOS job 适合切换至 hayabuild-macos；接入涉及 GitHub App 授权及工作流修改，先在测试仓库比较旧/新构建。本文没有代你执行这些操作。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>Agent 写码快但本地 Mac 与 CI 编译仍会拖慢迭代；官网标称 warm build 中位数 12–19 秒，是厂商数据，不保证你的仓库达到。当前仍是 early access、价格未公开；使用发布能力涉及独立授权与人工批准。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/turingou/status/2128282640134582768" target="_blank"><span class="handle">@turingou</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://haya.build" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://haya.build/agent-setup.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128282589479964672/img/12zsVaW6Mu_oJp0R.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128282589479964672/img/12zsVaW6Mu_oJp0R.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ OpenEmbed：文本、图片与文档页共用的多模态检索向量</div>
+  <div class="section"><div class="section-label event">一句话</div><p>UCSC-VLAA 发布 0.8B—9B 系列模型、训练代码和部分数据处理资产；可用文本查询匹配图片、视觉文档页，或做组合图文检索。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从 0.8B 模型卡看输入模板和 Transformers/Sentence Transformers 用例，选一批有授权的图文、PDF 页面，与现有 embedding 方案比较召回效果、延迟和显存；要训练则另读论文及仓库数据许可。本报没有下载运行模型。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>公开了训练配方与数据来源，研究复现性比单发权重更强；论文里的 MMEB-V2 分数和商业 API 比较是作者结果，不能直接外推到中文业务库。权重 CC BY-NC 4.0、部分上游数据有非商用或未明确授权条款，不可按 Apache 代码许可直接商用模型。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/cihangxie/status/2128249061866352973" target="_blank"><span class="handle">@cihangxie</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/UCSC-VLAA/OpenEmbed" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/html/2612.02432v1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYkPMdobUAEDute?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYkPMdobUAEDute?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128205630104346624/img/uDaVJmwk0Tig1eI-?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128205630104346624/img/uDaVJmwk0Tig1eI-?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ videoRemake Skill：按原片节拍重制镜头，而非只换一张脸</div>
+  <div class="section"><div class="section-label event">一句话</div><p>开源流程把有权使用的原片拆成节拍表、定妆图和重绘关键帧，逐段生成后对齐时间轴；视频生成平台可自选。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先检查原片改编权，读 README/SKILL 的环境与分段设计；Python、FFmpeg 是基础，出图及视频生成还需选定对应工具/模型。先用手工生成模式试短片，查看关键帧和接缝，再决定是否接本地 ComfyUI 或付费接口。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>把易漂移的“照着视频做”分解为人能审核的中间步骤和返工节点；但模型能否稳定维持动作未知。仓库 MIT 只覆盖代码，原片、模型权重和云服务各有权利及费用条件；本报未运行示例。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2128279983638679763" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/limin112/min-skill/blob/main/skills/video-remake/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/limin112/min-skill/blob/main/skills/video-remake/SKILL.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/limin112/min-skill/blob/main/skills/video-remake/NOTICE.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128108282661478400/img/ZTkW96IAa6rRQRQp.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128108282661478400/img/ZTkW96IAa6rRQRQp.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ OneBrain Rooms：在一台 Mac 上组织多家编码 Agent 群聊与互审</div>
+  <div class="section"><div class="section-label event">一句话</div><p>开源本地应用将 Claude Code、Codex、Gemini CLI 等已有命令行客户端放入同一会话，用 Git 管理 Markdown 团队记忆，并为各 Agent 维护消息读取游标。</p></div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>Apple Silicon 用户先审仓库发布包及权限模型，确认编码 CLI 已自行登录；在非敏感项目建群，让一个 Agent 写方案、另一个审查，观察共享决策与文件回滚是否符合预期。不要直接执行仓库给出的远程脚本。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>多代理重复读长会话是实际成本；作者固定百轮重放的输入 token 相对“每轮重读历史”减少 80.9%，这不是服务商账单节省，也未覆盖输出或真实项目行为。本报只核仓库和基准说明，未安装。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2128267630733676993" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/0xTaoZ/onebrain-rooms" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/0xTaoZ/onebrain-rooms/blob/main/docs/benchmarks/context-tokens.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 AWS AI Factories：Claude 和 OpenAI 模型可在客户数据中心通过 Bedrock 推理</div>
+  <div class="section"><div class="section-label event">事件</div><p>AWS 公告在其代建、代管的 AI Factories 中提供这些模型，推理可运行在客户数据中心，模型可用性因地区而异。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这是面向有数据驻留、合规和专用算力要求的组织部署，不是下载 Claude 权重在任意企业服务器上安装。AWS FAQ 称数据平面可留在 Factory 边界内，但若客户主动集成 Region 服务，流向可能变化。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>需与 AWS 团队评估设施、账号和数据流向；FAQ 估计机房具备条件后部署约需 3—6 个月，绝非个人用户即开即用。本报核对官方公告/FAQ，未验证具体客户落地。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2128282486488567912" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYkrBOiXsAA4cA0?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYkrBOiXsAA4cA0?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Langfuse：评 Agent Skill 要分开测“有没有加载”和“加载后有没有帮助”</div>
+  <div class="section"><div class="section-label event">事件</div><p>Langfuse 发布 Skill 评估方法，提出路由测试与强制加载后的效果对照两类实验。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>为路由建立提示词+环境+应调用文件的数据集，在 trace 检查实际加载；评质量时强制调用 Skill，与无 Skill 或旧版本比较任务结果和执行轨迹。否则把没调用 Skill 的失败误判为 Skill 内容质量问题。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>给维护大量 Skills 的团队一个具体回归测试框架；文章提供方法，不等于任何现成 Skill 的有效性已获证实。可先从真实失败轨迹构建小数据集，再单独观察工具错误率、绕行率和成本。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2127955026308178239" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYgDy89bwAAXlzl?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYgDy89bwAAXlzl?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>BADAS 3.0 开放权重线索：采样原帖声称自主性评估模型新版本已开放权重；本期未找到可核模型卡、权重入口及测试证据，不能当作已证实发布，后续再查。 <a href="https://x.com/ZMGreenb/status/2128123540956483684" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
