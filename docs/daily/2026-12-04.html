@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-04</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-04</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天最值得动手的不是追逐单个跑分，而是把 Agent 的执行边界、输入资料和成本观测做扎实：Verre、Termexo、Switch 分别解决本机多 CLI、终端协同和团队频道协作；Airbnb 的真实工程评测提醒我们，单任务价格没涨，不代表投入使用后的人均账单不会跳升。另有一批适合定向试用的邮件、评测与创作工具，但务必区分已读官方材料与实际安装实测。
+本期从X List页面有界采样：采到114条记录、30位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。本期覆盖不完整。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Verre：不替换原生编码 CLI 的轻量桌面窗口</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Rust 客户端汇集 Claude Code、Codex 等官方 CLI 的原生会话，可查看原始日志和关联子会话；与11月已刊同名 Verre 模型不是同一实体。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/EveningStudy/verre" target="_blank">https://github.com/EveningStudy/verre ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读仓库 README、确认本机现有 CLI 已安装登录，在独立测试项目用两种 CLI 各做一次只读解释，逐行对照原始日志与 CLI 本身的输出；再决定是否启用远程访问。应用场景：需要并排看编码代理和子任务，但不想换掉原有 hooks、skills 和配置的开发者。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>原发开发者的论坛介绍和仓库一致指向“透明界面”，不是一个新的模型或免费 API。仓库显示内置代理数量和论坛当时写法略有差异，应以实际版本为准；远程控制仍有网络和权限风险。仓库标 MIT，安装包的系统签名问题须核版本与平台。只读来源，未安装或测试。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>拿一个可删除的示例仓库，让 Codex 写测试、Claude Code 只读审查，比较两份实际 diff；如日志和权限请求不透明就停用。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2128543194346398183" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/EveningStudy/verre" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Termexo：把等待授权的编码代理拉回对应终端</div>
+  <div class="section"><div class="section-label event">一句话</div><p>将多个原生编码 CLI 放在项目工作区并排，通知可以跳转原终端；官网还给出可选择权限的本地 MCP 控制。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.termexo.com" target="_blank">https://www.termexo.com ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先按官网在一个无机密测试项目运行两个已登录的 CLI，仅开本机工作区；如需 MCP，先只赋予查询终端的只读范围，确认连接返回真实工作区之后再讨论写入权限。应用场景：多人或多代理并行开发时，不漏掉审批卡住的一方。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>开发者论坛帖介绍并排与通知，官网补充了会话恢复、任务板和远程接入；不同于此前的群聊房间产品。远程访问需自己维护可信网络或 HTTPS relay 与 token，不能当成自动安全；官网说明安装包在部分平台未公证或未签名。没有实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>测试“一个代理定位回归、另一代理找测试”的并行任务，只有人工审过各自文件改动才合并。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2128494130535833640" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.termexo.com" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Switch：让聊天频道变成多人和 Agent 的共同工作房间</div>
+  <div class="section"><div class="section-label event">一句话</div><p>把已有编码 Agent 带入 Slack、Teams、Discord、Telegram、Mattermost 的共享房间，可自托管；不是昨日已刊的单台 Mac 上 OneBrain Rooms。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/sandbox-quantum/switch/tree/main" target="_blank">https://github.com/sandbox-quantum/switch/tree/main ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先读仓库与部署说明，在隔离团队测试空间设一个只读文档/Issue 房间，邀请一个代理与一名审稿人；检查代理只能看到被邀请的房间，再考虑开启写权限。应用场景：跨人协作的研发跟进与事故沟通。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>其核心是共同上下文和房间授权，而非另造模型；仓库写明 Console 匿名遥测默认开启、可关闭。许可并非无限制 Apache：附 Commons Clause，禁止把软件/衍生物作为收费服务出售；自托管依然要承担服务器与模型成本。本文未部署，不能替读者保证隔离强度。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>对一个虚构故障，让代理先贴证据、人决定回滚；若跨房间暴露数据或权限无法收紧，则停在只读实验。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Sumanth_077/status/2128503017125396880" target="_blank"><span class="handle">@Sumanth_077</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/sandbox-quantum/switch/tree/main" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/sandbox-quantum/switch/blob/main/LICENSE" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYn12zWaEAA5zoF?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYn12zWaEAA5zoF?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ MailX：本地优先邮箱里的可选 AI 与本机 MCP</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Tauri/Rust 跨平台邮件客户端，基础收发不依赖 AI；可选摘要、草稿与默认关闭的本机 MCP。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/GuqierMcl/MailX" target="_blank">https://github.com/GuqierMcl/MailX ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在无敏感邮件的测试账号先做 IMAP/SMTP 收发、搜索和草稿；再分别试翻译或连接自己的本地模型，MCP 先保持关闭，确认确有代理查询需求才打开并限制授权。应用场景：多邮箱归档与可控的邮件助理。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>开发者论坛和项目 README 均给出入口及权限边界；本地缓存不等于加密缓存，连接邮件服务器和更新检查仍需联网，AI 摘要会在首次同意后把相关文字交给选定提供商。许可 Apache-2.0；没有安装、没有收发实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>0；没有安装、没有收发实测。
+应用场景：</li>
+    <li>用三封虚构邮件验证摘要不把附件正文当已读，发信必须人工确认；若隐私选项不满足要求，不接工作邮箱。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2128553158234218650" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/GuqierMcl/MailX" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ CodePilot v0.70.1：先更新隔离边界，再谈桌面 Agent 的便利</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方发行说明称补齐本地服务与工具权限的默认隔离边界，也修复路径识别、登录检测、停止生成队列和 GLM 推理档位等问题。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/op7418/CodePilot/releases/tag/v0.70.1" target="_blank">https://github.com/op7418/CodePilot/releases/tag/v0.70.1 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>已有用户核对当前版本、系统要求和官方 Release 校验文件，备份工作区，再按发行说明升级；升级后用无敏感项目检查工具审批和本地服务绑定情况。应用场景：已经用 CodePilot 管理多个模型和代理的桌面用户。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>安全问题应优先于新增界面功能，但发行说明不是独立安全审计或漏洞可利用性的证明。仓库许可为 BSL-1.1，商业使用须另获授权；macOS 旧系统或 Windows 旧版本的升级路径不同，不应绕过系统安全警告安装。未安装升级或验证安全修复效果。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>1，商业使用须另获授权；macOS 旧系统或 Windows 旧版本的升级路径不同，不应绕过系统安全警告安装。未安装升级或验证安全修复效果。
+应用场景：</li>
+    <li>在测试环境尝试一次未经授权的工具动作，若仍能越权则暂停生产使用并向维护者报告。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/op7418/status/2128515977545703823" target="_blank"><span class="handle">@op7418</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/op7418/CodePilot/releases/tag/v0.70.1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYk9fiUakAAfXMB?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYk9fiUakAAfXMB?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Mole：整理 Agent 遗留文件时先区分开源 CLI 与收费桌面应用</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Mole 网站提供收费 Mac 原生清理应用，而同项目 GitHub 提供免费的 `mo` 开源命令行工具，二者不是同一安装包。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://mole.fit" target="_blank">https://mole.fit ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先决定要原生逐项审查 UI 还是 CLI；CLI 用户先读 README 并运行 `mo clean --dry-run`，保留仍在使用的 Codex/Claude 会话、工作树和 MCP 配置；别在运行中的任务上执行真实清理。应用场景：系统空间不足、开发代理生成缓存太多的 Mac 用户。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官网列出旧会话和 CLI 缓存的审查流程，但“能找出垃圾”不等于“删了必然无害”。官网 Mac 应用标一次性收费，仓库 CLI 标 GPL-3.0；`brew install mole`只装 CLI，不是购买的 Mac 应用。没有运行清理，也不报告清理收益。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>0；`brew install mole`只装 CLI，不是购买的 Mac 应用。没有运行清理，也不报告清理收益。
+应用场景：</li>
+    <li>先导出 dry-run 待删清单并做备份，仅删除能明确归属且无需恢复的缓存；涉及会话或工作树必须逐项人工确认。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/HiTw93/status/2128490247545594238" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://mole.fit" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Mole" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128489513462960128/img/bEgxYmfMweu4u162.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128489513462960128/img/bEgxYmfMweu4u162.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Flint 1.1：面向编码 Agent 的开放权重模型，先核硬件再试</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Recursive 发布约 39.8B 总参数、约 2.5B/token 激活的 MoE 模型及 BF16 checkpoint；提供本地使用指南。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/RecursiveSI/flint-v1.1" target="_blank">https://huggingface.co/RecursiveSI/flint-v1.1 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按官方 model card 先确定运行时、可用硬件及下载空间；从熟悉的小仓库挑一个“解释函数—新增测试—修复失败”任务，与现用模型在同一测试命令下比较。应用场景：希望自行部署、管控代码外传的编码 Agent 团队。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>模型卡公开权重、上下文配置和评测口径，许可 Apache-2.0；其 Terminal-Bench/SWE-bench 成绩属于厂商测试，不是本站复现。BF16 下载约 80GB，卡片的单卡 H200/B300 条件与文档列出的其他量化路线不能混为同一性能保证；审查自动工具权限仍必要。未下载运行。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>0；其 Terminal-Bench/SWE-bench 成绩属于厂商测试，不是本站复现。BF16 下载约 80GB，卡片的单卡 H200/B300 条件与文档列出的其他量化路线不能混为同一性能保证；审查自动工具权限仍必要。未下载运行。
+应用场景：</li>
+    <li>只在隔离仓库做一个可重复测试，若所需显存/速度或修复质量无法达到自己的基线，就暂缓迁移。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2128444308688978430" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/RecursiveSI/flint-v1.1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://docs.recursive.com/getting-started" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Intent-1：在用户打完话之前补全可执行的意图</div>
+  <div class="section"><div class="section-label event">一句话</div><p>MagicX 官网把实时输入建议包装为文本框 SDK/API，面向搜索、购物和产品内任务入口，不是已经核实的通用语音模型。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://ai-autocomplete.com" target="_blank">https://ai-autocomplete.com ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在测试环境只接一个低风险搜索框，以原有搜索为基线，分别观察含糊输入的补全是否准确、提交是否需要确认、键入时延与误触率。应用场景：复杂 SaaS 功能发现或长表单的意图收集。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官网列有 React 等 SDK 示例与约 200ms 响应宣称，可缩短“用户不会描述需求”的摩擦；“转化提升30%”是厂商营销数字，未核实验样本，隐私/定价还需与供应商确认。没有接 SDK，也不把宣传延迟写成本站测量。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>先做不含用户隐私的演示搜索框，预设错误建议率与延迟阈值；达不到则只保留现有检索框。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2128558643125928395" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://ai-autocomplete.com" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128532584355577856/img/d75la_-2yq4jzaEI.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128532584355577856/img/d75la_-2yq4jzaEI.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Agent Harness Engineering：用文件整理器把工具、护栏、记忆串起来</div>
+  <div class="section"><div class="section-label event">一句话</div><p>DeepLearning.AI 新短课由吴恩达与 Rohit Prsad 讲授，围绕反复调用模型的 Harness 和文件整理实例。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.deeplearning.ai/short-courses/agent-harness-engineering/" target="_blank">https://www.deeplearning.ai/short-courses/agent-harness-engineering/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从课程页进入，用虚构 Downloads 样本建立只读分类器，先禁止读取敏感文件、脱敏 API key、要求移动前批准，再为文件命名偏好加记忆；比较每步生成的真实文件 diff。应用场景：初学 Agent 开发者学习控制循环与权限。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>课程官方页面实际列出了护栏与记忆练习，不是把一次 prompt 称作完整 Agent。完成证明可能属 PRO，不能把所有配套权益称免费；所需模型服务成本另核。本站只读课程页，未选课或运行示例。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>只在可删除的假下载目录实操，任何自动越权移动文件都应中止。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2128398670156673493" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.deeplearning.ai/short-courses/agent-harness-engineering/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYmXTVjbAAApmwR?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYmXTVjbAAApmwR?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYjJpJKWEAASDum?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYjJpJKWEAASDum?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 星月写作 × Cola：四环节小说 Skill，先看授权而非“自动写150章”</div>
+  <div class="section"><div class="section-label event">一句话</div><p>仓库提供大纲、黄金开篇、逐章续写、审稿四组材料，面向中文长篇网文草稿流程。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/marswaveai/xingyue-cola-novel" target="_blank">https://github.com/marswaveai/xingyue-cola-novel ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>个人非商用练习可先读 SKILL.md，以虚构设定生成首30章大纲，再写前两章并用设定集逐章核对人物、时间线与伏笔；不要直接发布生成稿。应用场景：网文作者的连载规划与人工审稿辅助。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>项目 README 明确了文件夹与循环方式，未证明成品质量或平台推荐效果；LICENSE 并非 MIT，仅限 Cola 用户在 Cola 内免费使用或其他 Agent 中个人非商用学习创作，企业内部、商业平台集成均需双方授权。本站未安装使用。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>抽一个章节对照设定集和此前正文找矛盾，若持续遗忘角色事实就保留人工编辑主导。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/oran_ge/status/2128481533291794521" target="_blank"><span class="handle">@oran_ge</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/marswaveai/xingyue-cola-novel" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/marswaveai/xingyue-cola-novel/blob/main/LICENSE" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Airbnb 用真实工程任务评编码 Agent：上线花费可能偏离离线预估</div>
+  <div class="section"><div class="section-label event">事件</div><p>Airbnb 技术博客写明维护14套、共241项真实工程任务评测；某款模型上线后，在主要使用它的人群里，人均支出升至先前九倍。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>博客区分“固定任务的单价约相同”与“工程师因为更信任模型而交付更长任务”。其样本来自捐赠会话和工程纠错，评判结合自动测试与跨模型盲评；九倍不是所有用户、所有模型的普遍涨价。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>企业升级默认模型前宜同时看每次完成成本、上线后人均请求/总支出、真实任务分布，并设置预算告警。本文仅核博客，未复现其内部测试。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2128339226815263104" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYlhPEYbEAAnOje?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYlhPEYbEAAnOje?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Motubrain 2.0：具身模型与可编辑 Harness 分层</div>
+  <div class="section"><div class="section-label event">事件</div><p>生数科技公开 20B 世界动作模型、权重卡、推理代码与真机指南，官方研究页称通过改工具、技能和指令提升真实机器人任务成绩，WAM 与规划器权重不变。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>官方模型卡列 BF16 权重约39GB、CC BY-NC-SA 4.0，且额外编码器、机器人 profile、相机标定及相应硬件另需准备；研究页所报提升限于作者描述的任务与实验条件，不等于任意场景稳定自我进化。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>具身团队可先比对本体/相机与数据格式，在仿真或隔离环境评估，不能把网页“真机代码已开”理解成普通用户可一键控制真实设备。本文未下载或运行机器人。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2128288450113888275" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/shengshu-ai/Motubrain-2.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/GensPI/Motubrain2.0-Base/raw/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYky9P0aYAAZcqZ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYky9P0aYAAZcqZ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 OpenDesign 接入 MiniMax M4：先分清 API 可用与权重开放</div>
+  <div class="section"><div class="section-label event">事件</div><p>OpenDesign 平台账号称 M4 已接入其产品/API，并报100万上下文、2.74T总参数、66B激活及输入/输出价格；OpenRouter 模型页也列此模型与相近公开标价。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>平台接入意味着可以研究 API 与实际账单，不代表模型权重已下载可用；平台报价、缓存价及隐私路由应分别核验。原帖的每秒100 token 属厂商宣称，不是本站实测。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>已有编码代理可在非敏感测试仓库比较小任务正确率与计费，敏感代码先审提供商的留存和路由条件；不因榜单宣传直接替换生产默认模型。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/OpenDesignHQ/status/2128523509953609839" target="_blank"><span class="handle">@OpenDesignHQ</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://openrouter.ai/minimax/minimax-m4" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYn7NEBXcAAeqyP?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYn7NEBXcAAeqyP?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Monaco 的垂直 GTM Harness：专家判断比批量发信更重要</div>
+  <div class="section"><div class="section-label event">事件</div><p>AI Engineer 公开 Mihail Eric 演讲及字幕，介绍销售代理如何围绕领域数据、工作区、组织/用户记忆、MCP 工具和由销售专家参与的评测建立体系。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>演讲中的重新激活与相似客户寻找是其产品案例；不能把演讲当可直接安装的开源销售框架，转化指标也是讲者视角。可迁移的是先把“什么时机联系谁、何种理由”写成可审判断，而非让代理先群发。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>做行业 Agent 的团队可让领域专家标注少量案例、设置许可和触达红线，离线比较人工与代理判断，再考虑对外自动执行；本文未使用 Monaco。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2128289996939661778" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.youtube.com/watch?v=TI9MiZJnFSg" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYk0dsZaYAEXjBB?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYk0dsZaYAEXjBB?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYjJbbraYAAK5eh?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYjJbbraYAAK5eh?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Qwen4-27B 文档先行：Transformers 的 Qwen4 说明页已出现文本、图像和视频输入示例，文档列出 Qwen/Qwen4-27B；这只证明文档可见，权重可下载、正式发布与性能仍待独立核实，不先给安装命令 <a href="https://x.com/MinLiBuilds/status/2128640928881823747" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
