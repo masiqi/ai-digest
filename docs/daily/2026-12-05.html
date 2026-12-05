@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-05</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-05</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今日值得做的是把代理工具放进真正的工作流：Rex 负责长任务与跨设备会话，Ideogram CLI 让视觉素材从命令行进入制作链；离线英语词典 VocabDict 适合先用自己的学习材料检验截图查词与隐私边界。模型与数据方面，Qwen4-35B-A3B 的权重入口和 Atlantic-CC 的公开语料可以核查，但基准表现、成本和适用性不能从转帖数字直接推出。本期来源核实指已阅读页面，不代表安装、运行或复现实验。
+本期从X List页面有界采样（覆盖不完整）：采到124条记录、26位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Rex：把多台机器上的编码代理会话留在后台，手机查看谁在等你</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Superlogical 开放 Rex 下载；本机或远端 Rex Server 持有会话，macOS 与 iPhone/iPad 客户端可接入，CLI 可从脚本新开 pane、等待任务、读取输出，Activity Mode 区分运行/待处理/完成。
+原文：https://x.com/Gorden_Sun/status/2128871993495994442</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank">https://www.superlogical.com/updates/rex-available-to-everyone ↗</a></p>
+    <p><a href="https://www.superlogical.com/rex" target="_blank">https://www.superlogical.com/rex ↗</a></p>
+    <p><a href="https://www.kunalganglani.com/blog/rex-terminal-ai-agent-multiplexer" target="_blank">https://www.kunalganglani.com/blog/rex-terminal-ai-agent-multiplexer ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先在一台非生产 Mac 装 Rex，只在本机用 `rex run --label tests --split=below -- make test` 和 `rex wait tests` 对照原终端；再关客户端窗口、重连核对任务日志与待授权提醒。若要跨设备，先限定 SSH/Tailscale 的访问权限，不直接暴露生产主机。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>把长时代理是否卡在权限提示变成可见状态，适合在远端开发机并行运行 Codex/Claude Code、人在手机上巡检。与昨日只定位终端窗口的 Termexo 不同，Rex 自己管理会话；但官网所谓重启后恢复依赖程序提供恢复协议，不能保证任意计算从关机前指令处原样续算。免费但闭源，独立评论提醒网络接入与凭据风险；本文未安装或实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在隔离开发机并行让一个 Agent 改代码、另一个跑测试，观察关闭窗口再接回后进程与输出是否连续；如果权限或网络策略不允许 Rex Server，继续用 SSH+tmux。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2128871993495994442" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.superlogical.com/rex" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.kunalganglani.com/blog/rex-terminal-ai-agent-multiplexer" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128541293550993408/img/fsDnA03bDbq0zqkb.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128541293550993408/img/fsDnA03bDbq0zqkb.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Ideogram CLI：让代理在终端生成海报、精修文字与导出矢量素材</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方 CLI 为 Claude Code、Codex 或脚本暴露图像生成、局部精修、SVG 与视频端点，支持命令行生成并把文件保存到本地目录。
+原文：https://x.com/Gorden_Sun/status/2128760787955241152</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://ideogram.ai/features/cli" target="_blank">https://ideogram.ai/features/cli ↗</a></p>
+    <p><a href="https://www.launchvideo.com/directory/ideogram" target="_blank">https://www.launchvideo.com/directory/ideogram ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在测试环境准备 Python 3.11+，按官网 `uv tool install ideogram-cli`，登录后先运行 `ideogram guide`、用 `--set dry_run=true` 查单次价格，再以一张含明确英文标题的海报做生成与 precise-edit；核对文字是否只改指定区域和账单。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>创意生产可与代码、构建任务在同一 Agent 会话闭环，适合活动海报、商品图或可编辑 SVG。官方说明账户登录使用计划积分、API key 使用工作区账单；不要照搬转帖的“CLI 不支持订阅”判断，也没有证据支持“图片模型即将开源/最佳”。第三方目录是发布记录而非我们运行测试；本文未安装。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>给内部活动做三版海报，逐张审文字、版权与单次费用；预算或合规不明确时先停在 dry_run。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2128760787955241152" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://ideogram.ai/features/cli" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.launchvideo.com/directory/ideogram" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128561037414744064/img/J1oV7OiiwrCwkGEl.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128561037414744064/img/J1oV7OiiwrCwkGEl.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ VocabDict：截图取词与本地翻译结合的离线英语词典</div>
+  <div class="section"><div class="section-label event">一句话</div><p>产品网站列 13 万余词条、MDict 导入、截图取词、离线翻译及口语练习，并提供 Windows、macOS、Linux、Android 安装页。
+原文：https://x.com/appinn/status/2129002384965652743</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://forum.freemdict.com/t/topic/45064" target="_blank">https://forum.freemdict.com/t/topic/45064 ↗</a></p>
+    <p><a href="https://vocabplayer.com" target="_blank">https://vocabplayer.com ↗</a></p>
+    <p><a href="https://vocabplayer.com/download" target="_blank">https://vocabplayer.com/download ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从官方平台下载页核对系统版本和校验信息，先用不含私密内容的一段英语阅读截图查词，再断网测试查词/翻译；比较本地词典释义、OCR 错字率与自己现有工具的速度。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>阅读材料里遇到生词无需手打，适合备考英文长文、离线资料阅读和个人词库维护。开发者论坛说明可用 MDict；官网称翻译与语音本地运行，但本期没有抓包验证隐私承诺。基础功能可免费使用，Pro 为一次性付费，具体高级功能以购买页为准；没有安装实测。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2129002384965652743" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://forum.freemdict.com/t/topic/45064" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://vocabplayer.com" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://vocabplayer.com/download" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Qwen4-35B-A3B 开放权重：先看模型卡，不把 1M 上下文当作即装即用</div>
+  <div class="section"><div class="section-label event">事件</div><p>Qwen 官方仓库标出 12 月 4 日该型号上架；Hugging Face 模型卡及权重入口可读，许可证标为 Apache-2.0。原帖所说约 35B 总参数、3B 激活及百万级原生上下文应以模型卡与所用推理框架配置核实。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这是不同于昨日 Qwen4-27B 文档线索的具体权重发布。可先按官方给的 Transformers/vLLM/SGLang 路线选一条，在隔离环境做相同任务与成本对比；模型卡的评测属于发布方报告，并非本期复现。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>自部署团队有了可检查的权重和许可入口，但显存、视频帧、上下文长度与推理端版本有关；在真实工作流压测之前不要据单次 3D 演示或帖文吞吐判断可替换现网模型。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2128687306794283366" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/QwenLM/Qwen4" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYqdy7maQAAJ-E_?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYqdy7maQAAJ-E_?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYqQBgwa8AAy9KG?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYqQBgwa8AAy9KG?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Atlantic-CC 开放 17.1T token 预训练语料：数据保留量不是质量保证</div>
+  <div class="section"><div class="section-label event">事件</div><p>研究团队论文、代码仓库与 Common Crawl 数据卡公开；项目自述由约 858 万份 WARC 加工，形成约 99.5 亿文档/17.1 万亿 token。论文称在固定网页池上最多保留 DCLM 的 13.5 倍 token，这是作者实验口径。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>方法把大模型的数据筛选规范蒸馏为 fastText、较小 Transformer 和 ModernBERT 级联，目标是在网页规模上保留更多有用文本。论文在特定模型尺寸与评测集报告结果，不能将 13.5 倍解释为全场景质量提升。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>做语料研究可先用数据卡或仓库单 WARC 示例评估来源、去重、污染和域分布，不必下载约 23 TB 全集。代码、分类器权重与数据各有不同许可/使用条款；本期仅核验公开材料，未运行训练。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2129004287368065348" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/html/2612.02061v1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/marin-community/atlantic-cc" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYu-BRzbgAAjUzX?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYu-BRzbgAAjUzX?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYtcGWGaEAAavmE?format=png&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYtcGWGaEAAavmE?format=png&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Factory Work Streams：从单次 Prompt 转向一组 Agent 的持续委派，会议官网能证实相关演讲安排，但公开可用性与具体交付尚待补证 <a href="https://x.com/shao__meng/status/2129006398013112551" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
