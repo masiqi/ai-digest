@@ -5,8 +5,16 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:42:57 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:46:14 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/06 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-06.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-06.html</guid>
+      <description>本期值得先试的是把已有流程做成可检查的 Agent 小试：Datasette Agent 的 SQL 可追溯、Devin 迁移前的秘密筛选、OpenAI 迁移后的回归测试，都比“演示成功一次”重要。开发者可根据自己的数据、权限和硬件条件选一项，不必同时装全部工具。
+覆盖不完整。本期从X List页面有界采样：采到116条记录、35位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</description>
+      <pubDate>2026-12-06T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/05 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-05.html</link>

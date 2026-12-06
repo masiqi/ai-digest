@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-06</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-06</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>本期值得先试的是把已有流程做成可检查的 Agent 小试：Datasette Agent 的 SQL 可追溯、Devin 迁移前的秘密筛选、OpenAI 迁移后的回归测试，都比“演示成功一次”重要。开发者可根据自己的数据、权限和硬件条件选一项，不必同时装全部工具。
+覆盖不完整。本期从X List页面有界采样：采到116条记录、35位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Datasette Agent：用对话查 SQLite，但先限定权限</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Datasette 开源插件将 LLM 工具调用放进 SQLite 数据探索界面；图表由可选插件扩展。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://datasette.io/blog/2026/datasette-agent" target="_blank">https://datasette.io/blog/2026/datasette-agent ↗</a></p>
+    <p><a href="https://github.com/datasette/datasette-agent" target="_blank">https://github.com/datasette/datasette-agent ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在副本数据库里按官方说明装 datasette-agent 并配置支持工具调用的模型，问“各月份记录量及异常峰值”后打开其实际 SQL 校核；公开演示需 GitHub 登录。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>适合数据分析原型和内部运营查数；它不替代 SQL 权限与人工复核，读写操作须单独确认授权。本报只核对官方公告及仓库，未安装。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>CSV 导入 SQLite 后追问趋势并检查 SQL；含敏感数据先限定表级访问和模型发送边界。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/simonw/status/2129367277577662902" target="_blank"><span class="handle">@simonw</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://datasette.io/blog/2026/datasette-agent" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Haru-122B-A10B Preview：全双工语音研究，先算显存</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Haru 每 133 毫秒处理一帧音频并生成语音/文字，提供权重与推理实现；不是手机上即开即用的语音助手。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview" target="_blank">https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview ↗</a></p>
+    <p><a href="https://github.com/higurashi-ai/Haru" target="_blank">https://github.com/higurashi-ai/Haru ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先看模型卡及仓库硬件表，在有相应 GPU 的隔离机用自有授权音频测打断与中英切换，比较原有轮次检测方案；无大显存优先研究 4B 家族，勿直接下载约 247GB 原权重。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>模型卡写明研究预览、事实不可靠、可能沉默；GGUF 与 NVFP4 是不同显存/内存条件，Haru-122B 的 MLX 路径不支持，原帖“最大”未经独立排行榜证实。本报未运行。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>做电话机器人原型时，对照十段可打断语音观察抢话/沉默；任何上线须先测授权和事实性。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129240899800736023" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Juice：按简报生成 HTML 页面，先试可编辑性</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Juice 平台提供从设计简报生成含图片的 HTML 页面和 Agent/API 接入。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://tryjuice.ai/platform" target="_blank">https://tryjuice.ai/platform ↗</a></p>
+    <p><a href="https://tryjuice.ai/" target="_blank">https://tryjuice.ai/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在官网用一段非敏感的中文产品简报生成单页，下载 HTML 并人工核响应式、文字改动和版权；若走 API，先按文档估算调用费用并隔离密钥。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方展示偏营销样例，并非客观质量评测；原帖称赠送 5 美元和“比 Variant 模板化”，页面未证实，不写作承诺。本站未注册或跑生成。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>对一款虚构产品做单页首屏；对照现用设计工具的可编辑程度，不能达标就维持原流程。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129231369779970455" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://tryjuice.ai/platform" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128883403374141440/img/yn4YFYtL8ts9dJQI.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128883403374141440/img/yn4YFYtL8ts9dJQI.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Devin /cloud-setup：迁移本机 Agent 配置前先筛秘密</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Devin Desktop 的 /cloud-setup 可扫描本地 skills、规则、MCP、记忆和密钥，逐卡片选送云端。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://docs.devin.ai/onboard-devin/migrate-from-other-agents" target="_blank">https://docs.devin.ai/onboard-devin/migrate-from-other-agents ↗</a></p>
+    <p><a href="https://docs.devin.ai/work-with-devin/cloud-setup" target="_blank">https://docs.devin.ai/work-with-devin/cloud-setup ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在无生产密钥的测试项目打开 Devin Desktop 本地会话，输入 /cloud-setup，逐张核对要发送的项目，仅发送无敏感配置；先做撤回和最小权限检查。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方明确选中 secrets 才上云，但“自动导入任意 Agent 且总能快照恢复”不能泛化；敏感记忆、环境变量和连接器须人工审核。本报未实际导入。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>从测试项目迁移单个无凭据 skill，核云端呈现、权限和后续维护；生产凭据不要作为试验素材。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129227567647674513" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://docs.devin.ai/onboard-devin/migrate-from-other-agents" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2129055203194216448/img/Iy53ZchkRdLMLy-p.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2129055203194216448/img/Iy53ZchkRdLMLy-p.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ OpenGigaflow：开源自博弈驾驶训练，别把仿真分数当上路能力</div>
+  <div class="section"><div class="section-label event">一句话</div><p>合作团队开放交通自博弈模拟器、PPO 训练与预训练策略，声称在 nuPlan/CARLA 多项基准上零样本接近既有方法。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://opengigaflow.github.io/blog/announcing-opengigaflow.html" target="_blank">https://opengigaflow.github.io/blog/announcing-opengigaflow.html ↗</a></p>
+    <p><a href="https://github.com/OpenGigaflow/OpenGigaflow/blob/main/README.md" target="_blank">https://github.com/OpenGigaflow/OpenGigaflow/blob/main/README.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>研究者可在隔离 Linux 环境先按 README 做 selfplay_fast 小规模评估，再按说明准备外部 nuPlan/Waymo 数据及地图，记录自家配置和随机种子；不要先跑大规模训练。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>作者表格为三种子均值、仿真条件相关；约 68 万公里无事故指标来自同分布自博弈，不是实际道路测试；部分评测数据未附仓库，默认训练针对高配服务器。本报未复现。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>用 CARLA 小样本复核规划策略与失败轨迹，仅用于模拟器研发，不作量产安全依据。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/EugeneVinitsky/status/2128870740577669271" target="_blank"><span class="handle">@EugeneVinitsky</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://opengigaflow.github.io/blog/announcing-opengigaflow.html" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2128870364264398848/img/FHZxsC4iY2UQd4gu.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2128870364264398848/img/FHZxsC4iY2UQd4gu.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kami V1.21：把长文转社交卡片，尊重原稿和字体许可</div>
+  <div class="section"><div class="section-label event">一句话</div><p>V1.21.0 把社交卡片列为第九个模板，中英韩版本、八种纸色，并保留作者原文。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/tw93/Kami/releases/tag/V1.21.0" target="_blank">https://github.com/tw93/Kami/releases/tag/V1.21.0 ↗</a></p>
+    <p><a href="https://github.com/tw93/Kami" target="_blank">https://github.com/tw93/Kami ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先阅读仓库技能说明与脚本权限，在隔离目录让 Agent 将一段自己写的中文说明排成 3:4 卡片；核字距、截断、页图，再决定是否纳入发布流程。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方 release 实际写“小红书和 X”、三语言，不是原帖的 Instagram/五语言；不验证商业字体授权便不要商用仓耳今楷。发布于 12 月 3 日，本报为观察窗口内首次提及，非 12 月 6 日新发布；未运行。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>给技术长文做三张摘要卡，逐张比对原文与断行；需公司商用版时改选许可明确的字体。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/HiTw93/status/2129217980961538195" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Kami/releases/tag/V1.21.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYxgRJYa8AAL4AG?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYxgRJYa8AAL4AG?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ qiaomu-3d：Agent 参数化建模，先看水密报告</div>
+  <div class="section"><div class="section-label event">一句话</div><p>基于 Forma 的 3D skill 可生成参数化零件、四视图，并导出 STL/GLB 等文件。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/joeseesun/qiaomu-3d" target="_blank">https://github.com/joeseesun/qiaomu-3d ↗</a></p>
+    <p><a href="https://github.com/joeseesun/qiaomu-3d/blob/main/SKILL.md" target="_blank">https://github.com/joeseesun/qiaomu-3d/blob/main/SKILL.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先审 SKILL.md 与依赖再在隔离环境安装，用一个简单支架需求生成 .forma、看四视图和水密检查，导出 STL 后用打印切片器自行验尺寸。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>这是封装 Forma 引擎，不是把 Blender 压到 1MB；不适合写实雕刻、复杂已有 Blender 场景；含 GPL-3.0-or-later 及第三方许可注意。仓库说明已读但未执行。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>试一个带安装孔的简易支架，比对尺寸和孔径；工程受力/可制造性要另验。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2129212343330738189" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/qiaomu-3d" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYx6-aba4AAAFbg?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYx6-aba4AAAFbg?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Seltrans：Linux 划词学英语，先确认文本外发</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Fedora/GNOME/Wayland 的划词学习工具把翻译、词汇解析和带语境的本地单词本连起来。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://meta.appinn.net/t/topic/97799" target="_blank">https://meta.appinn.net/t/topic/97799 ↗</a></p>
+    <p><a href="https://github.com/yushun1990/seltrans" target="_blank">https://github.com/yushun1990/seltrans ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按仓库检查系统版本和安装包，在非敏感英文技术文档中选句、按 Alt+Q，看译文和词汇解析后收藏一个新表达；先配置自选的兼容 API。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>开发者自荐及仓库均表明语言分析走自配 AI 服务，选中文本可能外发且计费；目前未承诺 OCR/其他桌面环境或离线模型全功能。和昨日 VocabDict 的截图取词/本地词典不是同一产品；未安装。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>Fedora 用户在 GitHub issue 页面挑一段英文说明，收藏短语并回看原阅读语境；机密文档暂不接入。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2129090447381340344" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://meta.appinn.net/t/topic/97799" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ OpenAI Responses API 迁移 Skill：先保行为再比较成本</div>
+  <div class="section"><div class="section-label event">一句话</div><p>OpenAI Developers 插件提供迁移现有应用到 Responses API 的技能入口，作者说明用代表性任务评估迁移成效。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://developers.openai.com/learn/developers-codex-plugin#migrate-an-existing-app" target="_blank">https://developers.openai.com/learn/developers-codex-plugin#migrate-an-existing-app ↗</a></p>
+    <p><a href="https://www.linkedin.com/pulse/how-i-built-evaluated-one-openais-codex-skills-henry-broomfield-genje" target="_blank">https://www.linkedin.com/pulse/how-i-built-evaluated-one-openais-codex-skills-henry-broomfield-genje ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按官方插件页在 Codex /plugins 中定位 OpenAI Developers；选一个无敏感数据、已有回归测试的小项目，要求先给无代码改动的迁移计划，再分支迁移并跑原有工具/图片输出测试与费用对比。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方写“when migration skill is installed”而非保证每个环境自带；作者也明确迁移 Skill 不帮你自动评估改进。兼容网关、ZDR 与保留现有工具要先问清，不把作者节省金额当你的收益承诺；未安装。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>以一处 Chat Completions 调用的小服务做 A/B，逐项验证工具调用和费用；若网关暂不支持 Responses，不要强切。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2129200262896034110" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://developers.openai.com/learn/developers-codex-plugin#migrate-an-existing-app" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYxwUpJWkAAeC8q?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYxwUpJWkAAeC8q?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic AI 原生 SDLC：人审转向权限和审计闭环</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic 两份文章将需求、构建、测试与上线串成有版本证据的交接，并由安全负责人介绍最小权限、受限环境、CI 审查与人审关口。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这是 Anthropic 的自身实践与建议，不是任何企业可直接复刻的吞吐承诺；AI 写得更快，权限隔离、自动化复核和异常人工确认更不能省。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>管理编码 Agent 的团队可先选一个测试项目，把 intent→spec→PR→安全审查→发布证据做成可追踪链；不要把文中内部比例外推到自己的团队。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2129327785533444505" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2129322574639230976/img/zETj2oUV-niV3tg8.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2129322574639230976/img/zETj2oUV-niV3tg8.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 AI 写作：把模型当第一读者，不拿一键成稿当终稿</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic 工程经理 Felix Rieseberg 在个人文章主张先明确写作意图、自己写可丢弃初稿，再让模型批判结构、逻辑和句子。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这是作者的工作方法与观点，不是独立实验证明 AI 优于专业编辑；尤其事实和出处不能交由模型补写。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>写高风险对外文稿时可把“说什么、为谁写、初稿、挑错、核事实”拆成检查点，保留人对最终措辞的责任。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2129080325691064802" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://felixrieseberg.com/the-slop-machine-is-a-great-editor/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>抖音 CLI 能力收窄：原帖称命令数从 47 减至 9，并影响发布及互动分析；未找到可核对的官方前后命令清单，当前只作迁移风险提示，不据此改生产脚本。 <a href="https://x.com/op7418/status/2129073337582354760" target="_blank">→</a></li>
+    <li>Wanda 轻量 Telegram Bot：开发者称正做基于个人 Gemini 订阅的 Bot；仓库候选地址返回 404，授权、可用性与订阅合规性待补，暂不推荐安装。 <a href="https://x.com/fankaishuoai/status/2129085872075391051" target="_blank">→</a></li>
+    <li>Antigravity 香港澳门可用性：帖文称覆盖香港澳门并提及周活数字；暂无官方地区说明或统计口径，勿据此规划生产可用性。 <a href="https://x.com/MinLiBuilds/status/2129372726347641033" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
