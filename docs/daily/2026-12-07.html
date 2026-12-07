@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-07</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-07</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天最值得动手的是让 Agent 的输入输出有可核验的边界：Rockshot 把截图与标注变成 CLI；Datasette Apps 把数据库旁的小应用关进有权限的沙盒；Baseten 把模型好坏拆成冻结数据与可检查规则。Kaku 的远程传图和墨卡的浏览器海报入口适合小范围试，但这里仅核查了文档或上架信息，没有安装、运行或评测任何一款。
+本期X List页面采样覆盖不完整：采到118条记录、35位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Rockshot CLI：让编码 Agent 留下带标注的操作截图</div>
+  <div class="section"><div class="section-label event">一句话</div><p>macOS 菜单栏截图工具附带命令行助手，可截屏、截窗口、叠步骤标注并输出文件路径或 JSON，适合让 Agent 生成可复查的图文教程。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/joeseesun/rockshot/blob/master/docs/CLI.md" target="_blank">https://github.com/joeseesun/rockshot/blob/master/docs/CLI.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从发布页取 DMG 安装并首次打开 App；先执行 rockshot doctor 检查连接与屏幕录制权限，再用 rockshot capture window --active 获取截图，用 rockshot annotate PATH --step &quot;1@Sign in&quot; --box &quot;Sign in&quot; 加步骤框。先用一张无敏感信息的窗口截图试，不要默认把整屏送给 Agent。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>截图、标注、路径返回串成脚本比手工剪图更可重复。CLI 是 App 内助手，屏幕录制许可仍由 Rockshot 持有；macOS 13+，权限、锁屏与自动标注识别都可能阻断流程。这里只读了文档和发行页，未实机安装。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>做产品教学时，让代理捕获登录页并给关键按钮加编号；人工核查图中文字和隐私遮挡，再决定是否发布。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2129719382154867012" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/rockshot/blob/master/docs/CLI.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/joeseesun/rockshot/releases" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY5H14faEAAP2UT?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY5H14faEAAP2UT?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HY5IMXbaMAAIydZ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY5IMXbaMAAIydZ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Datasette Apps：让数据旁的 HTML 小应用有权限边界</div>
+  <div class="section"><div class="section-label event">一句话</div><p>在 Datasette 的 /-/apps 页面创建和托管 HTML/JavaScript 应用，用受控查询桥接本机数据；与昨天的“用聊天查 SQLite”的 Datasette Agent 是不同功能，不是今天首次发布的产品。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/datasette/datasette-apps" target="_blank">https://github.com/datasette/datasette-apps ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在已有 Datasette 环境执行 datasette install datasette-apps；授权 create-app 后到 /-/apps/create 建一张只读表格，给应用显式选可查询数据库与 stored query，再尝试一次无权限查询确认它被阻止。不要给不受信任的应用任意外发源。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>HTML 应用在 sandboxed iframe 里运行，数据桥继续遵循 Datasette 当前用户权限，外部 HTTPS 源默认受限；但插件提供的 Python external apps 不受同一 HTML 沙盒约束，管理员仍须审查。作者博客显示项目六月已推出，本次值得看的是应用工作流与昨日 Agent 查询插件的分工；未部署实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>给团队 SQLite 业务表做一个只读可视化页面，再检查匿名用户无法访问私有数据。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/simonw/status/2129697003789779187" target="_blank"><span class="handle">@simonw</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/datasette/datasette-apps" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://datasette.io/blog/2026/datasette-apps/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kaku：把 SSH 会话里的截图交给远端编码代理</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方 V0.31.0 发行说明写明：在 SSH pane 用 Cmd+V 粘贴截图时会传到远端并粘贴路径，远端 Claude Code 或 Codex 可据此读取图片。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/tw93/Kaku/releases" target="_blank">https://github.com/tw93/Kaku/releases ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从官方发布页下载 Mac DMG 或用 brew install --cask kaku；在非敏感测试 SSH 会话中复制一张图片，Cmd+V 后检查远端目标目录是否只收到预期文件及路径，确认传输边界再用于真实代码审查。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>远端 Agent 不必靠口述 UI 错误即可看到截屏。原帖说 V0.32，但可核实的发行页为 V0.31.0，未找到 v0.32 tag；纯黑主题等原帖其余版本主张不据此认定已发布。仅核发行说明，未实测远程传输。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>通过 SSH 操作远端开发机时，把本机错误截图贴给远端编码代理，先检查图中是否包含凭据。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/HiTw93/status/2129580368621932732" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Kaku/releases" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Kaku" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYx0_hTa8AAeY1m?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYx0_hTa8AAeY1m?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYx1AKqaYAEpC26?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYx1AKqaYAEpC26?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HYx1A2CaEAA-zmL?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYx1A2CaEAA-zmL?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Baseten 模型评测指南：训练之前先立规则和保留集</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方教程把“好答案”写成逐条可检查的触发条件，分开训练、开发、留出数据；代码查格式，独立模型评判事实依据，再与基线逐项对照。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://docs.baseten.co/post-training/evaluate" target="_blank">https://docs.baseten.co/post-training/evaluate ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从自己的工单里取一个脱敏的小样，定义 JSON 格式、证据归属等规则；把同一客户的数据放同一 split，固定 holdout；先跑格式代码校验，再在开发集人工抽查裁判，最后对候选与现用模型比较相同留出集上的错误案例。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>先验证现有模型能否达标，再判断是否值得后训练。官方示例需 Python 3.12+、uv、工作区 API key 与模型访问；37 条留出样本仅够示范而非精细排名，反复用 holdout 调参会污染结论。这里只阅读教程，没有执行其脚本。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>为客服工单摘要的严重等级与原文事实一致性建立回归测试，先检查高危工单切片是否退步。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2129503742898680065" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://docs.baseten.co/post-training/evaluate" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY2EW67aUAAa7Ax?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY2EW67aUAAa7Ax?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 墨卡 Chrome 扩展：网页选字直接生成海报</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Chrome 商店页面已能看到独立的“墨卡·文字海报生成”扩展：网页选文字后进工作室调字体、背景、留白，并导出 PNG 等图像。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://chromewebstore.google.com/detail/%E5%A2%A8%E5%8D%A1-%C2%B7-%E6%96%87%E5%AD%97%E6%B5%B7%E6%8A%A5%E7%94%9F%E6%88%90/deldmampomeodpfdhjkcdhofbepjnbmc" target="_blank">https://chromewebstore.google.com/detail/%E5%A2%A8%E5%8D%A1-%C2%B7-%E6%96%87%E5%AD%97%E6%B5%B7%E6%8A%A5%E7%94%9F%E6%88%90/deldmampomeodpfdhjkcdhofbepjnbmc ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从商店页核对开发者与扩展权限，再用一段自有文字做一张单图和一组长文图；检查署名、来源二维码及导出后的字体，避免未经授权引用他人长文。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>前期七日已刊只把文字转海报 Mac App 列为待观察；这次 Chrome 商店入口是可核的新进展，不把 Mac/iOS 客户端状态连带确认。无用户评分，隐私声明和实际导出品质尚待安装核查。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>把授权的产品说明中一段短句排版成社交卡片，人工核对字符是否断行或丢字。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2129575217475584046" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://chromewebstore.google.com/detail/%E5%A2%A8%E5%8D%A1-%C2%B7-%E6%96%87%E5%AD%97%E6%B5%B7%E6%8A%A5%E7%94%9F%E6%88%90/deldmampomeodpfdhjkcdhofbepjnbmc" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY3FWstaoAAvfYr?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY3FWstaoAAvfYr?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 SOV-Omni-1-Mini：语音输入到文本或工具调用的开放权重模型</div>
+  <div class="section"><div class="section-label event">事件</div><p>Salesforce 发布的模型卡与团队文章称，SOV-Omni-1-Mini 把语音编码器与 Gemma 4 主干结合，开放 Apache 2.0 权重；可接受英语语音并输出文字或结构化工具调用。发布文给出语音基准成绩，但并非本刊独立复测。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>它不是会直接说话的全双工模型：输出语音还需接 TTS，轮次结束后才响应；别把它与昨天介绍的 Haru 语音研究项目混成同一次发布。模型卡写 BF16 权重约 62.8 GB、建议单张 80GB H100/H200，算力与链路整合是主要门槛。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>做英文客服语音代理的团队可按官方 cookbook 先准备脱敏录音与模拟工具调用，自己评估延迟、口音、抢话及真实成本；中文电话场景不应按“多语支持”采购。当前仅核查官方文章与模型卡，未部署、未独立核基准。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129597082617180671" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2129596938203156480/img/3u0k1FFD6I-ELPj7.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2129596938203156480/img/3u0k1FFD6I-ELPj7.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Agent 工单作为共享状态：Harrison Chase 的转述建议用工单沉淀规格、长期状态和异步人审；可在单个内部任务上尝试，但目前只见转述，效果与原始上下文待核 <a href="https://x.com/shao__meng/status/2129398675290173832" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>

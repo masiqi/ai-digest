@@ -5,8 +5,16 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:46:14 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:42:29 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/07 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-07.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-07.html</guid>
+      <description>今天最值得动手的是让 Agent 的输入输出有可核验的边界：Rockshot 把截图与标注变成 CLI；Datasette Apps 把数据库旁的小应用关进有权限的沙盒；Baseten 把模型好坏拆成冻结数据与可检查规则。Kaku 的远程传图和墨卡的浏览器海报入口适合小范围试，但这里仅核查了文档或上架信息，没有安装、运行或评测任何一款。
+本期X List页面采样覆盖不完整：采到118条记录、35位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</description>
+      <pubDate>2026-12-07T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/06 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-06.html</link>
