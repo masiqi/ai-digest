@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-08</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-08</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天值得动手的是把代理操作关进可回退的流程：文件整理先审计划再移动，手机自动化先在空账号模拟器试；语音识别有新开放权重，实时视频则仍是多卡和许可门槛，不要把“有权重”理解成开箱即用。
+本期从X List页面有界采样：采到131条记录、32位可识别作者、58次DOM观察、50次滚动；采样不完整，成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。
+本期工具的“已核”是读过来源，不代表安装或实测。七日已刊项目若无可验证增量不重复介绍。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ tidybot：给文件整理代理加一层可审计划和撤销</div>
+  <div class="section"><div class="section-label event">一句话</div><p>独立CLI负责扫描、生成可审的移动/改名计划及撤销，判断由外部编码代理完成，本身不内置模型。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/mondaychen/file_organizer" target="_blank">https://github.com/mondaychen/file_organizer ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先在复制的十个非敏感测试文件上配置目标文件夹规则，用 `tidybot scan` 看清单，再让代理 `propose`，本人审 `plan show` 后执行 `apply`，故意放错一项检验 `undo --last` 是否恢复原名；达不到可完整撤销就不接真实下载目录。仓库要求较新的 Node 版本；这是建议试验，本站未安装。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>摘要按内容哈希缓存、计划先于移动，还提供PDF与办公文档预览，减少重复读全文的成本。其保护敏感文件是仓库设计主张，不等于对全部私有内容安全；首次不用含证件和客户资料的目录。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/mengdi_en/status/2129991330462122316" target="_blank"><span class="handle">@mengdi_en</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/mondaychen/file_organizer" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2129989830671032320/img/PMuG6BxF4Rz9pJYc.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2129989830671032320/img/PMuG6BxF4Rz9pJYc.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Cohere Transcribe 2：把中文转写与词级时间戳纳入本地试验</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Cohere公开2B与450M语音识别权重，支持包括中文在内的14种语言、自动识别和逐词时间戳。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://cohere.com/blog/transcribe-2" target="_blank">https://cohere.com/blog/transcribe-2 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先用官方演示试三段授权中文录音（清晰朗读、口语夹英文、背景噪声），各保存转写和时间戳；拿当前Whisper流程作相同音频的基线，逐句人工标注关键人名与漏词。仅在正确率和时间戳均满足自己业务要求时再按模型卡部署；不把英文榜单当中文胜负。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方给出Apache 2.0与两档规模；其排行榜成绩由官方公布并依赖特定评测集。Nano模型卡要求Python 3.11+和当前Transformers源码能力，普通环境未必可直接安装。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129956614333702191" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://cohere.com/blog/transcribe-2" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY8gPh_bkAA0wSH?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY8gPh_bkAA0wSH?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Sico-GUI：在隔离安卓模拟器试截图驱动的Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>微软公开0.8B至9B四档安卓GUI模型，按截图输出点击、输入、滚动等结构化动作。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/microsoft/Sico-GUI-9B" target="_blank">https://huggingface.co/microsoft/Sico-GUI-9B ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从2B模型卡与Sico仓库的ADB harness文档开始，只在无支付账号的安卓模拟器跑“打开设置并切换Wi-Fi”这一可回读任务；逐步保留截图、动作和结束状态，误点立即停止。9B需GPU与vLLM，不是手机端即装即用。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>微软报告的9B AndroidWorld任务成功率61.5%是其三次运行均值，不是我们复测，更不能外推生产App；截图可能含恶意提示，多步错误与误报完成都需人审。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129971130723414252" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/microsoft/Sico-GUI-9B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 反转X：让跨语言读写X变成可控的浏览器扩展</div>
+  <div class="section"><div class="section-label event">一句话</div><p>商店已列出中文/英文帖双向翻译、写中文转英文发出与查看原文，仓库开放源码。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://chromewebstore.google.com/detail/%E5%8F%8D%E8%BD%ACx/obmlaaieblelhllbllnnlnckjklndbmi" target="_blank">https://chromewebstore.google.com/detail/%E5%8F%8D%E8%BD%ACx/obmlaaieblelhllbllnnlnckjklndbmi ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>安装前读权限和隐私说明，先在非敏感公开帖切换翻译与原文；写一条测试草稿，发出前检查译文和是否启用中文原样发，不要让机器翻译自动代替最终校对。API密钥须自行配置，服务出错会回退Google翻译。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>商店、仓库及隐私说明可核其功能设计；开发者称无自有服务器，但帖子与草稿会发送到选定第三方翻译服务，不要把“本地存密钥”理解为文本永不外发。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/AlchainHust/status/2129930943549018165" target="_blank"><span class="handle">@AlchainHust</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://chromewebstore.google.com/detail/%E5%8F%8D%E8%BD%ACx/obmlaaieblelhllbllnnlnckjklndbmi" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY8H8VNagAA38lx?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY8H8VNagAA38lx?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ OpenGame：让编码代理做游戏原型，先核模板与平台限制</div>
+  <div class="section"><div class="section-label event">一句话</div><p>开源仓库提供编码代理驱动的游戏制作、模板和多渠道发行工作流。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/nexu-io/opengame" target="_blank">https://github.com/nexu-io/opengame ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从仓库文档挑一款许可证清楚的小型模板，先在本地改一个角色动作并运行，核源码和可玩性；再审目标发行平台政策及广告SDK许可，不直接相信“一键导出Playgama包”的帖文说法。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>与单纯游戏分发故事不同，它把代理、模板与发布连成流程；仓库功能范围广，但本期没有运行或证实300+模板数量及导出质量。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/tuturetom/status/2129916586643312906" target="_blank"><span class="handle">@tuturetom</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/nexu-io/opengame" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY7yU8RakAAhfaz?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY7yU8RakAAhfaz?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Formal Papers：核Lean证明前先核它证明了什么</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Google DeepMind公开PaperLib和按年份分库的Lean 4数学及计算机科学论文形式化材料。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/google-deepmind/formal-papers" target="_blank">https://github.com/google-deepmind/formal-papers ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>挑一篇与你领域相关的形式化样本，阅读原论文与该样本README，用仓库列出的 `lake exe axioms` 审计依赖，再逐项对照定义与定理陈述；出现megatheorem公理或原命题误译就停止把“编译通过”当学术证明。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>内核可检验形式化推导，但官方明确AI生成的定义和陈述可能错，megatheorem是未证公理，仓库也不是正式支持产品。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129893807395389715" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/google-deepmind/formal-papers" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Cohere实时转录界面：用停顿分段模拟流式，而不是假称模型原生流式</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Simon Willison记录了在Mac上运行Cohere语音转文字模型并制作上传、麦克风和实时显示界面的过程。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank">https://simonwillison.net/2026/Dec/7/transcribe-2/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先看作者演示，准备20秒授权录音，在停顿处分段后重识别逐渐增长的音频，观察旧词被修正的次数与端到端延迟；若字幕不能接受反复回写，继续用现有转写。作者已纠正推文中的“文本转语音”，实际是语音转文字。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>实时效果来自界面按停顿重复处理至20秒上限，不是模型直接支持原生流式；这是一种交互设计实例，不声称本期已安装作者代码。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/simonw/status/2130056958887780487" target="_blank"><span class="handle">@simonw</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY882OBbkAAse-V.jpg" target="_blank"><img src="https://pbs.twimg.com/media/HY882OBbkAAse-V.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Vidu S3：实时视频权重已可读，部署和许可仍是门槛</div>
+  <div class="section"><div class="section-label event">事件</div><p>官方权重页列出Avatar与Editing的Pro/Mini及1080p多卡流式方案，论文解释实时角色动作和视频编辑；权重页提示需要访问资格，另有社区许可。
+链接：https://huggingface.co/GensPI/Vidu-S3</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>不把“公开权重”说成零门槛开源；官方代码仓库链接本次读取返回404，代码实际可得性尚未核实。模型卡和论文支持其架构描述，但实时性能是作者实验条件下的主张。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>视频团队可先核账户访问、显存和许可证；只有具备多GPU及许可条件才值得安排小范围部署评估。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/berryxia/status/2129952911065276837" target="_blank"><span class="handle">@berryxia</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/GensPI/Vidu-S3" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2129939769723703296/img/CFyl2q8kuXwLai4J?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2129939769723703296/img/CFyl2q8kuXwLai4J?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 MFlashKV：GPU/NPU直连NVMe研究值得读，SSD操作风险大</div>
+  <div class="section"><div class="section-label event">事件</div><p>MiniMax仓库公开4KiB块读写路径和CUDA、昇腾后端；目标机器内核模块将独占NVMe控制器。
+链接：https://github.com/MiniMax-AI/MFlashKV</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这不是普通笔记本SSD的即插即用缓存；CUDA路径需Hopper及DOCA/RoCE等条件，写块可能覆盖文件系统元数据。帖子“160倍成本、速度不降”和股价联系未从已读README核实。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>基础设施团队先在可覆盖数据的专用离线盘研究读路径与硬件条件，勿拿生产盘试写，也不要据此做股市因果推断。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2129976513366012268" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY8yVf7bsAAehfG?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY8yVf7bsAAehfG?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Joka画布增强：作者预告Mermaid与图文混排、快捷键归集；尚未核正式上线，证据待补 <a href="https://x.com/vista8/status/2129984676110741775" target="_blank">→</a></li>
+    <li>Google/Kaggle AI评测五日课程：报名线索来自帖文，课程入口和条件未核，证据待补 <a href="https://x.com/shao__meng/status/2130095128723255562" target="_blank">→</a></li>
+    <li>Happy Wan在OpenDesign：平台自称已接入并报每秒0.05美元，套餐与效果比较未核，证据待补 <a href="https://x.com/OpenDesignHQ/status/2130007234541445196" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
