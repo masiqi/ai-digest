@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-09</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-09</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天有两条真正落到工作流里的线索：图像生成正在从“一次性出图”变为局部可控编辑；编码 Agent 的下一步不是无限堆工具，而是用可审的规格、权限边界与真实评测约束它。Nano Banana 3 的分层和蒙版编辑来自谷歌正式公告，不应把社交媒体的横评排名写成独立实测；EGM、Freehand各自提供相反方向的工程实验，不能把发布方样本当成普遍结论。
+
+本期从X List页面有界采样：采到126条记录、33位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。本期覆盖不完整。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Nano Banana 3：局部改图与可编辑图层，别把宣传横评当实测</div>
+  <div class="section"><div class="section-label event">一句话</div><p>谷歌12月8日发布图像生成与编辑模型，官方明确局部区域改动、透明PNG、分层SVG及上采样等能力；Gemini应用与企业API的可用范围不同。
+原文：https://x.com/dotey/status/2130369392919900410</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ ↗</a></p>
+    <p><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3" target="_blank">https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在实际可用的Gemini图像入口先用产品照片做单物体替换、蒙版保护背景，再按自己的订阅资格或企业API条件查SVG导出；保留原图与结果逐张比对。未在本期安装或测试。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>电商主图和品牌素材过去需要抠图、调色、重排文字多步，分层交付可能减少返工；谷歌公告与Cloud页可核功能，但免费资格、不同渠道开放进度与最终成品质量以账号和任务为准，不采信未经完整方法披露的“百组胜负”。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2130369392919900410" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Elephant-Goldfish Model：有上下文写规格，用陌生评审找漏洞</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Google组织下的开源插件让“Elephant”写设计，“Goldfish”在不继承原对话的会话里审设计缺口，最终由人审批取舍。
+原文：https://x.com/shao__meng/status/2130110455905648913</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/google/elephant-goldfish-model" target="_blank">https://github.com/google/elephant-goldfish-model ↗</a></p>
+    <p><a href="https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md" target="_blank">https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从仓库的getting_started选适配自己的编码代理插件，在小功能上先跑brainstorm/draft/review，把未声明假设记录到规格后再实现。未安装；无新鲜隔离会话就不要假装完成Goldfish审查。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>适合多人维护代码库的需求澄清与风险评审；项目明确不是受官方支持的Google产品，审稿也不能替代测试、代码审查及人工决策。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2130110455905648913" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/google/elephant-goldfish-model" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY-sKOZbwAAvfyf?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY-sKOZbwAAvfyf?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Freehand：只给Bash与模型自管上下文的极简Harness</div>
+  <div class="section"><div class="section-label event">一句话</div><p>微软开源的Agent运行方式尽量减少预设工具和提示结构，把操作选择交给前沿模型。
+原文：https://x.com/Gorden_Sun/status/2130331410615730618</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/microsoft/FreeHand/blob/main/README.md" target="_blank">https://github.com/microsoft/FreeHand/blob/main/README.md ↗</a></p>
+    <p><a href="https://github.com/microsoft/FreeHand/blob/main/docs/security.md" target="_blank">https://github.com/microsoft/FreeHand/blob/main/docs/security.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先看README的macOS/Linux安装与模型接入，再在丢弃型容器或虚拟机里用一个小型代码修复任务比对常用代理，记录任务通过率、费用及安全事件。未安装或复跑论文实验。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方给出的多任务优势限于特定模型与试验设置，较弱模型反可能更差；安全文档写明没有内建沙箱和逐条授权，运行命令继承用户权限与环境变量，绝不能直接给不可信仓库和个人凭据。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2130331410615730618" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/microsoft/FreeHand/blob/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/microsoft/FreeHand/blob/main/docs/security.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZB1Huca4AAeds4?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZB1Huca4AAeds4?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Strata 0.2.29：Qwen4本地部署的新入口，而不是模型首次发布</div>
+  <div class="section"><div class="section-label event">一句话</div><p>版本将三款GSQ-RCO量化模型搬进图形模型列表，并更新MTP与可选DFlash2；6GB显存“能启动”不等于全部权重在显存或实际流畅。
+原文：https://x.com/appinn/status/2130305872538558567</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://appinn.com/strata-0-2-29/" target="_blank">https://appinn.com/strata-0-2-29/ ↗</a></p>
+    <p><a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.29" target="_blank">https://github.com/Niko1221/Strata/releases/tag/v0.2.29 ↗</a></p>
+    <p><a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata" target="_blank">https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>Windows/Linux按官方0.2.29发行页选量化包；12GB显卡先看Compact，6GB环境预留内存/磁盘卸载与至少模型包加查找表的空间，固定同一提示对照延迟。Mac本次应用包仍在0.2.28，不把新NVIDIA功能套用给Mac。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相对12月5日已刊Qwen4权重，本次增量是推理器的GUI、MTP提速与RTX专用DFlash2；速度数字是开发方给定卡和提示下测试，质量受量化影响。未安装实测。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2130305872538558567" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://appinn.com/strata-0-2-29/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Niko1221/Strata/releases/tag/v0.2.29" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZBd5wxWIAEWZ_h?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZBd5wxWIAEWZ_h?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Pake v3.22：常用AI网页可驻留菜单栏或系统托盘</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Pake更新原生菜单、未读角标和Mac/Windows托盘弹窗，把常用网站封为独立窗口；不是新AI模型。
+原文：https://x.com/HiTw93/status/2130305144990683322</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/tw93/Pake/releases" target="_blank">https://github.com/tw93/Pake/releases ↗</a></p>
+    <p><a href="https://pake.run/docs/app" target="_blank">https://pake.run/docs/app ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在Pake App粘贴网页地址建应用或用免费开源CLI打包自己的合规网站，再按发布日志确认目标系统和托盘行为；未安装。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>适合频繁切换Gemini、文档和仪表盘的桌面工作流；桌面应用与免费CLI是不同交付物，非官方WebView可能触发站点登录限制，Pake已移除微信预设，别用它登录受限制账号。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/HiTw93/status/2130305144990683322" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Pake/releases" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://pake.run/docs/app" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HYyFaJHbIAAYCkA?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HYyFaJHbIAAYCkA?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Hugging Face Training Agents Course：从Trace评测到训会用工具的小模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>新课程规划八个单元，覆盖SFT、蒸馏和RL，并以真实Agent轨迹及保留集评测为主线；目前仅0—2单元上线。
+原文：https://x.com/shao__meng/status/2130106994854080800</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/learn/training-agents-course/unit0/introduction" target="_blank">https://huggingface.co/learn/training-agents-course/unit0/introduction ↗</a></p>
+    <p><a href="https://github.com/huggingface/training-agents-course" target="_blank">https://github.com/huggingface/training-agents-course ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先免费读导论与Unit 1的trace和评测设计，拿一个能运行Python的封闭任务集跑基线，再决定是否做Unit 2的HF Jobs练习；练习消耗账号额度，不能当作全免费训练。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>对本地、隐私或高频任务的小模型可做针对性训练；若现成前沿模型足够且成本可接受，官方反而建议不要急着自训。课程后续单元尚未开放，不宣称已经完成八单元。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2130106994854080800" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/learn/training-agents-course/unit0/introduction" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/huggingface/training-agents-course" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY-pAr2boAAanyX?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY-pAr2boAAanyX?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HY9UQQma4AAz_1X?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY9UQQma4AAz_1X?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Antigravity橙皮书英文版：按同一个小站案例练权限与验收</div>
+  <div class="section"><div class="section-label event">一句话</div><p>作者仓库列有170页英文PDF/EPUB与150页中文版本，围绕需求交代、权限、Review到上线串联Antigravity实操。
+原文：https://x.com/AlchainHust/status/2130286281611472959</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/alchaincyf/antigravity-orange-book" target="_blank">https://github.com/alchaincyf/antigravity-orange-book ↗</a></p>
+    <p><a href="https://github.com/alchaincyf/antigravity-orange-book/blob/main/README.md" target="_blank">https://github.com/alchaincyf/antigravity-orange-book/blob/main/README.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从仓库先选中文或英文版，用自己的非敏感小项目按章节练“需求—权限—验收”，尤其逐项检查部署前文件和公开资源。只核对了仓库目录与README，未逐页验证书中操作或执行案例。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/AlchainHust/status/2130286281611472959" target="_blank"><span class="handle">@AlchainHust</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/alchaincyf/antigravity-orange-book" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/alchaincyf/antigravity-orange-book/blob/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HY_beb9bkAEUDsQ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HY_beb9bkAEUDsQ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Theta：直接读模型权重的研究，重建精度仍是边界</div>
+  <div class="section"><div class="section-label event">事件</div><p>Weight Space Labs发布Theta及代码、权重集合；将五万个开源模型的权重作为训练数据，把模型映射到潜空间，用于嵌入、重建和有限样例的优化。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>模型本身成为数据模态值得追踪，但官方示例中ResNet-50原始ImageNet精度76.3%，重建后60.4%，潜空间10步细化后67.4%；不能说已经能无损复制或替代训练。研究所述速度增益来自指定小任务与试验设置，未独立复现。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2130322757875556461" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://weightspacelabs.ai/theta" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/weightspacelabs/theta" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/collections/weightspacelabs/theta" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZBtOytaMAEpGO7?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZBtOytaMAEpGO7?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Feynman-0 Flash：科学Agent做物理任务RL，成果与部署门槛同看</div>
+  <div class="section"><div class="section-label event">事件</div><p>BenchFlow在GLM-5.3-Flash上训练rank-32 LoRA科研Agent，论文描述六百余原创任务、筛选后实际训练集及跨物理/其他科学的评测；Hugging Face模型卡提供条件和部署说明。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这提示垂直科研任务的可验证环境可能迁移出通用解决问题能力；但部分基准与基线不在同一设置，HF下载需申请访问、完整模型体量很大，不能写成普通个人设备即装即用。未运行模型。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2130325350320341476" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/benchflow/Feynman-0-Flash" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/html/2612.07814" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic FDE：企业Agent上线的难点往往不在原型</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic前线部署工程师公开五阶段十三步，从用例是否适合Agent、需求文档与验收标准，到shadow mode、上线签字和持续抽样评测。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>与近期已刊Anthropic内部软件开发生命周期安全实践不同，这篇是客户项目交付方法；优先做系统权限、业务专家和风险签字，比只演示原型更接近可落地。属于官方经验而非通用实施成效保证。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2130278112940429620" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZBEpR4aAAACSMc?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZBEpR4aAAACSMc?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 VLX-Decide（早期信号）：多模态决策模型的预览权重与正式发布要分清</div>
+  <div class="section"><div class="section-label event">事件</div><p>OmAI公开候选打分式决策接口与演示，HF目前另有27B预览模型；仓库仍将2B/27B正式checkpoint标为Coming Soon。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>单次对候选选项评分可能适合GUI选择或视频片段筛选，但97毫秒来自发布方特定条件，预览权重说明需要大显存及专用许可，不可称普适端侧可用或完成独立基准验证。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiangxiang103/status/2130318344981262375" target="_blank"><span class="handle">@xiangxiang103</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/om-ai-lab/VLX-Decide" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/omlab/VLX-Decide-1.0-27B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2130287098137923584/img/Ou_F7Za6KDI374rR?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2130287098137923584/img/Ou_F7Za6KDI374rR?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
