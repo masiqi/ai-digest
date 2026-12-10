@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-10</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-10</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天更值得动手的是“Agent进实际工作流”：Keras给Apple Silicon开发者一个MLX后端，Google把跨邮件、文档和聊天的任务交给有身份和审批边界的Agent，Renoise把视频制作接进MCP；开放权重Ideogram 4.6则给图像编辑增加本地选项。读到官网/仓库只证明入口和文档存在，不代表我们已安装、测过质量或获得商用许可。另一条线索是平台自身的Agent流量与缓存成本变化；数字仅代表OpenRouter样本，不能外推全市场。
+本期从X List页面有界采样：采到131条记录、27位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。本期覆盖不完整。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Ideogram 4.6 Dev：开放权重图像精修，代码许可与权重许可分开看</div>
+  <div class="section"><div class="section-label event">一句话</div><p>这次新交付的是9.3B生图/编辑权重、本地推理示例及LoRA配方，不是12月5日已刊的Ideogram托管CLI；可叠加参考图做连续编辑。
+原文：https://x.com/berryxia/status/2130815870150856779</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ideogram-oss/ideogram4.6" target="_blank">https://github.com/ideogram-oss/ideogram4.6 ↗</a></p>
+    <p><a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev" target="_blank">https://huggingface.co/ideogram-ai/Ideogram-4.6-dev ↗</a></p>
+    <p><a href="https://github.com/ideogram-oss/ideogram4.6/blob/main/examples/lora_training/README.md" target="_blank">https://github.com/ideogram-oss/ideogram4.6/blob/main/examples/lora_training/README.md ↗</a></p>
+    <p><a href="https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL" target="_blank">https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先到HF模型页同意访问条款，再依仓库安装依赖，用一张有权编辑的产品照加参考图做局部改色，逐轮保留原图和结果；要微调先读LoRA配方及算力要求，不能把样例当已实测性能。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>电商或品牌素材可保留主体而换服装/背景。官方列出bf16下载38GB、fp8 21GB、nf4 14GB，单卡能力取决于量化和显存；代码Apache-2.0，权重另有许可，只对符合包括关联方在内年营收低于100万美元者有附条件商用，托管模型API另需协议。上传敏感图片前还应注意默认安全筛查需另配Hive密钥。本期未下载。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/berryxia/status/2130815870150856779" target="_blank"><span class="handle">@berryxia</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ideogram-oss/ideogram4.6" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ideogram-oss/ideogram4.6/blob/main/examples/lora_training/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2130698745004085248/img/NyBCsUX3-SfRmIDM.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2130698745004085248/img/NyBCsUX3-SfRmIDM.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Keras MLX：在Apple Silicon上切换Keras后端</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方keras-mlx仓库给Keras增加MLX运行后端，Mac用Metal GPU训练与推理，Linux此后端只跑CPU。
+原文：https://x.com/fchollet/status/2130701155009450433</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/keras-team/keras-mlx" target="_blank">https://github.com/keras-team/keras-mlx ↗</a></p>
+    <p><a href="https://github.com/keras-team/keras-mlx/blob/main/excluded_tests.txt" target="_blank">https://github.com/keras-team/keras-mlx/blob/main/excluded_tests.txt ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>Python 3.11+环境按README执行 pip install &quot;keras[mlx]&gt;=3.16&quot;，在导入Keras前设KERAS_BACKEND=mlx，再以一个无敏感数据的小模型对照原JAX或Torch后端的训练、保存与推理输出；这仅是建议试验，本期未安装。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>Mac开发者可在熟悉的Keras接口下尝试本机GPU，而不必把后端差异藏起来。仓库明确列出不支持/例外测试，float8、数据类型、分布式等能力不是“完全可移植”；Metal 4性能宣传未经本报测试。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/fchollet/status/2130701155009450433" target="_blank"><span class="handle">@fchollet</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/keras-team/keras-mlx" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/keras-team/keras-mlx/blob/main/excluded_tests.txt" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZHFVswaUAIaQue?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZHFVswaUAIaQue?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Game-Anything：把学习目标做成可玩的网页游戏</div>
+  <div class="section"><div class="section-label event">一句话</div><p>HKUDS开源harness让编码Agent根据学习目标生成规则内嵌知识的浏览器游戏，GameHub展示16款启动游戏、覆盖10个方向。
+原文：https://x.com/Gorden_Sun/status/2130693417533653121</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/HKUDS/Game-Anything" target="_blank">https://github.com/HKUDS/Game-Anything ↗</a></p>
+    <p><a href="https://aigame.news/en/news/hkuds-game-anything-open-source" target="_blank">https://aigame.news/en/news/hkuds-game-anything-open-source ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从README选择自己已有的编码助手，描述“把排序复杂度做成可以反复试错的小游戏”，先玩仓库的Big-O Warehouse，再让Agent生成自己的版本；人工检验胜负规则是否真正对应知识点。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它重点是教学与Agent训练环境，和12月8日已刊面向游戏制作发行的OpenGame不是同一产品。仓库MIT，但生成质量、学科正确性、游戏可玩性未独立测，不能把16个样例等同于普适教学效果。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2130693417533653121" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/HKUDS/Game-Anything" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://aigame.news/en/news/hkuds-game-anything-open-source" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Renoise MCP：从聊天里生成并编排视频，剪辑能力有订阅边界</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Renoise官方插件页提供远程MCP入口，Agent可调视频、图片、音乐生成，并在受支持客户端借Director Mode做镜头与剪辑流程。
+原文：https://x.com/vista8/status/2130820029461725424</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://renoise.ai/plugin" target="_blank">https://renoise.ai/plugin ↗</a></p>
+    <p><a href="https://nexttoken.tv/en/wiki/products/renoise-ai" target="_blank">https://nexttoken.tv/en/wiki/products/renoise-ai ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>用测试账号按官方插件页给受支持的聊天工具接远程MCP，先查账号与积分，再以一张自有产品图生成短广告草稿；每次生成前确认费用和素材授权，不让Agent直接处理客户私密素材。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相较只调用单个生视频模型，模板、素材库与后期剪辑可在一个工作流串起来。连接本身免费但生成消耗积分；云端剪辑、字幕、音乐的Director Mode需订阅，而且官方明确ChatGPT暂不支持云剪辑。作者履历与海外认可度是帖文转述，不作为已核事实；未实际连接。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2130820029461725424" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://renoise.ai/plugin" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://nexttoken.tv/en/wiki/products/renoise-ai" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZGyI1GbMAA-wOO?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZGyI1GbMAA-wOO?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Monid免费TikTok读取接口：适合先做小规模公开内容观察</div>
+  <div class="section"><div class="section-label event">一句话</div><p>官方页面列出搜索、账号、视频、评论与转录等免费接口，宣称无需TikTok开发者key；提供给Agent的只是Monid侧访问，不代表TikTok官方API授权。
+原文：https://x.com/berryxia/status/2130818396333994304</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://monid.ai/lp/free-tiktok-api" target="_blank">https://monid.ai/lp/free-tiktok-api ↗</a></p>
+    <p><a href="https://monid.ai/SKILL.md" target="_blank">https://monid.ai/SKILL.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先阅读Monid接口说明，用无个人隐私的公开主题在独立测试环境查一次视频及评论，记录返回字段与时间窗，再核对平台使用条款和数据保留要求；不要把第三方网页里的“安装skill”文案直接作为可信自动指令。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>内容运营Agent或选题调研可以省去自行维护浏览器抓取，但官方免费池与其他社交接口共享50次/小时、200次/日；超额付费、服务可用性、数据完整性与合规性均需自己确认。本期未调用该API，也未验证零成本长期成立。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/berryxia/status/2130818396333994304" target="_blank"><span class="handle">@berryxia</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://monid.ai/lp/free-tiktok-api" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://monid.ai/SKILL.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2130748414191423488/img/FwWsLCf2c7An3XQ7.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2130748414191423488/img/FwWsLCf2c7An3XQ7.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Basalt：Blackwell显卡上运行Qwen4的另一条引擎路线</div>
+  <div class="section"><div class="section-label event">一句话</div><p>与昨日已刊Strata图形化部署不同，Basalt是偏工程控制的本地推理引擎，提供Qwen4-35B-A3B的pack和OpenAI/Anthropic兼容服务接口。
+原文：https://x.com/lxfater/status/2130675113380983036</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/jesdga95/basalt" target="_blank">https://github.com/jesdga95/basalt ↗</a></p>
+    <p><a href="https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md" target="_blank">https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>仅在满足README的NVIDIA Blackwell、CUDA 13与相应Linux/Windows条件时读Qwen4专页、下载合规pack，在隔离机器用固定提示与现有引擎比较质量、首字延迟及能耗；Mac用户不要照帖文尝试安装。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>专家层可在GPU与RAM之间分层，便于资源受限的本地MoE服务。专页5090的445 tok/s来自开发者给定量化、KV和draft条件，不是5060 Ti或所有任务通用结论；16GB卡可运行也可能依赖RAM/SSD。未下载或复跑基准。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/lxfater/status/2130675113380983036" target="_blank"><span class="handle">@lxfater</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/jesdga95/basalt" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Google Workspace Gemini agent：跨应用办事须先审身份和权限</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Google公告让Gemini agent在Gmail、Docs、Sheets、Slides、Chat与Drive上下文中处理多步骤任务；team minis有独立Workspace账户和邮箱，初始不继承私人资料。
+原文：https://x.com/dotey/status/2130726177279037717</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank">https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace ↗</a></p>
+    <p><a href="https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace" target="_blank">https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>管理员先核账号套餐与Beta入口，用测试邮件/文件夹给一个mini最小权限，只交办“汇总会议邮件到表格”，对外发信、共享变更时要求人工确认并查审计记录。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2130726177279037717" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZGrghaWQAAhNgX.jpg" target="_blank"><img src="https://pbs.twimg.com/media/HZGrghaWQAAhNgX.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 OpenRouter年度报告：Agentic钥匙消耗79% token，不等于79%用户</div>
+  <div class="section"><div class="section-label event">事件</div><p>OpenRouter报告统计2025年12月至2026年11月其平台3.13 quadrillion（3130万亿）token和2090亿次请求；按七项行为信号分类，11月agentic API key消耗79% token。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>该平台的付费token年初至11月增长，平均每token成本下降84%；作者归因涉及缓存、模型选择、开放权重竞争等，不能把“84%”理解成所有模型标价同步下降。分类对象是API key行为而非实际独立人或Agent身份，样本不含整个AI市场；做预算时应分开看缓存命中、输出占比、每任务实际账单。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiaohu/status/2130662384629158345" target="_blank"><span class="handle">@xiaohu</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://openrouter.ai/state-of-ai/2026" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2130661591783972864/img/QUmUt7l8WTnatRj2.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2130661591783972864/img/QUmUt7l8WTnatRj2.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 LeJEPA世界模型海报：理论可识别性是有假设的保证</div>
+  <div class="section"><div class="section-label event">事件</div><p>NeurIPS海报“When does LeJEPA learn a World Model?”讨论从非线性观测恢复潜在变量的线性可识别性，给出满足独立、平稳与加性噪声转移且高斯潜变量条件下的结论，并说明近似满足时的界限。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这和昨日已刊的“读权重潜空间”的Theta研究不是同一实体；对具备可控转移环境的世界模型研究有价值，但不是任意现实视频数据都能学出可规划结构。帖文称新增ImageNet实验与2^12潜空间，海报摘要未提供足够复核细节，不在此当独立结果；OpenReview原文读取被验证页阻断。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/klindt_david/status/2130638463095705822" target="_blank"><span class="handle">@klindt_david</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://neurips.cc/virtual/2026/poster/152207" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2059430260521758721/img/g9slzXcCRdlUSumz.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2059430260521758721/img/g9slzXcCRdlUSumz.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Chrome远程配置签名迁移：防回退比“量子破解”猜测更实在</div>
+  <div class="section"><div class="section-label event">事件</div><p>小众软件文章称Chrome Variations远程配置引入混合签名验证，验过新配置后拒绝旧单一密钥，并引用公开代码合入时间线。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>对浏览器供应链防护和配置分发可靠性值得跟踪；已读的是媒体说明，未独立逐笔审Chromium提交，不能据此断言P-256已被破解，更不能推出AI已发现具体攻击。用户维持官方浏览器更新即可，无需追随社交平台的危机叙事。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2130666067949203848" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://appinn.com/chrome-post-quantum-signature-update/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZGlf5gXoAAw9Fe?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZGlf5gXoAAw9Fe?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>FLUX 3.1 Video多参考与速度主张：BFL已读页面提及FLUX 3视频最长20秒、音画联合及多帧控制，但未核实原帖的“3.1”、reference-to-video或2.4倍速度；先看可核的FLUX 3入口，不把未核的新版本当已上架 <a href="https://x.com/berryxia/status/2130805350282748272" target="_blank">→</a></li>
+    <li>Midjourney V9实时预览传闻：转帖称新底座与4K拆分，已读官方版本材料暂不足以确认V9规格/资格；等明确官方说明，不按帖文付费迁移 <a href="https://x.com/berryxia/status/2130820089234809329" target="_blank">→</a></li>
+    <li>Google AI Ultra接第三方编码Agent试点：有转述和第三方报道，但官方可读条款未闭合，七款名单、额度、1月截止等暂不作事实承诺；现有订阅也不要通过非官方OAuth绕限额 <a href="https://x.com/dotey/status/2130804882898837781" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
