@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-15</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-15</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>电脑操作正在从“截图—等待—点击”的轮次模式走向更连续的桌面协作。OpenAI 为符合资格的 Mac 用户分批推出 Skydive，DeepSeek 则发布带电脑操作能力的 V4.1-Flash-1214 模型及接入说明。两者不是同一产品、同一可用范围：前者是 ChatGPT 桌面端体验，后者是模型与客户端/工具链组合。做自动化之前，应先核对权限、可用席位、任务中断方式及敏感信息边界。OpenAI 的速度数字和 DeepSeek 的基准分数均来自发布方，本期没有独立实测。
+本期从X List页面有界采样：采到129条记录、32位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。采样覆盖不完整。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Skydive：在 Mac 上边讲边看、让 ChatGPT 指点或操作屏幕</div>
+  <div class="section"><div class="section-label event">一句话</div><p>OpenAI 在 ChatGPT macOS 桌面端分批推出实时桌面协作，可按语音/文字要求指路、标注或在授权后点击输入；并非人人都有入口。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://openai.com/index/meet-skydive" target="_blank">https://openai.com/index/meet-skydive ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>有 Pro 资格且不在 EEA、英国、瑞士，或持 Business Premium 席位的用户先更新 Mac 版 ChatGPT，查看侧栏的 Skydive；在非敏感测试应用里只允许屏幕录制，先问“这个图表类型设置在哪里”，确认提示后再按需开启辅助功能/设备控制，让它改一个可撤销设置。观察操作日志，试用 Stop 或连续两次 Esc 中断；发送消息、删除文件前人工审核。入口未出现可能尚未轮到账号，不能强行声称开通。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>连续桌面视频与实时语音使它可能适合软件教学、无障碍辅助及低风险多步操作；OpenAI 在 OSWorld 任务上报告相近准确率下每任务约 2 分钟对 11 分钟，是其自测，不是本期在你的电脑上的速度。官方帮助说明监听及操作会消耗与 ChatGPT Work/Codex 共用的额度；屏幕权限和前台可见信息须按最小权限处理，不建议先让它处理求职私信、财务或不可撤销任务。没有合格席位就先等待。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>用一份无隐私的演示文稿让它只指出图表格式入口，记录能否准确定位、是否可一键停止，再决定是否授权实际修改；未安装、未实测。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/berryxia/status/2132618959455490128" target="_blank"><span class="handle">@berryxia</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://openai.com/index/meet-skydive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2132548944655994880/img/61J4cAP6Bx3GVPUa.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2132548944655994880/img/61J4cAP6Bx3GVPUa.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ DeepSeek-V4.1-Flash-1214：给代理增加电脑操作能力的开源模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>DeepSeek 发布 1214 型号的 MIT 权重与电脑操作指南；模型判断屏幕，真正点击/输入由客户端执行，不等于模型自行获得本机控制权。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>若已有 DeepSeek Harness，在插件页开启“自动电脑操作”，macOS 单独授予屏幕录制和辅助功能，并对具体应用逐项确认；也可按官方文档在支持电脑操作的客户端接入新版 deepseek-flash。先用隔离测试账户打开空白记事应用，让它完成可撤销的标题编辑；检查每一步授权与退出能力。不要把 763B 参数权重误作可在普通 Mac 上直接部署的轻量模型。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>官方模型卡报告 1214 相对 1017 版的 Terminal-Bench 4.1 分数 61.1 对 39.2、OSWorld V2.1 为 83.3 对 74.9，并称并行工具调用减少等待；这是发布方在其设置下的结果，非本期复测。电脑操作的授权边界取决于执行客户端，操作系统、应用支持也有限制；不能从模型卡推出任何本地任务都会更快。与上述 Skydive 的成品桌面端不同，这条更适合已有代理栈的开发者。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在隔离桌面让代理完成三步“打开空白文档、写标题、保存”，以可回看动作、授权提示及中断成功为验收；失败即停，不接生产账号。本文未下载或运行权重。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2132540123375907306" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://api-docs.deepseek.com/zh-cn/guides/computer_use.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZf9DpVakAADeK4?format=png&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZf9DpVakAADeK4?format=png&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZf9EkIa0AAoWRk?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZf9EkIa0AAoWRk?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Open Artifacts v0.28.0：把画在评论里的修改意见送回 Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>新版本支持在八种编辑器的评论中画笔、箭头、形状、编号或文字标注，并向代理提供位置与标记信息。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/openartifactsai/open-artifacts/releases/tag/v0.28.0" target="_blank">https://github.com/openartifactsai/open-artifacts/releases/tag/v0.28.0 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在隔离测试项目按仓库 README 为当前编码代理安装对应插件，制作一张测试幻灯片或设计稿；圈出要修改的元素、写一句“只调整这个标题的间距”，发送评论给 Agent，再核对它收到的位置与图片、实际改动是否限于标注处。若插件未升级或目标编辑器不支持，先停在人工反馈。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>过去文字评论常缺可定位的视觉上下文；v0.28.0 的 marks、截图和编号线程让“这里改一下”有了坐标。其价值在设计评审、文档图表和原型多轮反馈，而不是无条件让代理改所有文件。仓库说明本地运行、共享站点有不同权限；上传或分享前先确认可见范围。这里引用 release 与 README，仅核网页，未安装，也不把它与已刊的截图命令行工具混为一谈。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在一张无敏感数据的测试 slide 标注两处错误，检查代理只改指定位置，若标记坐标偏移就继续用文字定位。本文未进行这项试验。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2132536226469015818" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/openartifactsai/open-artifacts/releases/tag/v0.28.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/openartifactsai/open-artifacts/blob/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2129962594601402369/img/mfaQc-7zPDMpUSWR?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2129962594601402369/img/mfaQc-7zPDMpUSWR?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Suno v6.1 / v6.1-wild：精确控制与随机探索分开试</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Suno 12 月 14 日向订阅用户推出 v6.1 与 v6.1-wild，官方称改善长曲清晰度、分轨泄漏及对 MIDI、长提示和方括号制作指令的跟随。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration" target="_blank">https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>若账号已获模型入口，拿同一段自写歌词和 MIDI，在 v6、v6.1、v6.1-wild 各生成一版；把“第二段进入时只留钢琴、结尾双人和声”写成明确的方括号制作提示，盲听后段音质和人声发音，并在导出分轨时比对串音。留存版本设置、成本和是否偏离指定旋律；不满足既定要求就继续旧版。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>v6.1 着重按指令精修，wild 按官方 FAQ 以更高变化换取一定可预测性，适合不同制作阶段；两者都不等于质量保证。公告和 FAQ 均是发布方自述，本期未试听，也未核实转帖所称“超过八成歌曲”的比例，别把它当统计事实。订阅/分批资格与音乐使用权仍需自行核对。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>同一段合规原创短曲生成三个版本，按人声清晰度、旋律偏差及分轨串音记录结果；若要固定广告配乐，用可控版本，不因 wild 的惊喜而牺牲一致性。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/berryxia/status/2132619452097482813" target="_blank"><span class="handle">@berryxia</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://help.suno.com/en/articles/15140993" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2132505679109718017/img/SsAboDesOBT7rWJJ.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2132505679109718017/img/SsAboDesOBT7rWJJ.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 ChatGPT 合并 Chat/Work：同一会话能从提问接到文件与网页任务</div>
+  <div class="section"><div class="section-label event">事件</div><p>OpenAI 12 月 14 日发布说明，移除独立的 Chat、Work 标签页；复杂任务可从 Instant 自动切到更高推理，用户也可自行选。ChatGPT 与 Codex 共用一份使用额度，而 Instant 文字聊天仍不限量；Plus、Pro、Business 分批推出，Enterprise 另行 beta，桌面 Codex 仍是独立体验。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>界面变简单不代表所有能力和账单规则都无差别。若长时 Codex 工程任务与交互聊天共用额度，频繁高推理/工具任务前应查看 Settings → Usage 的剩余额度与重置时间；套餐、工作区管理和具体计费不可用一则转帖概括。这里仅按官方 release notes 报道，没有登录账号验证生效。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>今天先核对个人账号是否已出现合并入口，再把一个无敏感文件的问答接续到简单文件编辑；若项目依赖稳定 Codex 额度，监测用量后再迁移工作习惯。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2132542309090603305" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZhLTYVbwAAlJFD.jpg" target="_blank"><img src="https://pbs.twimg.com/media/HZhLTYVbwAAlJFD.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Datasette Extract columns：数据表结构重构仍在待合并 PR</div>
+  <div class="section"><div class="section-label event">事件</div><p>Simon Willison 展示把一列或多列抽成新/现有查找表、原表保留外键的功能；对应 GitHub PR #3225 给出预览、权限与回滚测试，但页面仍显示尚未部署，并非 Datasette 正式版现成功能。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这与最近已刊的 Datasette Agent（聊天查库）及 Apps（嵌入 HTML 应用）是不同操作。作者描述在保存前预览表结构、行数、示例；遇源列值冲突则回滚，触发器或生成列等条件拒绝重建。作者报告的测试不等于本期实测，更不能建议在生产数据库盲点确认。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>已有 Datasette 的团队可先阅读 PR 评估自己的 schema、视图和权限边界，等待合并与正式发布后再在副本数据库验证；原推附的演示短链本期未能解析，不把它列为已读证据。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/simonw/status/2132631889890713613" target="_blank"><span class="handle">@simonw</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/simonw/datasette/pull/3225" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>VEED Fabric 2.0：采样帖称图片加音频生成口播，但已读官方 API 页面列的是 Fabric 1.0 和 Lipsync 2.0；所称 2.0、2K 上限及可用性证据待补，不建议据此付费或接入 <a href="https://x.com/berryxia/status/2132622758081434009" target="_blank">→</a></li>
+  </ul>
+</div>
+
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
