@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-16</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-16</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天的 AI 工程演进集中在三条清晰交汇的主线：第一，桌面与终端代理进入“开源补位 + 细粒度权限隔离”阶段——昨日 OpenAI Skydive 刷屏后，MIT 开源替代项目 Freefall 在 24 小时内冲上 GitHub 6,759 星，同日 AgentWAF（MCP 亚毫秒内联防火墙）、Fly Sprites 2.0 硬件隔离沙箱、GeminiDock 与 DroidPod 密集涌现，共同解决代理“敢接权限、能被拦住、出错可回滚”的工程难题。第二，专用小模型与测试时算法继续压缩推理与决策成本——NVIDIA 开源 8B 零文本生成决策模型 Nemotron 3.5 Decision，同时推出用编码代理自主迭代 GPU 运筹求解器的 cuOpt MIP Skill；Meta 与 UC Berkeley 开源 FLEx，把失败尝试转化为测试时对比解码信号。第三，代理自治开始直接撞上组织边界与安全治理——OpenAI 披露 GPT-6 Cyber 动态利用漏洞研究迫使防御方重估漏洞优先级，Cognition 将 Devin 推进到“背指标与算力预算”阶段，Go 团队发文直面 LLM 时代新手 PR 合并率跌至 30% 的维护承压，而 Nubank 银行官方 MCP 则给出了金融级“AI 拟单、人审支付”的落地样本。
+
+采样与覆盖说明：本期从X List页面有界采样：采到136条记录、34位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。（X List覆盖状态为partial/非全量；另已叠加今日实时采集的4路公开免费补充源：Hacker News AI 18条、GitHub新兴AI仓 15条、Hugging Face 12条、官方博客与工程RSS 18条，共63条补充线索。）跨源去重合并后本期共审查167个唯一条目。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Freefall：macOS 开源语音+屏幕操作 Agent（多模型替代 Skydive）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>用 MIT 开源架构复刻并扩展语音+屏幕代理，支持任意云端或本地模型，并提供只看窗口、只给建议、接管操作与后台并发四档权限控制。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/walidboulanouar/freefall/blob/main/README.md" target="_blank">https://github.com/walidboulanouar/freefall/blob/main/README.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按仓库文档在 macOS 克隆项目后，先运行 `make doctor` 检查辅助功能、录屏、麦克风与模型网关配置，再用 `make demo` 或 `make app` 启动并切换到默认的只读 `Dry-run` 或 `Guide` 模式；做一个最小验证——打开浏览器或表格窗口，用语音要求其“只读取当前窗口并给出点击步骤但不执行”，验收标准是终端或浮层能准确识别窗口控件、不触发实际点击、且连续双击 Esc 能在毫秒级中止会话。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>在昨日闭源的 OpenAI Skydive 引发关注后，Freefall 凭“不绑定单一模型厂商、可切本地模型、支持私密单应用裁剪传输”在一天内收获 6,759 星。按其 README 说明，项目把破坏性操作拆成了明确的权限阶梯（Dry-run 演练 / Guide 指引 / Drive 前台操作 / Background 后台处理），并内置单应用 Private 模式防止把敏感通知或密码管理器画面送给云端。适合已经在使用 Claude/OpenAI/本地多模态模型、希望把日常桌面重复点击交给可控开源代理的 macOS 开发者；如果团队强依赖 Windows/Linux 生产桌面（文档注明跨平台客户端仍处于基础阶段）或企业严禁任何屏幕采集权限，建议暂缓引入。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>跨 SaaS 后台与本地表格的重复录入、核对与表单批处理，先用 Dry-run 演练再放行 Drive 模式。</li>
+    <li>新工具或复杂财务/运维界面的语音实时引导（Guide 模式），只高亮标注点击路径而不直接改数据。</li>
+    <li>需规避厂商锁定或敏感界面防外泄的个人工作流，借助 Private 单应用模式接入自建多模态模型。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/walidboulanouar/freefall/blob/main/README.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/walidboulanouar/freefall" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ NVIDIA Nemotron 3.5 Decision：8B 开放权重 Agent 专用决策模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>专为路由、审批与护栏设计的 8.49B 开放权重决策模型，跳过文本生成直接输出候选动作概率，把高频代理判断压进约 18 毫秒级延迟。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" target="_blank">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从 Hugging Face 模型卡获取 `NVIDIA-Nemotron-3.5-Decision-8B-NVFP4`（或 BF16 版本），依据官方 NeMo AutoModel/PyTorch 配方准备 50 条历史线上路由样本（每条含上下文与 3–5 个候选工具/动作标签），做一个最小离线评测——用该模型输出各选项概率并与现有通用大模型路由器对比准确率与 P95 延迟，验收标准是在零长文本输出前提下，高频工具分发准确率不低于基线且单次推理耗时显著下降。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>多代理系统真正的成本与延迟黑洞往往不是最后一步生成，而是每轮工具选择、权限放行与多路路由判断。NVIDIA 官方博客披露的早期合作微调结果显示，在 Docusign 合同决策任务上 F1 从 66.5% 提升到 82.2%，Plurai 从 37.6% 提升到 52.3%，WRITER 基准提升 17 个百分点；模型支持 128K 上下文、采用 OpenMDW-1.1 开放权重许可并开放后训练配方。需要留意硬件边界：NVFP4 量化版针对 Blackwell 架构优化（非 Blackwell 显卡需评估 BF16 显存与吞吐成本）。适合日均调用量大、被路由延迟和 JSON 解析失败困扰的 Agent 平台团队；若是低频个人脚本，直接调用通用模型即可，不必单独维护路由模型服务。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>企业客服与工单多 Agent 网关的前置意图分发，替代昂贵的通用旗舰模型做确定性路由。</li>
+    <li>代理执行外部写入、退款或数据库变更前的实时策略护栏打分与合规分流。</li>
+    <li>RAG 与工具链候选召回后的低延迟重排与终止条件判定。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Sakana Code：Sakana AI 开源 Rust 内核可扩展编码 Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Sakana AI 以 Apache 2.0 开源的轻量编码代理框架，底层采用 Rust 引擎 `sakanacode-core`，附带 CLI、插件 SDK 与 Linux 沙箱自检工具。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/SakanaAI/SakanaCode" target="_blank">https://github.com/SakanaAI/SakanaCode ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>依据仓库说明通过 Cargo 或发布包安装 CLI 后，在独立测试仓库目录中先执行 `sakana doctor` 检查沙箱与环境状态（Linux 下会核验 Landlock 与 bubblewrap 可用性），再布置一个最小单测修复任务，验收标准是代理仅在目标仓库边界内读写文件、能跑通测试并返回清晰 diff，且 `sakana doctor` 无高危权限告警。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相比闭源 CLI 编码代理，Sakana Code 的核心看点在于把执行核心拆成可嵌入的 Rust crate（已同步发布至 crates.io）并暴露清晰的插件扩展面，便于工程团队在内部 IDE、CI 流水线或自研 Agent 平台中二次集成，同时没有 AGPL 传染风险（Apache 2.0）。文档也坦诚标注当前仍属实验性软件，功能深度与生态插件数量尚无法与成熟商业编码代理直接对标。适合想在企业内网定制受控编码代理内核、看重 Rust 二进制部署和沙箱隔离的研发平台团队；追求开箱即用全家桶体验的一线开发者可先观望迭代节奏。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>作为企业内部自研编码助手或 CI 自动修单机器人的底层执行内核，避免从零重写工具调用与沙箱层。</li>
+    <li>在受控 Linux 容器内批量执行代码迁移、依赖升级与单元测试补齐任务。</li>
+    <li>借助插件 SDK 对接私有代码规范检查器、内部知识库或定制模型网关。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2132812163991605315" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/SakanaAI/SakanaCode" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZlFPXqbQAADapG?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZlFPXqbQAADapG?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZi0VbSbQAAFyV_?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZi0VbSbQAAFyV_?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Google DeepMind Lyria 4：先规划再局部改轨的协同音乐生成模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>打破 AI 音乐“一次生成不满意只能重抽”的死胡同，支持先输出带时间戳的段落结构规划，再单独改词、换乐器、转风格或参考外部音频迭代。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>通过 Google Flow Music 或 Gemini API 发起一个最小协同制作实验——输入 30 秒播客片头需求，先审阅模型生成的结构化段落规划并手动调整副歌情绪，生成初版 48kHz 音频后，仅对其中 10 秒片段发起局部歌词或配器修改，验收标准是未选中区段的旋律与节拍保持连贯、无需整首推倒重来，且导出音频带有标准 SynthID 水印标识。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>昨日日报刚关注了 Suno v6.1，今天 DeepMind 与 Google Labs 联手推出的 Lyria 4 直接把竞争焦点拉向“可编辑的制作工作流”：最高支持 5 分钟、48kHz 立体声输出，允许通过时间轴精准改动局部区段并支持参考音频迁移风格。官方同时划清了明确边界：当前 Gemini API 路径暂不支持上传含人声的参考音频，且输出强制嵌入不可见 SynthID 水印。适合播客、游戏原型、广告短视频团队快速打磨定制配乐，或开发者通过 API 集成可控音频生成；但若团队需要完全无水印的商业母带分轨工程文件，仍需回归传统 DAW 与人类编曲合作。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>短视频与播客创作者快速生成并按秒级时间点微调片头、转场与情绪铺底音乐。</li>
+    <li>独立游戏开发团队基于同一主题动机批量派生探索、战斗与菜单多版本变奏配乐。</li>
+    <li>音乐制作人与编曲师用局部改轨能力快速试听不同配器编排方案，缩短前期 demo 周期。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ AgentWAF：面向 MCP 代理的亚毫秒级 Go 内联防火墙与 OS 沙箱</div>
+  <div class="section"><div class="section-label event">一句话</div><p>单二进制 Apache 2.0 开源网关，插在 MCP 客户端与工具服务之间实时拦截越权读写、凭据外泄与工具描述“拉地毯”篡改，stdio 中位延迟仅 0.26 毫秒。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/vivekparikh-ideas/agentwaf" target="_blank">https://github.com/vivekparikh-ideas/agentwaf ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按仓库文档使用 Go 1.23+ 构建单二进制后，用 AgentWAF 包裹一个现有的本地文件系统 MCP Server，在策略中禁止访问 `~/.ssh` 与 `.env` 并开启凭据脱敏与工具哈希锁定；做一个最小攻防自测——通过客户端正常读取项目 `README.md`，再尝试诱导读取 `.env` 或把读取内容拼进外发参数，验收标准是合法读取毫秒级放行、敏感路径与污点外泄均在到达上游服务前被拦截并写入审计日志。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>作者对 GitHub 上合计 77.3 万星的 90 个主流公开 MCP Server 做了实证审计，暴露出大量默认不校验路径、不做密钥过滤、易被动态改写工具描述（rug pull）的隐患。AgentWAF 不仅在协议层做策略拦截和污点追踪，还结合 macOS Seatbelt 与 Linux 沙箱做双层兜底；仓库自测套件 58 项用例中拦截了 34/34 项红队攻击且误报率为 0%，HTTP/SSE 模式延迟控制在 0.51–1.96 毫秒。局限在于细粒度策略仍需团队按业务维护白名单，且无法替代上游服务本身的身份鉴权。适合已在团队内接入多个第三方 MCP Server 的安全与平台工程师；仅使用官方只读工具的个人用户可先从最小权限配置做起。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>为 Claude Code、Cursor、Hermes 等本地编码代理外挂统一安全代理层，防止提示词注入窃取本地密钥。</li>
+    <li>企业内部接入第三方或社区开源 MCP 插件前的标准化沙箱封装、行为审计与工具签名锁定。</li>
+    <li>安全团队对内部高危写入类 MCP（数据库、云资源、工单）实施统一策略下发与合规留痕。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/vivekparikh-ideas/agentwaf" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50906807" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ GeminiDock：把 macOS 原生 Gemini.app 封装为零弹窗后台 MCP 子代理</div>
+  <div class="section"><div class="section-label event">一句话</div><p>利用 Swift 原生辅助功能助手与会话池，把 macOS 版 Gemini.app 的任务模式包装成不抢焦点的后台 CLI 与 MCP 服务，零 Python 第三方依赖。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/hejingzhouai/geminidock/blob/main/docs/setup.md" target="_blank">https://github.com/hejingzhouai/geminidock/blob/main/docs/setup.md ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按 `docs/setup.md` 在 macOS 运行安装脚本（本机通过 `swiftc` 编译原生助手以避开未签名二进制拦截）并授予辅助功能权限，随后将 `geminidock` 接入本地 MCP 客户端；做一次最小多路测试——通过 `dispatch` 派发一个调研子任务，再用 `status` 轮询和 `followup` 追问，验收标准是整个过程不打断当前编辑器焦点、不发生跨会话串话，且能稳定取回结构化结果。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>很多个人开发者已订阅 Gemini 桌面端但缺乏低成本的跨工具编排入口。GeminiDock 的工程巧思在于用 4 项硬性隔离（独占锁、状态校验、精确路由与防串话机制）克服了传统 GUI 自动化脆弱易误点的痛点，且只暴露 `dispatch` / `followup` / `status` 三个干净原语。需要清醒看待其边界：本质仍依赖 macOS TCC 辅助功能权限与官方客户端 UI 结构，一旦 Gemini.app 大改界面便可能失效，因此绝对不适合生产服务或团队多租户场景。适合想在个人 Mac 上把现有 Gemini 订阅低成本并入多代理工作流的折腾型开发者；追求 SLA 稳定性的生产业务应直接调用官方 API。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在本地编码主代理写代码的同时，将长文档查证、竞品信息整理等子任务异步外包给后台 Gemini 会话。</li>
+    <li>串联多模型交叉审校工作流，在终端里自动让 Gemini 对主模型产出的方案做第二意见复核。</li>
+    <li>为已付费桌面端订阅挖掘自动化杠杆，在零额外 API 费用前提下扩展本地 MCP 工具箱。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/hejingzhouai/geminidock/blob/main/docs/setup.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/hejingzhouai/geminidock" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ DroidPod：免电脑免 Root，把闲置 Android 手机变成远程 MCP 服务器</div>
+  <div class="section"><div class="section-label event">一句话</div><p>MIT 开源独立 APK，在手机本地内嵌 Go 编写的 MCP 服务并整合 Tailscale Funnel 与 OAuth 2.0，让远程代理直接操控原生安卓 App 与通知回复。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://hyunseob.github.io/droidpod/install.html" target="_blank">https://hyunseob.github.io/droidpod/install.html ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按安装页指南在一台闲置 Android 备用机上侧载 APK，授予无障碍与通知读取权限，选择更稳妥的 `Tailnet Only` 私网模式而非公网 Funnel，并在 `Sensitive App Guard` 中勾选银行与支付类应用；做一次最小测试——从远端 MCP 客户端调用查询通知或打开非敏感应用（如天气/备忘录）截屏，验收标准是普通应用操作正常返回、触及受保护敏感应用时被本地策略直接拒止。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>过去让 Agent 操作手机往往要常连电脑跑 ADB 或 Root 刷机，DroidPod 把整套控制平面塞进单个 APK（提供 13 个 MCP 工具），把抽屉里的旧手机改造成低功耗、随时在线的移动端执行节点。仓库 README 也非常诚实地列出了现实限制：作者仅在 POCO X3 Pro（Android 17）上做过实测，工具无法自动解锁锁屏设备，且强依赖无障碍服务易受国产 ROM 后台杀进程影响。适合有闲置备用机、需要自动化处理移动端独占 App 流程的开发者与独立极客；切勿直接安装在存有主力支付和验证码的主力机上。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>自动化操作无网页版或无公开 API 的纯移动端生活/办公 App，完成信息查询、打卡或表单提报。</li>
+    <li>作为家庭或个人数字管家的移动端通知中枢，经由 Tailscale 私网让远程代理汇总并草拟消息回复。</li>
+    <li>移动应用开发与测试团队搭建低成本的远程真机 UI 巡检与交互验证节点。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://hyunseob.github.io/droidpod/install.html" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/HyunSeob/droidpod" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Fly Sprites 2.0 + Datasette Agent Sandbox：可分叉硬件隔离沙箱接入数据代理</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Fly.io 正式发布支持快照分叉与宿主机级外网白名单的 Sprites 2.0 硬件隔离沙箱，Simon Willison 同步开源将其接入 Datasette 数据代理的现成插件。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://fly.io/blog/sprites-2/" target="_blank">https://fly.io/blog/sprites-2/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>参考插件仓库文档在 Datasette 环境中安装 `datasette-agent-sandbox-sprites` 并配置 Fly Sprites 凭据，拿一个小于 1 GiB 的公开 SQLite 数据集做最小闭环测试——要求数据代理编写 Python 脚本完成多表聚合与图表生成，同时故意尝试请求未授权外部域名，验收标准是 SQLite 只读快照能在隔离沙箱内顺利跑出分析结果，而未放行的外网请求被宿主机层直接拦截。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>今天 Fly Sprites 2.0 正式上线了自定义容器镜像、秒级分支快照、SSH/systemd/Cron 常驻能力，以及最关键的“Connectors 凭据隔离 + 宿主机级外网域名审批”，解决了给 AI 代理开放代码执行环境时“怕偷密钥、怕联网外泄、怕跑坏环境”三大顾虑；Simon Willison 的插件则在第一时间给出了真实数据代理的接入样板（默认断网、仅按域名放行）。注意当前插件对单库体积存在 1 GiB SQLite 快照上限，且依赖 Fly.io 云端计费。适合正在构建需要执行不可信代码的数据分析代理或自动化工作流团队；如果所有计算都在内网合规集群且禁止上公有云，则需参考其架构自建 Firecracker/gVisor 沙箱。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>为 BI 与数据分析代理提供安全 Python/SQL 沙箱，让业务人员用自然语言探索大表并生成统计图表。</li>
+    <li>利用 Sprites 2.0 的快照分叉能力并行测试多套代码修复或数据处理方案，失败直接丢弃分支。</li>
+    <li>在托管环境中安全运行需注入 API 凭据的自动化代理，凭 Connectors 把真实密钥锁在沙箱之外。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://fly.io/blog/sprites-2/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/datasette/datasette-agent-sandbox-sprites" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ NVIDIA cuopt-mip-algorithm-discovery：让编码 Agent 自主迭代 GPU 运筹 MIP 算法</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Apache 2.0 开源 Agent Skill，驱动 Claude Code 或 Codex 结合 NVIDIA GPU 运筹求解器 cuOpt 自动发现可复用的混合整数规划（MIP）启发式与建模算法。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt" target="_blank">https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按 `SKILL.md` 指南通过 `npx skills` 安装该技能并准备 GPU 版 cuOpt 环境，先选 1 个小型排班或装箱测试集运行内置的 `evaluate.py` 与 `check_feasibility.py` 建立基线，再让编码代理在限定 3–5 轮迭代内只修改 `solve()` 实现并运行 `check_modifications.py`，验收标准是产出方案通过可行性校验、未篡改评测脚本，且留出测试集上的最优性间隙或求解时间优于初始基线。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>这套方案展示了编码代理在通用 CRUD 之外的高价值落地方向——把“写代码 + 跑 GPU 评测 + 验可行性 + 留出集防作弊”封装成闭环技能，让代理成为运筹算法研究员的自动化搭档。NVIDIA 官方博客实测 `carvalho2022` 基准约 3 小时后，留出集上的最优性间隙从 67% 以上的基线一路压缩至 0.67%（逾百倍改善），且产物是可复用于同类新实例的算法而非单题过拟合解。前提门槛也很现实：需要可用的 NVIDIA GPU 环境与明确的数学约束校验脚本，不适合没有标准化目标函数的模糊业务问题。适合供应链、排程、物流路径与算力调度团队；普通 Web 研发无需跟风。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>物流仓配、生产排程与班次优化团队自动探索针对自家约束特征的定制启发式求解策略。</li>
+    <li>运筹与算法工程团队在夜间批量跑多轮建模消融实验，沉淀可复用的 `solve()` 算法模板。</li>
+    <li>借助内置可行性与防篡改校验脚本，构建“代理自动优化、确定性脚本验真”的科学计算工作流范式。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2132794193458430225" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/NVIDIA/cuopt/blob/main/skills/cuopt-mip-algorithm-discovery/SKILL.md" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZk1AAdbAAA9Ebq?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZk1AAdbAAA9Ebq?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZhFBfnbAAAxTxV?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZhFBfnbAAAxTxV?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Meta FLEx（Thanks for Failing）：把错误尝试转成测试时对比解码信号</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Meta Superintelligence Labs 联合 UC Berkeley 开源的推理期搜索方法，把历史失败轨迹直接转成 logit 对比负信号，在 8 个模型与 6 个基准上系统性击败常规多次采样与顺序修订。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/facebookresearch/flex" target="_blank">https://github.com/facebookresearch/flex ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按仓库文档在隔离 GPU 容器内锁定 `vLLM==0.23.0` 部署开源推理模型，挑 20 道代码生成或严格指令遵循样本（如 IFBench 子集），对比同预算下普通 Best-of-N 采样与 FLEx 失败对比解码的通过率，验收标准是在相同总采样次数内，FLEx 对重复犯同类约束错误的规避率提升、最终一次通过率高于基线；注意仓库特别提示 LiveCodeBench 评测会在本机直接执行模型生成代码，务必放进无敏感凭据的隔离容器运行。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>常规测试时扩展要么靠盲目多次采样（`pass@k` 反复撞同一堵墙），要么靠多轮自我反思（模型常被上下文里的错误答案带偏）。FLEx（Failure Logit Extrapolation）跳出文本修订套路，直接用失败轨迹构造对比外推信号把解码分布推离错误模式，在论文覆盖的 8 个模型和 6 个代码/指令基准上取得一致增益，并以 Apache 2.0 开源了完整复现代码。但工程落地门槛偏高：高度依赖特定 vLLM 版本（`0.23.0`）和较新 CUDA 栈，且当前只适用于可自托管访问 logit 的开源模型，无法直接套在闭源 API 上。适合自建开源推理集群的算法与应用研究团队；纯 API 调用方可持续关注推理引擎后续原生集成。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>自托管开源代码模型在复杂单测修复与严格格式遵循任务中的测试时准确率增强。</li>
+    <li>构建高难度数学、形式化验证或规则校验代理的解码层加速模块，减少无效重试算力浪费。</li>
+    <li>推理框架与 RL/后训练研究团队评估“失败轨迹复用”相比 Best-of-N 的算力性价比边界。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/facebookresearch/flex" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/papers/2612.21487" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/abs/2612.21487" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 OpenAI 披露动态“怪异机器”利用研究：GPT-6 Cyber 改变漏洞可利用性评估范式</div>
+  <div class="section"><div class="section-label event">事件</div><p>OpenAI 安全团队发表研究报告，展示前沿安全模型 GPT-6 Cyber 能够在面对复杂内存破坏类漏洞时，不再依赖传统静态预设载荷，而是根据目标运行时状态动态编排后续策略；在测试的 NGINX HTTP/2 场景中，原本依赖静态方法极难稳定触发的条件被模型连续转化为可复现风险。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>从防御与安全治理视角看，这篇报告的核心警示不在于某个具体软件补丁，而在于传统安全运维赖以排序的“高利用门槛假设”正在失效。过去安全团队常把需要精确内存状态适配的漏洞归为低优先排期，因为人工编写稳定利用链成本极高；当具备推理与动态适配能力的模型将这种门槛大幅拉平后，“理论上存在但工程上难利用”的缓冲区已经收窄。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>企业安全团队与基础软件维护者需要立即重审漏洞分级与修复 SLA——对面向公网的高并发基础组件（代理、网关、解析器），不能再仅凭历史静态利用难度推迟内存安全补丁，同时应加速内存安全语言迁移、运行时隔离（沙箱/最小权限）与自动化补丁验证流程，以防御视角跑在攻击自动化之前。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://openai.com/index/dynamic-weird-machine-programming" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Cognition 推出 Devin Outcomes and Budgets：编码 Agent 从接工单转向背指标与算力预算</div>
+  <div class="section"><div class="section-label event">事件</div><p>Cognition 于 12 月 14 日为 Devin Bots 推出 Outcomes and Budgets 能力，允许工程管理者直接为自主代理设定可量化的业务或工程目标（Outcome）及 ACU 算力预算上限，而非逐条分派单次任务；官方同时披露了自报内部案例，称一只设定了 450 ACU 预算的云成本优化 Bot 在单日识别出约 800 万美元年化 Datadog 开销优化机会，另使 CI 中位构建时间从 13 分钟降至 4 分钟、主干通过率从 80% 升至 96%。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这标志着商业编码代理正在从“Copilot / 单工单外包”跨入“目标制与预算制自治组织”的新阶段。把预算（ACU 上限）和验收指标硬编码进代理循环，本质上是为失控的 token 消耗和无边界自动化装上财务与工程刹车片；不过需要注意，上述 800 万美元节省、PR 评审成本降半等亮眼数字目前均为 Cognition 自身披露案例，且该能力仅面向 Max 与 Teams 付费层级，不同企业的遗留代码库复杂度与可观测性成熟度差异极大。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>对研发总监与平台工程团队而言，评估编码代理的标准正在从“写单个 PR 有多快”转向“单位算力预算能撬动多少可量化工程指标（CI 耗时、云账单、测试覆盖率）”；短期内最稳妥的落地方式是从只读诊断、成本审计和可回滚的 CI 优化切入，并严格设定预算熔断线。
+链接：https://devin.ai/blog/outcomes-and-budgets</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2132869528090718400" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://devin.ai/blog/outcomes-and-budgets" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/tweet_video_thumb/HZhMPOubEAAcdbG.jpg" target="_blank"><img src="https://pbs.twimg.com/tweet_video_thumb/HZhMPOubEAAcdbG.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Go 官方发布 LLM 时代开源贡献准则：CL 翻倍而新手合并率腰斩至 30%</div>
+  <div class="section"><div class="section-label event">事件</div><p>Go 语言核心团队发布官方博文《Go Contributions in the LLM Era》，披露过去三个月 Go 仓库收到的变更列表（CL）总量翻倍、首次贡献者提交量暴增至原来的 3 倍，但这些首次提交的合并率已从历史高位骤降至约 30%，大量未经提交者本人真正理解的 AI 生成补丁正在挤占维护者评审带宽。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>Go 团队没有一刀切禁止使用 AI 工具，而是画出了清晰的工程责任红线：贡献者必须能够完整解释补丁动机、边界条件与设计取舍，不能把大模型输出直接甩给开源维护者做免费代码质检。这组硬数据刺破了“AI 让开源繁荣倍增”的片面叙事——生成代码的边际成本趋近于零，但评审、承担长期维护债务与排查隐蔽回归的成本依然高度昂贵且仍由人类核心维护者承担。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>预计将有更多基础设施级开源项目（编译器、数据库、内核、主流框架）效仿 Go 制定明确的 AI 贡献披露与“提交者问责”政策，同时倒逼企业内部 PR 流程引入自动化预筛与作者自证机制，避免研发效率提升演变为评审队列雪崩。
+链接：https://go.dev/blog/llm-era</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://go.dev/blog/llm-era" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50905666" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 巴西数字银行 Nubank 推出官方 MCP 服务：AI 准备 Pix 支付、人在 App 内逐笔审批</div>
+  <div class="section"><div class="section-label event">事件</div><p>拉美大型数字银行 Nubank 上线官方 MCP 接入页（`nu-mcp.nubank.com.br`）与候补名单，向外部 AI 客户端开放账户查询、账单与 Pix 支付准备工作流，并同步提供面向代理的 `agents.md` 对接规范。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>相比概念炒作的“全自动 AI 钱包”，Nubank 给出了大型持牌金融机构的务实风控样板：AI 代理只能通过官方 MCP 端点查余额、核对账单和草拟电商场景下的 Pix 支付单，绝不享有直接划转资金权限——每一笔真钱支出都必须在用户本人的 Nubank 手机 App 内显式确认，同时强制施加单笔与单日限额，并明确排除向个人转账、申请贷款或管理投资等高风险动作。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>金融机构与支付平台落地 Agentic Commerce 的合规路径正在收敛为“MCP 标准化读+拟单、客户端强身份人工批付”的双层结构；这对正探索把交易闭环接入 AI 助手的金融科技与电商团队提供了可直接复用的权限拆分模板。
+链接：https://nu-mcp.nubank.com.br/?lang=en</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://nu-mcp.nubank.com.br/?lang=en" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50899739" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Open Intelligence Foundation 发起国会公开信反对 TRACE 法案对开源模型的出口与合规管制</div>
+  <div class="section"><div class="section-label event">事件</div><p>Open Intelligence Foundation 发起面向美国国会的公开信与联署页面《Protect Open Models》，反对拟议中的 TRACE 法案将严苛监管义务延伸至开放权重 AI 模型研发与分发，该倡议今日获 Yann LeCun 等开源 AI 核心代表在 X 平台转发扩散。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>随着前沿开放权重模型能力持续逼近闭源梯队，围绕“开源权重是否应按高危军民两用技术纳入强制追踪与许可监管”的政策博弈再次升温。开源阵营的核心论点在于，若要求公开权重维护者承担无法落地的下游用途合规与追踪义务，实质上会把中小研究机构、高校与独立开发者挤出基础模型创新，迫使生态向少数超大闭源巨头集中。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>无论最终立法条文如何博弈，面向全球发行的开放权重模型与企业自托管推理栈都必须把政策合规、模型卡溯源与区域分发策略纳入长期风险评估，持续跟踪美国国会与跨国 AI 监管动向。
+链接：https://openintelligence.foundation/protect-open-models/</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/matthew_d_white/status/2132948665946005574" target="_blank"><span class="handle">@matthew_d_white</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://openintelligence.foundation/protect-open-models/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Google Gemini Decision 2（待官方核实）：X 社区引用 Google 团队动态称新一代多模态决策模型 Gemini Decision 2 已发布，但两轮公开检索目前仅索引到 11 月上线的 `gemini-decision-1` 官方文档，具体参数、定价与可用地区待 Google 官方博客及 AI Studio 模型卡正式上线后核实。 <a href="https://x.com/berryxia/status/2132988727740014689" target="_blank">→</a></li>
+    <li>Apple Intelligence 中国内地 27.3 + 阿里 Qwen 正式推送（待官方核实）：中文社区消息称 Apple Intelligence 已随 iOS/iPadOS/macOS 27.3 在中国内地正式上线并整合阿里 Qwen，但公开检索目前仅确认苹果此前预告 12 月随 iOS 27.3 面向国行 iPhone 推送（彼时注明 iPad 与 Mac 仍待审批），三端同步放行范围与具体功能清单待苹果中国官方更新说明核实。 <a href="https://x.com/shao__meng/status/2132814421391200478" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>Harness Leaderboard（Hugging Face Space）：开源模型编码代理框架横评榜（v0.1.17），在同模型权重、同推理预算下完成 3 次重复实测并公开全部执行轨迹，覆盖 Claude Code、Codex、OpenCode、Hermes 等主流框架的 DeepSWE 准确率与成本帕累托前沿。 <a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard" target="_blank">→</a></li>
+    <li>Kimi K3.1 Pro 正式登陆 GitHub Copilot：GitHub 官方 Changelog 宣布月之暗面开放权重编码模型 Kimi K3.1 Pro 面向 Copilot Business 与 Enterprise 正式上线，由 Fireworks AI 托管并按月之暗面牌价折算 GitHub AI Credits 计费。 <a href="https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/" target="_blank">→</a></li>
+    <li>RustXNG 自托管 AI Agent 元搜索与网页抽取引擎：AGPL-3.0 开源单二进制 Rust 检索基础设施（290 星），内置只读 MCP 接口、本地 Tantivy 索引与三档 Token 预算裁剪模式，默认回环监听并遵守 `robots.txt`，适合搭建免付费搜索 API 的自托管代理检索底座。 <a href="https://github.com/sahenjp/RustXNG" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>

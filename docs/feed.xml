@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:53:34 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 01:10:57 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/16 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-16.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-16.html</guid>
+      <description>今天的 AI 工程演进集中在三条清晰交汇的主线：第一，桌面与终端代理进入“开源补位 + 细粒度权限隔离”阶段——昨日 OpenAI Skydive 刷屏后，MIT 开源替代项目 Freefall 在 24 小时内冲上 GitHub 6,759 星，同日 AgentWAF（MCP 亚毫秒内联防火墙）、Fly Sprites 2.0 硬件隔离沙箱、GeminiDock 与 DroidPod 密集涌现，共同解决代理“敢接权限、能被拦住、出错可回滚”的工程难题。第二，专用小模型与测试时算法继续压缩推理与决策成本——NVIDIA 开源 8B 零文本生成决策模型 Nemotron 3.5 Decision...</description>
+      <pubDate>2026-12-16T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/15 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-15.html</link>
