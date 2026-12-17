@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-17</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-17</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今日主线围绕四条高密度工程演进展开：一是桌面与创作 Agent 工作流进入开源平替与多角色协作阶段——OpenDesign TV 把短剧/漫剧 3D 导演台开源并对接 22 款本地编码代理，DeskDive 与 iCode Dive 紧随 OpenAI Skydive 推出跨平台纯 Rust/Go 桌面语音操控方案，TRAE Agent Team 与可灵 Kling 4.5 Preview 也分别把多角色云端 Flow 和 45 秒长镜头带入实用工作流；二是 Agent 技能供应链治理加速标准化——NVIDIA 开源 SkillEvaluator 三层检测 CLI 并提出 OCI 签名分发草案，Vercel Agent Plugins 1.1 则推出跨客户端可移植 Hooks；三是端侧与自进化底层再探边界——Loyal 6GB 用三值量化把 27B 工具调用模型压进 6.16 GB 单文件，Ollama v0.40.23 一键纳入三款开放决策模型，InternLM Sage Evolve 1.0 与腾讯 ARC JiT-World 分别开源黑盒自进化后训练和编码代理驱动的世界模型；四是大厂实证与安全攻防同日放量——Google 发布网络防御专用模型 Gemini Titanium，Physical Intelligence 推出任务时长近 7 分钟的机器人模型 π1，Anthropic 与 Slack 披露大规模 Agent 团队与周合 5,000+ PR 的真实组织瓶颈，而三厂联合披露的 Skala 骗招案则警示「合法外观后台运营」正绕过传统单点拒答防线。本期数据说明：覆盖不完整（partial）：本期从X List页面有界采样：采到131条记录、35位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。另结合免登录公开补充源（GitHub 15 条、Hugging Face 12 条、RSS 17 条；Hacker News 6/6 端点返回 HTTP 502 已优雅降级为 0 条），补充源用于扩展公开一手线索，不改变 X List 采样不完整的事实；所有标记为已核验的工具条目均基于公开文档/仓库/官方公告阅读核验，未作本地安装实测。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ OpenDesign TV：开源本地 AI 短剧与漫剧导演工作台（BYOA + 零 GPU 3D 导演台）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>采用 Apache-2.0 协议开源的本地优先短剧与漫剧制作工作台，把 3D 机位白模导演台、210+ 模板与 22 款本地编码 Agent（BYOA）接入同一画布，主打替代订阅制与积分过期的 Higgsfield / LibTV。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/nexu-io/opendesign-tv" target="_blank">https://github.com/nexu-io/opendesign-tv ↗</a></p>
+    <p><a href="https://github.com/nexu-io/opendesign-tv/releases" target="_blank">https://github.com/nexu-io/opendesign-tv/releases ↗</a></p>
+    <p><a href="https://x.com/tuturetom/status/2133163979937661242" target="_blank">https://x.com/tuturetom/status/2133163979937661242 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据仓库 README 与 v0.1.2 Releases 说明，可直接下载 macOS（Apple Silicon / Intel）或 Windows 桌面安装包，也可按源码本地启动；内置 5 套零 GPU 即可运行的 Sculta 3D 场景用于摆机位、调焦距出白模参考图，再通过自带 API Key（BYOK，支持 AtlasCloud、Fal、WaveSpeed、OpenRouter 等）或本地 MiniMax H3 路由生成画面与视频；同时内置 16 个 Director Skills 与 5 个 MCP Resources（含 opentv://project/current/canvas），支持接管 Claude Code、Codex、Cursor、OpenCode 等 22 款本地编码代理自动拆剧本、排镜头和排队出片。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它切中了当前 AI 视频工具「高价月费、积分过期、无限档仍排队、且只能靠纯文字盲抽运镜」的四个痛点。相比纯云端封闭创作站，本地画布 + MCP 接口 + 3D 白模预演让编码代理真正能操控机位与分镜状态，而非反复重写提示词。边界与限制在于：项目仍处于 v0.1.2 早期版本，云端主流视频生成仍需自备 API Key 承担按量成本，而若尝试本地视频模型推理则对单机显存有较高硬件门槛。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立短剧/漫剧创作者用 3D 白模先锁定机位与景别，再批量送入自带 Key 的图像/视频模型出片，减少盲抽废片率。</li>
+    <li>习惯使用 Claude Code 或 Codex 的开发者，通过内置 MCP 与 Director Skills 让 Agent 直接按脚本编排画布节点与生成队列。</li>
+    <li>小型内容工作室搭建无平台抽成、可自选上游路由（Fal / WaveSpeed / OpenRouter）的私有化分镜流水线。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/tuturetom/status/2133163979937661242" target="_blank"><span class="handle">@tuturetom</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/nexu-io/opendesign-tv" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133159087667875840/img/KjfavFn62uuF4R68.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133159087667875840/img/KjfavFn62uuF4R68.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ NVIDIA SkillEvaluator &amp; OCI 签名 Agent Skills 分发流水线</div>
+  <div class="section"><div class="section-label event">一句话</div><p>NVIDIA 开源三层 Agent Skill 质量与安全评估 CLI 工具 SkillEvaluator（Apache-2.0），并发布基于 OCI 制品签名分发 Skill/Plugin 的社区规范草案，补齐企业级技能供应链治理短板。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/" target="_blank">https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/ ↗</a></p>
+    <p><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank">https://github.com/NVIDIA/SkillEvaluator ↗</a></p>
+    <p><a href="https://github.com/NVIDIA/agent-package-spec" target="_blank">https://github.com/NVIDIA/agent-package-spec ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 NVIDIA 技术博客与 GitHub 文档，在 Python 3.12–3.14 环境下运行 pip install skillevaluator 或 uv tool install --python 3.13 skillevaluator 即可安装。Tier 1 完全无需 LLM API Key，可直接执行 skillevaluator validate ./my-skill --tiers 1 跑通 500+ 静态规则、安全扫描（结合 SkillSpector、Gitleaks、Bandit、Semgrep、pip-audit）以及跨 Harness 加载兼容性校验（明确支持检测 Claude Code、Codex、OpenCode、Hermes、OpenClaw、Copilot CLI），并支持用 CI 模板直接嵌入 GitHub/GitLab 合并前门禁；配置 NVIDIA Build Key 与 Docker 后可继续跑 Tier 2 语义重叠去重和 Tier 3 Harbor 沙箱实时 A/B 评测，量化加载该 Skill 前后的任务真实增益。企业内部还可用 agent-package-spec 将审查通过的技能打包为带 Cosign 签名、SBOM 与 OpenVEX 的不可变 OCI 制品，按 digest 分发与吊销。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>团队给编码 Agent 安装第三方 Skill 时往往包含可执行脚本，直接从可变 Git 分支拉取既存在投毒与密钥泄露风险，也常因各家 Harness 规范细微差异导致静默未加载。SkillEvaluator 把「能不能被各家 Agent 正确加载」「有没有安全隐患」「到底有没有提升任务效果」拆成了可在 CI 落地的三道硬门禁。需注意的边界：agent-package-spec 目前官方明确声明为征求意见的社区草案而非定稿标准，Tier 3 沙箱评测依赖 Docker 与模型推理配额。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>研发效能团队在内部 Skills 仓库接入 Tier 1 无密钥 CI 门禁，在 PR 合并前自动拦截密钥泄露、高危脚本与格式不兼容问题。</li>
+    <li>开源 Skill 作者在发布前运行跨 Harness 兼容检查，一次性验证同一技能包能否被 Claude Code、Codex、OpenCode、Hermes 等主流客户端识别。</li>
+    <li>企业安全合规团队参考 OCI 制品草案，把已审批技能按内容摘要（digest）托管进内部镜像仓库，阻断上游仓库静默篡改。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Vercel Agent Plugins 1.1：跨客户端可移植 Agent Hooks 标准</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Vercel 在 Agent Plugins 1.1 中引入跨客户端通用的 hooks.json 生命周期钩子与统一工具画像，让团队写一次代码检查或上下文注入脚本就能在多种编码 Agent 客户端中复用。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank">https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents ↗</a></p>
+    <p><a href="https://agent-plugins.org/plugin-authors/hooks" target="_blank">https://agent-plugins.org/plugin-authors/hooks ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Vercel 2026-12-16 Changelog 与 agent-plugins.org 规范文档，开发者在插件根目录新增 hooks.json（声明 schema 为 1.1.0/hooks.schema.json），绑定如 UserPromptSubmit（提交提示词前注入检查提醒）或 PostToolUse（修改文件后自动触发 linter 并将错误回传给 Agent）等生命周期事件，并编写通过 stdin 接收 JSON 事件、向 stdout 返回 JSON 决策/附加上下文的本地脚本；开发者还可直接在 POSIX 终端用 JSON 管道离线测试脚本输出，无需启动完整 Agent。1.1 版首发获 ChatGPT/Codex、GitHub Copilot、Google Antigravity、Grok Build（原 Cursor）和 Kiro 支持。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>过去每个编码 Agent 都有各自私有的文件编辑工具名、参数格式与 Hook 语法，跨工具团队很难维护一套统一护栏。Agent Plugins 1.1 新增的「可移植工具画像」（如 file.modify）抽象掉了各家客户端底层差异，让确定性规则检查（lint、发布前校验、安全提示）不再依赖软约束提示词。主要限制是首批生态尚未列出 Claude Code 与 OpenCode 等客户端，且执行脚本仍依赖客户端本地已安装的运行时环境（如 Node.js）。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>多工具混用的研发团队把项目级 linter 与单测门禁封装为 PostToolUse 钩子，无论成员用 Codex、Copilot 还是 Kiro 都能在改完文件后自动纠错。</li>
+    <li>运维与发布流程利用 UserPromptSubmit 钩子匹配关键词（如 release），在代理开始执行前自动注入发布核对清单上下文。</li>
+    <li>开源框架维护者把官方文档 Skill、MCP Server 配置与代码规范 Hook 打包成单一插件，降低开发者接入门槛。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ DeskDive：16.3 MB 纯 Rust 跨平台开源桌面语音操控 Agent（Skydive 替代）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>原生 Rust 编写的 16.3 MB 单二进制跨平台开源桌面操控工具，在 Linux、Windows 与 macOS 上以自带模型或本地 Ollama 复刻 OpenAI Skydive 的实时看屏与语音协作，并内置本地安全急停闸门与 MCP 服务。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/lymvista/DeskDive" target="_blank">https://github.com/lymvista/DeskDive ↗</a></p>
+    <p><a href="https://lymvista.github.io/DeskDive/" target="_blank">https://lymvista.github.io/DeskDive/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 GitHub 仓库与官网文档，可通过 install.sh / install.ps1 脚本或 cargo install 安装 v0.1.0 单二进制，先跑 deskdive doctor --json 校验屏幕抓取与权限环境，再通过配置文件接入任意 OpenAI 兼容 HTTP 端点、Google Gemini 4 Live、DeepSeek、本地 Ollama 或 CUDA 指针模型启动交互；既可运行 deskdive run 开启悬浮控制胶囊（抓帧时自动排除自身），也可运行 deskdive mcp --print-config 将其作为 stdio JSON-RPC 服务接入 Claude Code、Codex、Cursor 或 OpenCode。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>12-15 发布的 OpenAI Skydive 绑定 macOS 客户端与高价 ChatGPT 订阅，而 DeskDive 直接把跨平台、自带模型和本地物理安全闸门补齐：实体鼠标移动超过死区或按键即刻暂停代理、双击 Esc 立即终止、高风险破坏性点击会停在 Reviewing 状态等待用户物理点击 Confirm。作者在 Linux X11（i9-14900KF + RTX 4090）实测 1080p 截屏 p50 延迟 5.74 ms、窗口焦点检查 2.3 微秒、Stop 响应 10.74 ms。限制与风险：该项目刚发布 v0.1.0，上述性能数字均为作者单机 Linux X11 自测结果，Wayland、高分屏缩放与 Windows/macOS 辅助功能权限下的稳定性仍需自行验证。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>Linux 与 Windows 开发者在不购置 Mac 或 ChatGPT Pro 的前提下，体验实时语音 + 屏幕理解桌面操控。</li>
+    <li>现有编码 Agent（Claude Code / Codex / OpenCode）通过 stdio MCP 挂载桌面视觉与键鼠执行能力，同时保留人工审批刹车。</li>
+    <li>对隐私和成本敏感的团队把桌面视觉与决策链路切至 DeepSeek 或本地 Ollama，避免持续将全屏画面送入单一云厂商。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/lymvista/DeskDive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ iCode Dive：Apache-2.0 语音优先桌面与多编码 Agent 统一调度 Harness</div>
+  <div class="section"><div class="section-label event">一句话</div><p>采用「Go Sidecar 运行时 + Electron 壳」架构的 Apache-2.0 开源语音优先 Harness，把桌面键鼠操控与 12+ 编码 Agent 放进同一套策略引擎、审批胶囊、运行日志与帧级回放审计链路。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/icodehq/icode-dive" target="_blank">https://github.com/icodehq/icode-dive ↗</a></p>
+    <p><a href="https://icodehq.github.io/icode-dive/" target="_blank">https://icodehq.github.io/icode-dive/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 GitHub 仓库与项目官网，本地构建需 Go 1.26+ 与 Node.js 24+（CI 同步产出 Windows NSIS、Linux AppImage 与 macOS DMG 安装包）；首次引导连接 Qwen-Omni-Realtime 或 Gemini Live 实时语音模型并选择审批模式（review / auto / dry-run），在悬浮 Dive Bar 中用语音或文字发令后，由 Go Sidecar 统一决定执行桌面点击还是派发给 Claude Code、Codex、Gemini CLI、Cursor、GitHub Copilot、Windsurf、Cline、OpenCode、Pi 等编码代理；所有副作用动作均在目标位置旁弹出带倒计时环与悬停暂停的 Confirm Pill，并写入不可变运行日志支持事后无副作用逐帧回放（Console Replay）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>与昨日已刊的 macOS 轻量助手 Freefall 和今日侧重单二进制的 DeskDive 相比，iCode Dive 的差异化在于「不只给语音配鼠标，而是把语音当作多编码代理与桌面操控的统一治理运行时」，策略引擎、权限审批和可审计回放独立于 UI 壳之外。需要看清的局限：官网展示的动图明确注明基于 Windows 离线 mock 录制，真实实时语音与多代理路由效果依赖上游模型配额，且源码编译对 Go 1.26 / Node 24 版本要求较新。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>同时使用多款 CLI/IDE 编码代理的开发者，用单一语音入口和统一权限策略统筹「界面操作 + 代码修改」混合任务。</li>
+    <li>需要合规审计或复盘代理误操作原因的工程团队，利用运行日志与只读帧级回放定位每一步审批和执行上下文。</li>
+    <li>希望在 review 与 dry-run 模式下渐进式开放桌面自动化权限的个人用户。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/icodehq/icode-dive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Loyal 6GB：把 27B 推理与工具调用模型三值量化塞进 6.16 GB 单文件</div>
+  <div class="section"><div class="section-label event">一句话</div><p>基于 Apache-2.0 协议的 Qwen3.8-27B 构建的三值量化（TQ1_0，权重仅取 -1/0/+1）本地助手模型，体积较 16-bit 原版（53.8 GB）缩减 8.7 倍至 6.16 GB 单 GGUF，同时保留 262K 上下文、思考模式与工具调用。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/LoyalAI/loyal-6gb" target="_blank">https://huggingface.co/LoyalAI/loyal-6gb ↗</a></p>
+    <p><a href="https://loyal.ai/6gb" target="_blank">https://loyal.ai/6gb ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Hugging Face 模型卡与官网说明，先用 hf download LoyalAI/loyal-6gb --local-dir loyal-6gb 拉取 6.16 GB 模型文件（附 SHA-256 校验），再按仓内 runtime/llama-cpp-base-commit.txt 检出对应版本 llama.cpp 并打上 runtime/llama-cpp-explicit-post.patch 补丁后编译 llama-server（支持 CUDA GPU 或 --gpu-layers 0 纯 CPU），启动即可暴露本地 OpenAI 兼容接口（默认开启思考模式，可通过 enable_thinking: false 关闭，官方建议工具调用时设 presence_penalty=1.5 以减少复读）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>端侧小模型常在压缩后大幅损失工具调用与复杂指令遵循能力，而 Loyal 6GB 公布的评测显示，该 6.16 GB 模型在 IFEval（91.8）、IFBench（75.9）、τ²-bench（82.4）、BFCL v3（76.2）、BFCL v4（75.0）和 τ³-bench（84.2）上均超过同为三值量化的 Bonsai 2.5 27B 与 16-bit Qwen3.8-27B 原版。需要特别注意三大现实限制：第一，旋转基三值权重尚未合入 llama.cpp 主干，当前必须手打补丁编译；第二，模型权重占 6.16 GB，但若拉满 262K 上下文 KV Cache 仍会吃掉大量内存，低配笔记本需调低 ctx-size；第三，这是仍在继续训练的首个 checkpoint，BFCL v4 多轮工具调用得分为 53.0，复杂长对话仍需实测验证。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在 8 GB 显存独显或 16 GB 统一内存笔记本上离线运行高工具调用能力的个人助理与本地 Agent 后端。</li>
+    <li>隐私敏感场景下处理长文档（最高 262K token 窗口）的结构化抽取与本地函数调用。</li>
+    <li>端侧量化研究者参考其旋转基三值量化 + 混合线性/全注意力架构在工具调用基准上的保真策略。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/LoyalAI/loyal-6gb" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Ollama v0.40.23：本地一键运行三款开放权重决策模型（Clef 2 / D3.1 Nano / Nemotron 3.5）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Ollama 发布 v0.40.23，把 Cloudflare Clef 2（Apple Silicon）、vLLM Semantic Router 团队 2.2B 多模态模型 D3.1 Nano 与 NVIDIA Nemotron 3.5 Decision 统一纳入本地命令行与结构化决策 API。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ollama/ollama/releases/tag/v0.40.23" target="_blank">https://github.com/ollama/ollama/releases/tag/v0.40.23 ↗</a></p>
+    <p><a href="https://docs.ollama.com/capabilities/decision" target="_blank">https://docs.ollama.com/capabilities/decision ↗</a></p>
+    <p><a href="https://ollama.com/library/nemotron-3.5-decision" target="_blank">https://ollama.com/library/nemotron-3.5-decision ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 v0.40.23 Release Notes 与 Ollama Decision 文档，升级至 v0.40.23 后无需配置云端 API Key，直接在终端通过 ollama run 搭配 --ask、--choice、--level 或 --format json 即可对文本、JSON 乃至 base64 图像做是非判定、多分类路由和打分：轻量级路由选 2.6 GB 的 d3.1-nano（支持图文多选/是非/评分），纯文本路由可选 7.2 GB 的 nemotron-3.5-decision（注：该模型 HF 权重已于昨日刊发，本次新增为 Ollama 本地一键封装），Apple Silicon 大内存设备可试 35 GB 的多模态决策模型 clef-2（基于 Qwen4-35B-A3B）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>在 Agent 流水线中，用昂贵通用大模型做工单分流、合规预审、意图路由既慢又贵，且容易输出不规范格式；Ollama 将三款不同体量（2.6 GB / 7.2 GB / 35 GB）的专用决策模型统一收口到标准概率与标签接口，极大降低了本地护栏和语义路由的集成成本。核验中发现的明确限制：发布说明中的 ollama.com/library/clef-2 与 d3.1-nano 网页链接在本次核验时返回 404，拉取与参数应以 Release Note 及 docs.ollama.com/capabilities/decision 为准；此外图像判断仅接受 base64 PNG/JPEG/WebP 且不支持直接传 URL，clef-2 的 35 GB 体积对内存要求较高。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>用 2.6 GB 的 d3.1-nano 在边缘机或普通开发机搭建低延迟客服工单分类、意图分发与图片合规初筛路由。</li>
+    <li>在多 Agent 工作流前端插入本地是非/风险评分节点，先拦截低置信度或高风险请求再放行至云端旗舰模型。</li>
+    <li>Apple Silicon 开发者用 clef-2 本地批量核对发票、截图与结构化 JSON 表单的字段一致性。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/ollama/ollama/releases/tag/v0.40.23" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Sage Evolve 1.0（InternLM）：基于黑盒动态观测的开源后训练自进化框架</div>
+  <div class="section"><div class="section-label event">一句话</div><p>书生浦语（InternLM）开源面向模型后训练的自动化研究闭环框架，利用黑盒动态能力矩阵（Sage Atlas）驱动编码代理循环执行「诊断 → 规划 → 建数 → 训练 → 评测」，并统一适配 4 款 Agent CLI 与 5 套开源训练器。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/papers/2612.24800" target="_blank">https://huggingface.co/papers/2612.24800 ↗</a></p>
+    <p><a href="https://github.com/InternLM/Sage-Evolve" target="_blank">https://github.com/InternLM/Sage-Evolve ↗</a></p>
+    <p><a href="https://sage-evolve.github.io/" target="_blank">https://sage-evolve.github.io/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 GitHub 仓库与项目页文档，框架将编排引擎（7 阶段流水线、state.json 断点续跑与产物校验）与领域技能解耦，通过 src/harness 对接 Claude Code、Codex、OpenCode 与 DeepSeek 四款编码代理 CLI，并通过 skills/oss-sft-runner 统一封装 XTuner、verl、slime、miles、AReaL 五套开源后训练框架；研究代理只接收隔离测试集的黑盒评测信号，提出单变量实验假设、校验 JSONL 训练数据、拉起训练并把每轮有效策略蒸馏回持久记忆与可复用 Skills。官方在 Qwen3.5-35B-A3B-Base 上验证产出 Sage-Evolve-35B 并评测了 13 项长上下文、多文档推理、指令遵循与代码基准。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>自动化模型迭代常陷入「测试集泄漏」或「对固定榜单过拟合」的死循环。Sage Evolve 的双闭环设计在固定基线之外引入动态扩难度的黑盒观测层，避免代理偷看考题，同时把科研试错沉淀成可追溯实验树与可复用技能。明显门槛在于：这是一套重型后训练研发编排基础设施，真正跑通训练闭环需要配套 GPU 算力集群与对应训练框架运维经验，不适合个人轻量化试玩。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>模型后训练团队把数据配比调优、消融实验与失败归因交给自动化实验树，减少人工盯训与脚本拼接。</li>
+    <li>已有 XTuner、verl 或 AReaL 训练管线的实验室，接入 Claude Code / Codex 等代理持续排查长文档推理与指令遵循薄弱项。</li>
+    <li>评测工程团队借鉴其黑盒动态矩阵思路，防止内部微调模型针对静态评测集「背题」刷分。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.24800" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ JiT-World（Tencent ARC）：编码 Agent 驱动 2D 边界框的实时交互式世界模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>腾讯 ARC 与高校团队开源的「按需生长」交互式世界模型，由编码 Agent 维护 3D 物体布局与 NPC 程序并投影为 2D 边界框，再交由流式视频模型实时渲染，解决纯视频世界模型缺乏持久状态的问题。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/papers/2612.22951" target="_blank">https://huggingface.co/papers/2612.22951 ↗</a></p>
+    <p><a href="https://github.com/TencentARC/JiT-World" target="_blank">https://github.com/TencentARC/JiT-World ↗</a></p>
+    <p><a href="https://volcverse.github.io/JiT-World" target="_blank">https://volcverse.github.io/JiT-World ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据仓库 README 与项目页，在 Linux（PyTorch 2.10 + CUDA 12.8）环境安装依赖与 FFmpeg 后，下载 MiniMax-H3 的 Ref2VA 权重及 Hugging Face 上的 TencentARC/JiT-World LoRA 权重并在 config.json 填入路径即可运行；若暂未配置 DeepSeek API Key，可直接渲染仓内预置的公园漫步、人物出画回看等带首帧与 annotation.json 轨迹的示例场景，也可调用 deepseek_world.py 让编码代理生成新区域的 3D 布局和投影框后再渲染视频。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>纯视频模型画质逼真但「转身就忘」、无法保持视野外物体与 NPC 演变，而纯程序引擎虽有精确状态却难实时构造逼真材质。JiT-World 用 2D 边界框作为编码代理与流式视频模型之间的轻量化接口，既让训练摆脱了昂贵 3D 标注（用约 10 万条普通视频的 2D 框追踪即可训练），又在官方测试中取得 0.691 Box IoU（基线 0.131–0.512），4 步去噪生成 17 帧 832×480 视频块耗时 1.26 秒。局限性在于依赖较新 CUDA 12.8 Linux GPU 环境与 MiniMax-H3 底层大模型权重，距离消费级轻客户端实时游玩仍有算力距离。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>世界模型与视频生成研究者复现「符号状态引擎 + 流式视频先验」混合架构，探索长时一致性与视野外动态保持。</li>
+    <li>游戏原型或具身仿真团队快速把脚本化 NPC 轨迹和镜头脚本转成逼真交互预览视频，跳过繁重 3D 美术资产制作。</li>
+    <li>多模态 Agent 开发者尝试以结构化边界框而非纯自然语言提示词精确控制视频空间布局。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.22951" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ TRAE Agent Team：IDE 内置 Super Agent 多角色协同与云端后台工作流</div>
+  <div class="section"><div class="section-label event">一句话</div><p>字节 TRAE 中国版上线 Agent Team 限免功能，允许个人开发者通过 Super Agent 一键拉起产品、架构、研发、测试、文档多角色团队，并用带人工审批节点的 Agent Flow 把编码与测试交给云端离线跑完。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://x.com/xiaohu/status/2133198668325142763" target="_blank">https://x.com/xiaohu/status/2133198668325142763 ↗</a></p>
+    <p><a href="https://forum.trae.cn/t/topic/612802" target="_blank">https://forum.trae.cn/t/topic/612802 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据发布动态与 TRAE 官方中文社区实测长帖，更新至最新 TRAE 中国版后切换至 Agent Team 模式，向 Super Agent 描述项目背景即可自动生成角色职责初稿，开发者再手动补齐各角色交付物与工具权限边界，并搭建串行 Agent Flow（例如：产品输出 PRD → 人工确认 → 架构输出方案 → 人工确认 → 研发/测试/文档云端后台执行 → 统一归档至产物空间）；总控视图可实时观察全部子 Agent 进度，也可连接飞书等办公入口协同。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它把多 Agent 协作从命令行手搓编排带入了面向普通开发者的可视化 IDE，最大实用增益是「角色上下文隔离 + 非关键节点关机/离线云端续跑 + 产物空间结构化归档」。更值得参考的是社区完整落地测评暴露的真实踩坑点：如果不手动为每个角色加上明确的「禁止越权约束」和固定 Markdown 交付模板，产品 Agent 会忍不住直接写代码、研发 Agent 会跳过架构乱改目录，且 Flow 调试仍较繁琐，必须把需求与架构保留为人工把关节点而非追求 100% 无人值守。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立开发者从零搭建轻量 Web 工具时，把 PRD 编写、编码实现、黑盒用例排查与部署文档拆交给隔离角色流水线执行。</li>
+    <li>需要下班后离线跑通大段编码、测试和文档整理的场景，利用云端后台 Flow 替代守在单对话框前反复复制粘贴。</li>
+    <li>小团队把验证顺手的「评审-开发-复测」Agent Flow 存为模板，在同类项目中直接复用角色边界配置。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiaohu/status/2133198668325142763" target="_blank"><span class="handle">@xiaohu</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZqjzuqa8AAgQ0W?format=png&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZqjzuqa8AAgQ0W?format=png&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kling 4.5 Preview：45 秒单次长镜头生成、480p 草稿试错与 MCP/CLI 支持</div>
+  <div class="section"><div class="section-label event">一句话</div><p>快手可灵面向订阅用户开放 Kling 4.5 Preview 抢先体验，将单次生成上限拉长至 45 秒、支持 16,000 token 分镜长提示词与 480p 低价草稿转 1080p 工作流，并向部分企业与开发者开放 API、MCP 及 CLI。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://x.com/xiaohu/status/2133170419012403629" target="_blank">https://x.com/xiaohu/status/2133170419012403629 ↗</a></p>
+    <p><a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" target="_blank">https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access ↗</a></p>
+    <p><a href="https://unifically.com/models/kling-4.5-preview" target="_blank">https://unifically.com/models/kling-4.5-preview ↗</a></p>
+    <p><a href="https://dev.ponkotsu.dev/entry/kling-4-5-preview-45-second-video-api-mcp-en" target="_blank">https://dev.ponkotsu.dev/entry/kling-4-5-preview-45-second-video-api-mcp-en ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据可灵官方博客与第三方 API 实测文档，可灵订阅用户已在网页端获得抢先体验；开发者侧可通过受邀官方企业 API（含更紧贴脚本分镜的 Precision Mode、MCP 与 CLI）或已接入的第三方聚合平台调用：建议先用 480p Draft 模式低成本验证构图、运镜与时间轴节奏，确认满意后在 24 小时任务留存窗口内通过同一 task_id 续跑渲染 1080p Pro 成片（24 fps、默认附带 44.1 kHz 双声道立体声对话/配乐/音效，新增法语、阿拉伯语、意大利语、泰语等 18 种口型同步语种）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>单次 45 秒 + 16K token 叙事指令把 AI 视频从「5–10 秒镜头素材拼接」推向了「完整起承转合段落直出」，480p 草稿先行则直击长视频盲抽试错成本过高的商业痛点。但结合 UnificAlly 12 月 15 日线上 API 实测与第三方整理，当前 Preview 版本存在非常具体的边界：仅开放 Keyframes 模式（文生视频、首帧或首尾帧），尚不支持 Kling 4.0 的多图参考（Omni Reference）、中间关键帧、多镜头数组以及 720p/4K/HDR；渲染耗时上 35 秒 480p 约 3 分 10 秒、35 秒 1080p 约 4 分 28 秒，且官方自助 API 价格表与独立盲测 Elo 尚未正式公开。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>广告创意与短视频编导用 480p Draft 模式快速低成本验证 30–45 秒完整分镜和双人对话节奏，锁定后再出 1080p 终版。</li>
+    <li>跨境营销与多语种本地化团队利用新增 18 种语言与跨语种对白口型同步，一键产出带原生配乐和音效的连续剧情片段。</li>
+    <li>视频自动化工作流开发者通过 MCP/CLI 把长镜头生成与草稿升采样接入自己的分镜 Agent 管道。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiaohu/status/2133170419012403629" target="_blank"><span class="handle">@xiaohu</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZpjGo-WIAA14MS.jpg" target="_blank"><img src="https://pbs.twimg.com/media/HZpjGo-WIAA14MS.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Google 发布前沿网络防御模型 Gemini Titanium 与 Fairwind Beacon 准入层</div>
+  <div class="section"><div class="section-label event">事件</div><p>Google DeepMind 于 2026 年 12 月 16 日正式发布专攻网络防御的前沿模型 Gemini Titanium，并同步推出更严格审查的 Fairwind Beacon 准入层级，向获批关键基础设施运营商、盟国政府及授权安全厂商通过企业 API 开放，定价为每百万输入 token 6 美元、输出 30 美元。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>官方博客披露了一组极具冲击力的实测数据：Chrome 安全团队结合 CodeMender 在 Chromium 多进程 C++ 代码库中用 Titanium 发现了 5 倍于同类模型的已验证漏洞（含 140 个此前未知漏洞），补丁质量在超 97% 案例中领先；在 48 小时早期内测中，5 位/组顶尖安全研究者借助它报告了 100 余个互联网关键系统 0-day；Wiz Red Agent 用其在 15 分钟内串出一条云端未授权绕过链（此前 370+ 代理小时零发现）。基准成绩方面，Titanium 在 SEC-bench Pro 达 92.2% pass@1、ExploitBench PLUS（Chrome 任意代码执行）达 63.5%、SRE-Bench 逆向工程达 99.2%，同时把 Gray Swan 间接提示词注入 2.0 攻击成功率压至 0.3%（较 Gemini 4 Neon 降超 7 倍）。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>前沿大模型竞争正式延伸至高双用途风险的「专精网络安全底座」，各大实验室已形成「高危攻防能力不公开开放，改由分级准入计划 + 高单价 API 定向赋能蓝队」的行业惯例。对企业安全团队而言，自动化漏洞挖掘、可利用性验证与补丁修复将从实验工具演进为持续 CI/CD 防线，但也意味着未接入高阶 AI 防御的中小组织面对自动化攻击的时间窗口正急剧收窄。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Physical Intelligence 发布动作原生多模态机器人模型 π1：任务持续时长跃升至 6 分 53 秒</div>
+  <div class="section"><div class="section-label event">事件</div><p>Physical Intelligence 于 2026 年 12 月 16 日发布下一代具身机器人基座模型 π1，抛弃传统「语言模型外挂动作头」范式，改为底层动作原生多模态联合预训练（8B 理解主干 + 流匹配动作与未来视频预测专家 + 强化学习价值专家），目前通过 PI API Beta 闭源提供，未开放权重。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据官方发布页与 Humanoids Daily 报道，π1 将机器人连续自主执行复杂物理任务的时长上限推升至 6 分 53 秒，约为前代 π0.7（39 秒）的 10 倍、π0.5（8 秒）的近 50 倍（同期对比 GPT-6.2 Astra 为 32 秒、Fable 5.2 为 20 秒）；团队在超 10,000 次轨迹、600 小时评估中验证了其长程稳定性，并在训练未见过的 Dexmate Vega-1P 人形机与 FANUC CRX-30iA 工业臂上实现超 90% 零样本任务进度，同时在 38 项公开 VLM 基准保持 71.2 均分。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>分钟级连续自主操作突破了具身智能长期卡在几十秒即因误差累积失败的瓶颈，证明将物理动作、未来视觉视频与语言统一预训练能显著提升跨本体泛化力。但商业化落地的现实边界同样清晰：π1 尚未开源权重，企业只能通过 API Beta 接入，且在非受控开放工业环境下的成本、延迟与容错率仍有待独立第三方检验。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2133239289769328847" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.pi.website/pi1" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZq3flpbUAA7dY5.jpg" target="_blank"><img src="https://pbs.twimg.com/media/HZq3flpbUAA7dY5.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic Institute 发布内部规模化实证报告：4.3 万并发 Agent 远超 5,300 名员工</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic Institute 于 2026 年 12 月 15 日发布《Evidence from scaling agents at Anthropic》，总结过去八个月大规模在内部部署 Agent 团队的真实运营数据，并提出衡量多 Agent 协作加速效率的「团队缩放因子（team scaling factor）」。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>报告披露截至 2026 年 10 月，Anthropic 内部最常用平台任意时刻约运行 43,000 个并发 Agent（同期员工约 5,300 人），其中约四分之三以 10 个以上规模成组协作；相当于人类一周以上工作量的长程任务占比从 3 月的 4% 跃升至约 70%，无明确规格说明的开放式协作占比从 5% 升至 41%；Agent 已编写其主干代码库超 90% 的合并变更，人均日合并代码量升至 2025 年前均值约 8 倍，团队还用 1,000 个 Agent 在 30 小时内形式化了费马大定理证明。但报告同样坦承物理与资源瓶颈：在湿实验共享单台显微镜时，将 Agent 从 8 个扩至 32 个仅换来约 20% 额外观测，而增加到两台显微镜后 16 个 Agent 产出立增三分之二。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这是业内首次由头部模型厂商公开给出「人机比接近 1:8」的组织级运行剖面，证明单纯堆算力和代理数量并非线性提效，真正的瓶颈正从代码生成转向任务定义、验证吞吐与外部物理/基础设施资源争抢。对计划规模化引入多 Agent 的研发团队来说，先做环境并行化与验收自动化比盲目扩编代理更关键。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2133011477087080848" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.anthropic.com/institute/scaling-agents" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZn6n08bkAAMH6g?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZn6n08bkAAMH6g?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Slack 工程复盘内部编码 Agent「Speck」：把 Agent 搬进沟通频道，单周合并超 5,000 个 PR</div>
+  <div class="section"><div class="section-label event">事件</div><p>Slack 工程团队发文详解其内部编码 Agent「Speck」在 9 个月内历经三代架构重构的实战经验：2026 年 12 月首周，Speck 单周合并超 5,000 个 PR，在 Slack 核心主仓库中已占全部合并 PR 的一半以上。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>Slack 的核心取舍是「不让工程师把上下文搬进终端，而是把 Agent 搬回 Slack 频道」。Speck 5 月初版只是挂载在远程开发环境 Sidecar 里的 Claude Agent SDK；6–7 月演进为「一任务一 Slack Code 频道」，把对话、环境、Diff、文档与 PR 聚合在一处，促使同事在出 PR 前的方案阶段就提出异议（12 月单日 475 人开启 1,948 个代码频道）；第三代将代理会话从重型开发环境解耦，迁至开源框架 + 持久化工作流引擎（后续计划全面转入轻量 microVM），把首条回复中位数延迟压缩 3 倍至 8.5 秒，并补齐了 Agent 持续响应 PR 评审意见和 CI 失败的闭环能力。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>相比炫技式单兵命令行代理，Slack 这篇复盘提供了极具可迁移性的企业落地模板：把评审前移到方案共识阶段、用持久化工作流承接长尾 CI/Review 回调、并将执行环境轻量化为 microVM。同时需注意，Speck 深度依赖 Slack Code API 与成熟远程开发环境底座，中小团队借鉴时应优先复用其「频道协作 + 评审闭环」模式而非照搬重基础设施。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2133015146805313552" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://slack.engineering/speck-we-moved-the-agent-not-the-work" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZn981na8AA-z8j?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZn981na8AA-z8j?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 OpenAI 展示 GPT-6.3 Astra 在 Codex 中从零实现全局光照浏览器游戏 Afterlight</div>
+  <div class="section"><div class="section-label event">事件</div><p>OpenAI 开发者博客披露，工程师借助 GPT-6.3 Astra 在 Codex 环境中从第一性原理实现直接光照与间接反射光（Global Illumination），从零打造出可在浏览器内第一人称走动的写实弃置泳池场景游戏 Afterlight，并已通过 ChatGPT Sites 公开试玩链接（按 G 键可实时开关反弹光照对比）。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>博客作者重点记录了如何突破以往模型「分不清湿瓷砖与干混凝土反光差异」的瓶颈：在自建渲染引擎（结合 Three.js、路径追踪与着色器）中，GPT-6.3 Astra 能把光学物理与数学推导直接落到渲染代码上，开发者只需走进场景描述「哪里看着违和」，模型便能连续定位并修正光照、水洼倒影与材质细节。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>该案例标志着前沿编码模型正从「拼装标准 Web 增删改查业务」迈向「复杂数学物理引擎与实时图形学迭代」。不过也应客观看到其边界：成片效果高度依赖经验丰富的开发者精准识别视觉物理失真并持续引导，并不意味着零图形学背景用户可一键生成商业级 3A 渲染管线。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2133057746614587496" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://developers.openai.com/blog/building-afterlight-with-astra" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZoks4zaQAAitrl?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZoks4zaQAAitrl?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic、OpenAI 与 Meta 首次联合披露跨国 AI 骗招案：模型被用作「合法外观后台运营」</div>
+  <div class="section"><div class="section-label event">事件</div><p>2026 年 12 月 15 日，Anthropic、OpenAI 与 Meta 首次协调公开跨平台威胁情报，指出总部位于莫斯科的软件公司 Skala Technologies LLC（至少 52 名员工、5 处办公室，Anthropic 追踪编号 GTG-23003）长期利用三家平台与模型开展虚假高薪务工骗招，企图将多国求职者诱骗至俄罗斯前线。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据 The Next Web 与 TrustTheBench 援引三厂披露内容，该行动在 Facebook 和 Instagram 投放伪装成司机、水电工等非战斗岗位的广告（8 月单次 390 美元广告即获 1,153 条线索），目标锁定津巴布韦、刚果（金）、厄瓜多尔等国约 190 名求职者（至少 15 人已抵俄），并诱导受害者侧载伪装签证软件的 Android 监控应用（OneClickVisa / ReloCare，具备定位追踪、读取短信通话、录音及远程锁机擦除能力）。更值得警惕的是 AI 使用方式的变化：尽管 Claude 拒绝了伪造银行流水和植入军事宣传等明显违规请求，攻击者仍把模型拆成看似合法的「后台运营部」——用来开发候选人就绪度评分 CRM、生成英法西多语话术脚本。报道同时注明尚未取得 Skala 方面回应，且三厂报告未断定俄政府是否直接指挥。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这起跨厂联合处置揭示了大模型安全治理的新盲区：单纯依靠单轮提示词内容拒答，无法阻断恶意组织把高危业务拆解为普通软件开发与多语运营任务。未来头部 AI 厂商势必加强跨平台账号异常关联、长链路行为画像与行业联合威胁情报共享。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2133248675413438975" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://thenextweb.com/news/anthropic-openai-and-meta-expose-russian-war-recruitment-scheme" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.trustthebench.com/news/anthropic-openai-skala-russian-recruitment" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133248583390425088/img/DNoi5iRA-xOiCiz3.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133248583390425088/img/DNoi5iRA-xOiCiz3.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Perplexity Hydra 1 Flash（待官方博客与权重核验）：官方账号宣布发布采用异步多智能体强化学习训练的开放权重研究模型，宣称无需再训即可泛化至法律研究与深度检索；但官方博客页本次抓取报错且暂缺独立评测，列早期信号持续跟进 <a href="https://x.com/perplexity_ai/status/2133248476440117552" target="_blank">→</a></li>
+    <li>Google Gemini Live Duplex 1（待官方公告核验）：X 社区消息称 Google 推出全双工实时语音模型 Gemini Live Duplex 1（区别于 12-11 已刊 Gemini Transcribe 1 / Live 1），定向检索暂未命中 12 月中旬官方发布页或 API 定价文档 <a href="https://x.com/dotey/status/2133304653571924140" target="_blank">→</a></li>
+    <li>Seedance 2.6 旗舰 4K 与 Flash 双版本（待官方定价与盲测核验）：社区评测整理称拆分为支持原生 4K 的旗舰版与高频试错 Flash 版并预告 Seedance 3.0，但不支持 45 秒直出；火山引擎官方 API 价格、限额及独立榜单均尚未公开 <a href="https://x.com/xiaohu/status/2133131857109962900" target="_blank">→</a></li>
+    <li>AI-IAM v0.2.0（单仓开源早期项目）：MIT 协议，基于 Java 17 与 Vue 3 面向人类和 AI Agent 的统一身份治理、RBAC、OIDC Token Exchange 及 APISIX/MCP 网关，切中企业刚需但目前仅见单仓源码，尚缺外部独立实测 <a href="https://github.com/huizhi-ai/AI-IAM" target="_blank">→</a></li>
+    <li>Matter 多编码 Agent 原生工作台（单仓开源早期项目）：MIT 协议（源自 t3 code 复刻），跨 Mac/Web/iOS 集中管理 Claude Code、Codex、Cursor、OpenCode 等 10+ 编码代理与自定义 ACP 代理且零遥测；目前无正式 Releases 页面且未见外部实测 <a href="https://github.com/current/matter" target="_blank">→</a></li>
+    <li>Blender Anything（单仓开源 Agent Skill）：MIT 协议，面向编码 Agent 的视频重建工作流技能，尝试基于手机拍摄视频生成真实尺度 Blender 场景，仅见单仓 README 待外部用户复现 <a href="https://github.com/TiElixir/blender-anything" target="_blank">→</a></li>
+    <li>NB3 Pixel Character Craft（单仓开源 Agent Skill）：面向 Nano Banana 3 的开源像素角色精灵制作技能，内置 12 套风格模板与 CC0 骨骼白模，仅见单仓文档暂列早期观察 <a href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>Cloudflare 爬虫冗余实证报告：基于 2026 年 11 月实测数据披露有名爬虫 32% 请求属冗余浪费（14% 一分钟内循环重抓、11% 重复拉取未变更页面），且搜索爬虫冗余率约为训练爬虫（17%）两倍，为站点防爬与条件缓存提供量化依据 <a href="https://blog.cloudflare.com/crawler-waste-freshness/" target="_blank">→</a></li>
+    <li>Airbnb SIFT 搜索筛选序列建模：Airbnb 工程博客详述如何用离线预计算 32 维用户行程向量的多任务 Transformer 替代两层 MLP，在 10 毫秒在线延迟预算内带来 +0.76% 未取消订单相对提升 <a href="https://x.com/shao__meng/status/2133010143969444023" target="_blank">→</a></li>
+    <li>AV-DuplexBench 全双工音视频对话评测基准：面向实时打断、轮次切换与音画同步交互动态的开源评测基准与代码库，补齐近期双工多模态模型评测工具缺口 <a href="https://huggingface.co/papers/2612.11004" target="_blank">→</a></li>
+    <li>Meta 非结构化数据匿名化工程框架：Meta 安全工程团队分享面向大模型训练前处理的大规模非结构化帖文隐私剥离框架，平衡多语种语料保留与个人信息保护 <a href="https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/" target="_blank">→</a></li>
+    <li>Shopify 前 CTO 分享 35 年工程趋势观察：Jean-Michel Lemieux 晒出合并 PR 攀升同时每万 PR 严重事故下降的图表，折射 AI 编码规模化后的质量护栏议题（属个人披露样本，非全行业统计） <a href="https://x.com/shao__meng/status/2133032515162321205" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>

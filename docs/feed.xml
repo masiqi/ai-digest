@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 01:10:57 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:58:41 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/17 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-17.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-17.html</guid>
+      <description>今日主线围绕四条高密度工程演进展开：一是桌面与创作 Agent 工作流进入开源平替与多角色协作阶段——OpenDesign TV 把短剧/漫剧 3D 导演台开源并对接 22 款本地编码代理，DeskDive 与 iCode Dive 紧随 OpenAI Skydive 推出跨平台纯 Rust/Go 桌面语音操控方案，TRAE Agent Team 与可灵 Kling 4.5 Preview 也分别把多角色云端 Flow 和 45 秒长镜头带入实用工作流；二是 Agent 技能供应链治理加速标准化——NVIDIA 开源 SkillEvaluator 三层检测 CLI 并提出 OCI 签名分发草案...</description>
+      <pubDate>2026-12-17T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/16 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-16.html</link>
