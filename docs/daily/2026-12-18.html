@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-18</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-18</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今日 AI 生态呈现出四条非常清晰的演进主线：一是「开放权重与端侧推理全面迈向专用化和细粒度可控」——Google 推出统一影像、电子病历、文献与单细胞数据的医学开放嵌入模型 EmbeddingGemma for Biomedicine，Mistral 放出代号 NemoChonk 的 Mistral 5 Preview（95B-A7B 与 422B-A24B）双尺寸 MoE，Ollama v0.40.24-rc0 顺手把 Ai2 开源读截图浏览器代理模型 MolmoWeb2 搬到本地，AllenAI 用 molmo3-vllm 补齐坐标指向与 RLE 分割服务端，NVIDIA 开源了 Nemotron 3.5 Decision 8B 的 PyTorch 微调配方与 Agent 路由交接指南，而社区开源量化引擎 FTQ 更将精度粒度细化至 0.125 bpw 与 16×16 小块；二是「编码与桌面 Agent 的基础设施进入事件驱动、多机控制与零数据留存合规阶段」——Claude Code 上线 MCP Event Subscriptions 让外部服务器能向活跃会话实时推事件，Claude Desktop 推出全系统免费本地 Whisper 听写 Quick Write，GitHub MCP Server 直接对接 Code Quality 告警分诊，Vercel AI Gateway 推出经第三方审计的 Audited ZDR，开源侧则涌现出自托管多 Agent 控制平面 Remyral、纯 Rust 零依赖 CAD 解析与 MCP 引擎卖鱼佬看图王、AI 物理引擎 Physika 与 100% 本地语音桌面代理 localdive；三是「AI for Science 正面碰撞湿实验验证瓶颈」——Anthropic 公布用 Model 7 扫过约 6000 亿碱基精选出的 270 条生物学猜想并设最高 1 亿美元外部验证基金，Google.org 与 DeepMind 几乎同日启动 Research Activation Fund 资助 9 家科研机构补齐湿实验验证闭环；四是「应用层洗牌与视频/安全双线并进」——Meta 发布 30 秒音画同步且登顶 Video Arena 三榜的 Muse Video 2 并开放 API，Cognition 收购安全审计机构 Zellic 及其自主安全代理 V12，而百度文心智能体平台宣布 12 月 31 日停服并入“百度一镜”，折射通用低代码智能体平台的加速收敛。本期数据说明：覆盖不完整（partial）：本期从X List页面有界采样：采到126条记录、32位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。另结合免登录公开补充源（GitHub 15 条、Hugging Face 12 条、RSS 18 条、Hacker News 18 条；其中 4/6 路 hnrss.org 端点返回 HTTP 502 已优雅降级，由其余 2 路补足上限），补充源用于扩展公开一手线索，不改变 X List 采样不完整的事实；所有标记为已核验的工具条目均基于公开文档、代码仓库与官方公告阅读核实，未作本地安装或实机运行测试。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Google EmbeddingGemma for Biomedicine：统一医学影像、电子病历与生物文献的 440M 开放嵌入模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Google 基于 Gemma 4 与 EmbeddingGemma 2 推出的医学领域专用开放权重嵌入模型，以 440M（多模态）或 270M（纯文本）激活参数，把临床影像、纵向 EHR、科研文献与单细胞转录组映射到同一向量空间。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank">https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/ ↗</a></p>
+    <p><a href="https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed" target="_blank">https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed ↗</a></p>
+    <p><a href="https://huggingface.co/google/embeddinggemma-biomed" target="_blank">https://huggingface.co/google/embeddinggemma-biomed ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Google 官方博客、HAI-DEF 开发者文档与 Hugging Face 模型卡说明，开发者可在 Hugging Face（google/embeddinggemma-biomed）、Kaggle 或 Vertex AI Model Garden 获取权重；端侧与本地部署同步提供 Ollama、GGUF 及 LiteRT 形态，支持在普通消费级设备上跑通医学检索增强生成（RAG）、跨模态病例相似性检索与临床表型聚类；文档同时列出面向图文/纯文本不同激活规模（440M vs 270M）的调用配置与评估示例。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>医疗 AI 落地的核心难点在于数据高度割裂——影像归影像、病历归病历、组学归组学。EmbeddingGemma for Biomedicine 在轻量级激活参数下打通了跨模态共享表征，大幅降低了医院科研团队和健康科技公司搭建隐私可控本地检索底座的算力门槛。边界与限制同样明确：模型受 Health AI Developer Foundations（HAI-DEF）专项条款约束而非宽松的 Apache-2.0/MIT，且官方明确提示其面向研发与探索原型，不得未经独立临床验证与监管审批直接用于诊断决策。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>医疗科研团队在院内私有环境构建「临床影像 + 电子病历 + PubMed 文献」跨模态检索与队列筛选系统。</li>
+    <li>生物信息工程师将单细胞转录组与公开文献摘要对齐到同一向量空间，加速靶点与通路文献综述。</li>
+    <li>端侧健康应用开发者借助 GGUF / LiteRT / Ollama 形态在离线或低成本节点运行医学知识库 RAG。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Mistral NemoChonk（Mistral 5 Preview）：95B-A7B 与 422B-A24B 双尺寸开放权重稀疏 MoE 预览版</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Mistral 公开代号 NemoChonk 的 Mistral 5 开放权重预览系列，一次性提供主打高性价比的 Nano（95B 总参 / 7B 激活）与高能力档 Flash（422B 总参 / 24B 激活）两款多语种 MoE 模型。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank">https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview ↗</a></p>
+    <p><a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" target="_blank">https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据两份官方 Hugging Face 模型卡，开发者可通过 Hugging Face 仓库下载权重并使用 vLLM 部署 OpenAI 兼容推理服务（官方在模型卡中给出针对 vLLM 的版本与启动配置要求）；两款模型均支持 49 种语言，Nano 95B-A7B 适合单机多卡或中等显存推理节点承接高并发代理与代码任务，Flash 422B-A24B 则面向具备多卡集群的企业团队开展复杂长链路推理与自托管对比评测。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>在稀疏 MoE 路线成为主流的背景下，Mistral 5 Preview 直接把 Nano 的激活参数压到 7B、把 Flash 的激活参数控制在 24B，在吞吐延迟与知识容量之间给出很克制的工程配比，对需要私有化部署多语种高吞吐底座的团队很有测试价值。务必留意两大边界：第一，两款模型采用专属的 mistral-5-ecosystem-open-weight-license 而非 Apache-2.0，商业分发与生态约束需结合法务逐条核对；第二，目前仍带 Preview 标签，且 95B/422B 总参数权重对显存与内存带宽仍有较高门槛。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>企业 AI 基础设施团队用 vLLM 拉起 Nano-95B-A7B，在受控成本内验证多语种工具调用与代码辅助吞吐表现。</li>
+    <li>具备多卡推理集群的团队部署 Flash-422B-A24B，作为闭源旗舰模型在数据敏感业务中的私有化对照基线。</li>
+    <li>评测工程师在内部多语种、长文本与代理基准上对比 Mistral 5 预览版与现有开放权重 MoE 的性价比曲线。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2133595399340634514" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Ollama v0.40.24-rc0 + MolmoWeb2：一键在本地跑通 Ai2 开源读截图浏览器代理模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Ollama 紧随昨日 v0.40.23 发布预发布版 v0.40.24-rc0，核心新增 Ai2 开源视觉浏览器代理模型 MolmoWeb2（2B/4B/9B/27B）与 ollama launch pi 快捷入口，让本地模型直接看网页截图操作浏览器。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0" target="_blank">https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0 ↗</a></p>
+    <p><a href="https://ollama.com/library/molmoweb2" target="_blank">https://ollama.com/library/molmoweb2 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Ollama v0.40.24-rc0 Release Notes 与 ollama.com/library/molmoweb2 模型库页说明，安装预发布版后可直接拉取 molmoweb2:2b、4b、9b 或 27b（支持 Text+Image 输入与 256K 上下文窗口），配合 Ai2 配套 Chrome 扩展即可让模型基于网页实时截图执行点击、输入与多步导航；同版本还集成 ollama launch pi 命令，便于一键对接 Pi 编码代理工作流。相较 12 月 17 日已刊的 v0.40.23（主打三款开放决策模型），本次增量把本地浏览器视觉代理正式纳入一键模型库。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>传统浏览器自动化高度依赖脆弱的 DOM 选择器，一旦前端改版即大面积失效；MolmoWeb2 直接以视觉截图为观察空间并提供从 2B 到 27B 四档尺寸，让开发者可以在本地机器按显存大小阶梯选型，无需把含登录态的内网网页持续上传云端 API。需要看清的局限是：v0.40.24-rc0 仍为 Release Candidate 预发布版本，生产稳定性不如正式版，且 2B/4B 小参数档位在复杂表单与多标签页网页中的操作成功率仍需结合自身站点实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>运营与测试工程师在公司内网或含敏感登录态的后台系统中，用本地 MolmoWeb2 + Chrome 扩展完成重复网页巡检与表单填报。</li>
+    <li>端侧代理开发者按硬件从 2B 到 27B 逐档基准测试视觉网页导航延迟与准确率，寻找本地化最佳性价比点。</li>
+    <li>使用 Pi 编码代理的开发者通过 ollama launch pi 快速切换到本地开放权重推理后端。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ AllenAI molmo3-vllm：为 vLLM-Omni 接入 Molmo3 图像指向坐标与 RLE 分割掩码服务端</div>
+  <div class="section"><div class="section-label event">一句话</div><p>AllenAI 开源面向 vLLM-Omni 的官方插件 molmo3-vllm，让开发者用标准 OpenAI 兼容推理接口批量部署 Molmo3，直接返回图像目标坐标点与 RLE 像素分割掩码 JSON。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/blog/allenai/molmo3-vllm" target="_blank">https://huggingface.co/blog/allenai/molmo3-vllm ↗</a></p>
+    <p><a href="https://github.com/allenai/molmo3-vllm" target="_blank">https://github.com/allenai/molmo3-vllm ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 AllenAI 官方博客与 GitHub 仓库说明，开发者在支持 vLLM-Omni 的 GPU 环境中安装 molmo3-vllm 插件后，即可像普通视觉语言模型一样启动 OpenAI 兼容服务端，在请求中触发 Molmo3 的目标指向（pointing）与实例分割能力，并直接拿到结构化的坐标点数组与 RLE mask JSON 输出，便于下游视觉管线、标注平台或前端画布直接消费。仓库 README 还专门记录了 transformers&gt;=5.26 与 vllm-omni 依赖的 diffusers 之间存在版本冲突及对应绕过安装步骤。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>很多多模态定位与分割模型停留在研究脚本阶段，难以高并发服务化或接入现有 LLM 网关。molmo3-vllm 把 Molmo3 塞进生产级 vLLM-Omni 服务框架并给出标准化 JSON 输出，直接打通了「视觉理解 → 精确像素定位 → 下游工具执行」的工程最后一公里。限制在于环境依赖目前较为敏感（需按仓内 workaround 处理 transformers/diffusers 冲突），且高并发图文推理对 GPU 显存和吞吐规划有明确要求。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>GUI 自动化与机器人视觉团队用标准 OpenAI 接口批量获取界面按钮坐标或物体精确掩码，替代自建 PyTorch 推理脚本。</li>
+    <li>数据标注与内容审核流水线接入 Molmo3 服务，自动预标图像目标区域并输出 RLE 掩码供人工复核。</li>
+    <li>多模态 Agent 编排层把视觉定位封装成可水平扩容的独立微服务，供主推理模型按需调用。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/blog/allenai/molmo3-vllm" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ NVIDIA Nemotron 3.5 Decision PyTorch 微调配方与 Agent 多模型交接路由指南</div>
+  <div class="section"><div class="section-label event">一句话</div><p>继 12 月 16 日开源 8B 单次前向决策基座模型后，NVIDIA 于 12 月 17 日公开了完整的 PyTorch FSDP2/LoRA 微调代码配方与 Agent 模型交接实战博客，展示 1 个 epoch 将领域分类准确率从 54.9% 提升至 91% 以上。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/" target="_blank">https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/ ↗</a></p>
+    <p><a href="https://github.com/NVIDIA/model-distillation-finetuning-recipes/blob/main/docs/decision_model_finetuning.md" target="_blank">https://github.com/NVIDIA/model-distillation-finetuning-recipes/blob/main/docs/decision_model_finetuning.md ↗</a></p>
+    <p><a href="https://huggingface.co/blog/nvidia/nemotron-decide-handoff" target="_blank">https://huggingface.co/blog/nvidia/nemotron-decide-handoff ↗</a></p>
+    <p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" target="_blank">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 NVIDIA Developer 博客、GitHub 开源配方文档与 Hugging Face 博客说明，开发者可拉取 NVIDIA/model-distillation-finetuning-recipes 仓库，按示例将业务标签体系写成 taxonomy.json，直接运行仓内基于原生 PyTorch + FSDP2 的 LoRA 或全量微调脚本（convert_chat.py / split_data.py / finetune_fsdp2.py / evaluate.py / score.py），在单次前向推理中输出经过概率校准的路由决策分；官方同时在 Hugging Face 博客详解了如何把微调后的决策模型接入多模型 Agent 流水线，精准决定何时由便宜小模型收口、何时交接给昂贵前沿模型。相较 12 月 16 日已刊的基座发布，本次核心增量是可直接落地的端到端微调工程配方与实测校准数据。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>在真实 Agent 网关里，让大参数生成模型去写一长段思维链只为做「路由/拒答/分级」既慢又贵，而普通小模型微调后往往出现置信度虚高（校准差）。NVIDIA 公布的 FinHeadlineMix（35 类金融事件）实测显示，微调 1 epoch 后准确率从 54.9% 跃升至 &gt;91%，同时期望校准误差（ECE）从 39.91% 压到 &lt;0.55%，1 台 4×Blackwell GPU（GB200 NVL72 分区）2 小时内可跑完。限制方面：上述训练耗时基于顶级 Blackwell 硬件，普通 A100/H100 节点需使用 LoRA 与更小批次换取显存余量，且业务路由收益高度依赖标注数据的真实分布。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>AI 网关与 Agent 平台团队训练专属低延迟「大小模型交接路由器」，把简单请求留给轻量模型、仅把高难任务升级给昂贵推理模型。</li>
+    <li>金融、风控与客服分诊团队利用单次前向概率输出与低 ECE 校准特性，建立可设置信度阈值的自动化分级与人工兜底机制。</li>
+    <li>工程团队复现仓内开源 FSDP2 评估与打分脚本，将原本依赖多轮提示词的分类环节改造成可控微调模块。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Claude Code v2.1.352 + MCP Event Subscriptions：MCP 服务器可主动推送实时事件进运行中会话</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Anthropic 推出 Claude Code v2.1.352 并正式上线 MCP Event Subscriptions，打破以往编码 Agent 只能“轮询查状态”的模式，允许长时运行的 MCP 服务器主动把外部事件实时推进活跃会话。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank">https://github.com/anthropics/claude-code/releases/tag/v2.1.352 ↗</a></p>
+    <p><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" target="_blank">https://claude.com/changelog/mcp-event-subscriptions-in-claude-code ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Claude 官方更新日志与 GitHub v2.1.352 Release Notes，升级 Claude Code 后，支持事件订阅协议的 MCP 服务器可在后台持续监听 CI 构建状态、告警流、异步任务完成或代码评审回调，并在事件触发时主动通知正在运行的 Claude Code 会话接续处理，无需人工反复提醒或写死循环脚本轮询；相较 12 月 17 日已刊的 v2.1.351，本次 v2.1.352 还同步改进了 --resume 历史会话预览、桌面端权限交互与插件缓存清理。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>编码 Agent 从“单次对话写代码”走向“长周期自治研发”的关键拼图之一，就是从同步请求-响应升级为事件驱动。有了 MCP Event Subscriptions，流水线报错、部署回滚、PR 评审评论都可以第一时间唤醒运行中的上下文会话直接闭环。需注意的限制是：该能力需要上游 MCP 服务器侧按新协议实现订阅推送，现有大量纯无状态/只读 MCP 服务器并不会自动获得推送能力，且在无人值守模式下须配合严格权限边界防止事件风暴触发意外修改。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>开发团队改造内部 CI/CD 与告警 MCP 服务器，让单测失败或预发异常实时推送到活跃 Claude Code 会话自动定位并提交修复补丁。</li>
+    <li>长时间跑基准测试、模型训练或全量构建时，借助事件推送在任务结束瞬间自动拉取日志并触发下一步分析。</li>
+    <li>多工具协作工作流结合 v2.1.352 的 --resume 预览，更清晰地在多条并行编码会话间切换与恢复现场。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Claude Desktop Quick Write：全系统级本地 Whisper 免费语音输入</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Anthropic 为 macOS 与 Windows 版 Claude Desktop 上线 Quick Write 全系统语音听写功能，借助本地运行的 Whisper 模型把口述内容直接写入任意应用输入框，且包含免费版在内的所有 Claude 计划均可用。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://claude.com/resources/articles/talk-instead-of-type" target="_blank">https://claude.com/resources/articles/talk-instead-of-type ↗</a></p>
+    <p><a href="https://support.claude.com/en/articles/18981055" target="_blank">https://support.claude.com/en/articles/18981055 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Anthropic 官方介绍文章与 Claude 帮助中心文档（article 18981055），用户在 macOS 或 Windows 安装并更新 Claude Desktop 后，在设置中开启 Quick Write 并授予麦克风与辅助功能/输入权限，即可在 Slack、邮件客户端、文档编辑器、终端或 IDE 任意光标位置通过快捷键按住说话（push-to-talk）或免提切换开始口述，实时将语音转成文字直出；官方明确说明语音识别通过本地设备上的 Whisper 模型完成，无需付费 Pro/Max 订阅即可使用。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>此前大量用户为了在编码 Agent 和日常沟通中用嘴代替打字，往往需要额外购买 Wispr Flow、Superwhisper 等订阅制语音工具，或忍受系统自带听写的断句与隐私短板。Anthropic 把本地 Whisper 听写直接免费打包进 Claude Desktop，不仅降低了「语音驱使 AI 写代码/写文档」的使用门槛，也保留了原始音频不离机的本地隐私优势。边界在于：目前仅依托 Claude Desktop 桌面客户端支持 macOS 与 Windows（不涵盖 Linux 桌面），复杂中英混说或专业术语词表自定义能力仍需结合个人场景实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>开发者在 IDE、终端或 Claude Code 对话框中用自然语音快速口述复杂需求上下文与代码审查意见，替代长段打字。</li>
+    <li>产品经理、编辑与客服在邮件、IM 和文档工具中跨应用免切换口述初稿，且免费计划用户零额外成本上手。</li>
+    <li>关注音频隐私的用户借助本地 Whisper 识别完成日常听写，避免原始录音上传第三方语音云端。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://claude.com/resources/articles/talk-instead-of-type" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50939933" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ GitHub MCP Server 新增 `list_code_quality_findings`：让编码 Agent 直接拉取并分诊代码质量告警</div>
+  <div class="section"><div class="section-label event">一句话</div><p>GitHub 官方 MCP Server 新增 `list_code_quality_findings` 工具，让接入 MCP 的编码与运维 Agent 能直接读取仓库的 GitHub Code Quality 扫描结果并按规则筛选修复。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank">https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/ ↗</a></p>
+    <p><a href="https://github.com/github/github-mcp-server" target="_blank">https://github.com/github/github-mcp-server ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 GitHub 2026-12-17 Changelog 与 github/github-mcp-server 仓库文档，开发者将本地或远程 GitHub MCP Server 更新至最新版本并配置具备对应读取权限的 GitHub Token 后，即可在 Claude Code、Codex、Copilot CLI 等支持 MCP 的客户端中直接要求 Agent 调用 `list_code_quality_findings`，按仓库、严重级别、规则类型或文件路径查询当前代码质量告警，结合本地代码库定位根因并生成批量修复 PR。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>以前让 Agent 清理静态分析或代码质量告警，开发者不得不从 GitHub Web 页面手动复制粘贴告警列表，上下文残缺且难以规模化。把 Code Quality 告警做成一等 MCP 工具后，Agent 可以自己拉列表、排优先级、改代码、跑测试再回验状态。限制在于该工具依赖目标仓库已启用 GitHub Code Quality 扫描功能及相应权限范围，且自动批量重构仍需配合完备单测与人工 Review 避免引入行为回归。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>研发团队定期指派编码 Agent 自动拉取仓库高优代码质量告警，分批提交小粒度重构 PR 消化技术债。</li>
+    <li>PR 合并前由本地 Agent 通过 MCP 查询新增告警并直接就地修复，减少来回等待人工审查返工。</li>
+    <li>平台工程团队基于 GitHub MCP 统一汇总多仓库代码质量状态，生成周度治理清单与修复建议。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Vercel AI Gateway Audited ZDR：仅将请求路由至经第三方安全审计的零数据留存模型供应商</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Vercel 在 AI Gateway 上线 Audited ZDR（经审计零数据留存），不再仅凭模型供应商单方面承诺，而是由独立第三方安全机构审计供应商代码、基础设施与实时流量并公开报告，强制网关只路由到过审节点。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway" target="_blank">https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway ↗</a></p>
+    <p><a href="https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr" target="_blank">https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 Vercel 官方更新日志与 AI Gateway 技术文档说明，使用 Vercel AI Gateway 的团队可在网关策略或请求级配置中启用 Audited ZDR 约束，请求便只会被路由到已完成独立第三方代码、基础设施及实时网络流量审计且公开审计报告的零数据留存（Zero Data Retention）模型供应商；当某个模型或后端未通过 Audited ZDR 认证时，网关会直接阻止回退到非审计路径，从而在调用层给出硬合规保障。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>企业在采购大模型 API 时，“供应商页面写了 ZDR”与“代码和实际流量真没落盘/没留日志”之间长期存在信任鸿沟，法务与安全团队往往卡死在供应商自证环节。Vercel 把“第三方代码+实流审计”做成网关级路由硬开关，把合规验证从纸面条款推进到可审计基础设施。主要局限是可选模型与供应商范围必然小于全量网关列表，且强约束下若过审供应商出现波动，高可用容灾切换空间会收窄，上线前须核对对应模型清单与费用条款。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>金融、医疗、法律及大型 SaaS 企业将生产 AI 流量锁定在 Audited ZDR 路径，向客户与审计方提供可公开查验的第三方零留存报告。</li>
+    <li>多模型聚合平台防止容灾 fallback 意外把敏感提示词切到仅口头声明 ZDR 的未审计供应商。</li>
+    <li>安全合规团队减少逐家供应商人工发问卷背调的工作量，统一通过网关层策略落地数据最小留存红线。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ FTQ（Flexible Trellis Quantization）：0.125 bpw 细粒度与 16×16 小块混精度的开源量化引擎</div>
+  <div class="section"><div class="section-label event">一句话</div><p>开发者李飞腾开源的网格量化引擎 FTQ，支持从 1.000 到 8.000 bpw 共 57 档（0.125 bpw 步长）、单张量按行混精度及 16×16 小块布局，提供 CPU/Metal/CUDA 原生内核与 Qwen4-35B-A3B 量化模型。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/lifeiteng/FTQ" target="_blank">https://github.com/lifeiteng/FTQ ↗</a></p>
+    <p><a href="https://huggingface.co/FIT17/Qwen4-35B-A3B-FTQ-GGUF" target="_blank">https://huggingface.co/FIT17/Qwen4-35B-A3B-FTQ-GGUF ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 github.com/lifeiteng/FTQ 文档与 Hugging Face 仓库（FIT17/Qwen4-35B-A3B-FTQ-GGUF）说明，FTQ 通过稳定 C11 ABI 提供 Python/PyTorch/Rust 绑定以及针对 Apple Metal（含 M5 W8A8）、CPU（NEON/AVX2/AVX-512）和 NVIDIA CUDA（Ampere/Ada/Blackwell sm_120）的优化内核；开发者可直接检出作者维护的 llama.cpp `ftq` 分支编译运行，并下载已量化好的 Qwen4-35B-A3B-FTQ-GGUF（含 MTP 的文本主干仅 10.02 GiB）测试端侧加载与速度，或用 FTQ 工具链对自有模型按层与按行精细分配比特预算。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>现有 GGUF 常见量化类型大多绑定 256 元素超块，当遇到像 K=1152 这类非规整张量维度时，17 种常见 GGUF 格式中有 13 种会失效并被迫回退到更高位宽导致体积膨胀。FTQ 用 16×16 小块彻底避开整除尴尬，并以 0.125 bpw 极细步长实现单张量内精确混精度，非常适合卡着 16 GB/24 GB 显存红线塞大模型的玩家。两个硬边界必须看清：第一，代码采用 GNU AGPL-3.0-only 或商业双授权（非 MIT/Apache），闭源商用集成须注意合规；第二，当前须使用作者专用 llama.cpp 分支，尚未进入上游主干，未来跟进上游新架构存在维护成本。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>16 GB / 24 GB 统一内存 Mac 或消费级显卡用户，在精确控制显存预算的前提下塞进 Qwen4-35B-A3B 等中大型稀疏模型。</li>
+    <li>端侧推理引擎研究者测试 16×16 网格量化在非规整隐藏层维度上的体积压缩与 PPL 折损表现。</li>
+    <li>开源硬件与推理优化社区参考其 NEON/AVX-512/Metal/Blackwell 多后端 C11 内核实现。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2133562658821705935" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/lifeiteng/FTQ" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZq4shWWgAE7Hy2?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZq4shWWgAE7Hy2?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZq4b2XWwAE-31O?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZq4b2XWwAE-31O?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Physika by Voyager：面向 AI Agent 的开源高性能物理引擎（Blender 4.5+ 与 Python CLI）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Voyager 开源面向 AI Agent 与创作者的刚体物理引擎 Physika，起步支持 Blender 4.5+ 插件与独立 Python 包，官方 8 场景基准显示烘焙速度较 Blender 内置刚体求解器快 2.4 倍至 21.9 倍。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/voyager-so/physika" target="_blank">https://github.com/voyager-so/physika ↗</a></p>
+    <p><a href="https://pypi.org/project/physika/" target="_blank">https://pypi.org/project/physika/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 github.com/voyager-so/physika README 与 PyPI physika 项目页说明，Python 环境可直接 `pip install physika` 调用独立引擎与 CLI（引擎本体采用 MIT/Apache-2.0 双许可），Blender 4.5+ 用户则可安装仓内 GPL-3.0 协议的 Blender 插件，一键替换默认刚体求解器执行大规模碰撞烘焙；仓内同步提供 standalone 与 Python 接口文档，方便 AI 3D 生成或仿真 Agent 在无界面环境中批量调用物理校验与场景演进。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>AI 生成的 3D 场景与动画往往视觉精美却漏洞百出（穿模、浮空、受力失真），而传统 DCC 内置刚体求解器在数千物体规模下烘焙极慢，根本接不进 Agent 的高频迭代循环。Physika 官方公布的 8 组基准测试中，例如 5,151 个保龄球瓶场景烘焙耗时由 347 秒压到 61.7 秒，多场景加速比达 2.4×–21.9×，把物理反馈拉近了 Agent 实时闭环。局限在于：当前以刚体仿真和 Blender 4.5+ 为首发落点，柔体/流体等更复杂多物理场尚未齐备，且上述 2.4×–21.9× 加速数据来自官方自测基准，实际复杂场景精度与稳定性仍需在自有资产上验证。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>AI 3D 场景与具身仿真 Agent 在批量生成场景后，通过 Python CLI 快速跑通刚体下落与碰撞校验，剔除穿模穿墙资产。</li>
+    <li>Blender 视觉特效与动画创作者替代内置刚体求解器，加速数千碎片/骨牌/堆叠物体的离线烘焙迭代。</li>
+    <li>合成数据流水线利用 MIT/Apache-2.0 引擎本体在无头服务器生成大规模物理合理交互数据。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/voyager-so/physika" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 卖鱼佬看图王（Maiyulao CAD）：21 MB 纯 Rust 零依赖 DWG/DXF 解析引擎与 CAD MCP Server</div>
+  <div class="section"><div class="section-label event">一句话</div><p>MIT 协议开源的约 21 MB 纯 Rust 零依赖单文件 CAD 引擎与 MCP Server，无需安装 AutoCAD 或购买商业 ODA SDK 即可直读 DWG（R12–R2018+）/DXF，支持解析几何算量、抓假尺寸与红线比图。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/daugf2527/maiyulao-cad" target="_blank">https://github.com/daugf2527/maiyulao-cad ↗</a></p>
+    <p><a href="https://glama.ai/mcp/servers/daugf2527/maiyulao-cad" target="_blank">https://glama.ai/mcp/servers/daugf2527/maiyulao-cad ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 github.com/daugf2527/maiyulao-cad 文档与 Glama MCP 收录页说明，用户可通过仓内 install.sh 或 Releases 下载约 21 MB 的独立单文件二进制，既能作为 CLI 执行批量图纸几何解析、面积/长度精确算量、导出高清晰矢量 PDF 与两版图纸红线差异对比，也能直接以 MCP Server 模式接入 Claude Code、Cursor 等 Agent 客户端，让大模型直接读取图层、块属性、实体坐标并自动揪出通过 `DIMOVERRIDE` 篡改标注文字的“假尺寸”隐患。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>建筑、室内、机电与制造行业长期苦于 DWG 封闭二进制格式——此前想让 AI 读懂工程图要么把图纸截成糊图让视觉模型猜（算量误差巨大），要么购买高昂的商业 ODA 授权或在 Windows 上绑死 AutoCAD 进程。纯 Rust 零依赖单文件把确定性几何解析与 MCP 结合，直接让 Agent 具备精准读 CAD 实体与审图能力。必须注意的边界：该项目发布较新，公开的第三方大规模复杂异形图纸兼容性评测还很少，针对含特殊天正自定义实体或非标加密图块的行业图纸，正式用于造价与招投标前务必先做抽样人工复核。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>建筑与工程造价人员接入 CAD MCP，让 AI 助手直接按图层统计面积/长度并自动扫描图纸中被手工改写标注的假尺寸。</li>
+    <li>审图与施工协同团队在无 AutoCAD 授权的 macOS/Linux 服务器上批量生成矢量 PDF 并自动输出两版变更红线对比图。</li>
+    <li>垂直行业 AI 应用开发者以 MIT 协议集成纯 Rust CAD 解析底座，避免为客户环境部署重型桌面软件。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/appinn/status/2133578950295097627" target="_blank"><span class="handle">@appinn</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/daugf2527/maiyulao-cad" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Remyral：Apache-2.0 自托管多编码 Agent 统一控制平面（Claude Code / Codex / Pi / OpenCode）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>采用 Apache-2.0 协议的自托管编码 Agent 控制平面，中心端跑单个 Web 控制台与 API，开发者自己的机器运行轻量出站 Worker，在隔离沙盒里统一编排 Claude Code、Codex、Pi 与 OpenCode。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/dotKa/remyral" target="_blank">https://github.com/dotKa/remyral ↗</a></p>
+    <p><a href="https://remyral.com" target="_blank">https://remyral.com ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 github.com/dotKa/remyral 与官网 remyral.com 文档，团队按 selfhost-install 文档部署单节点 control-plane（当前发布 v0.10.1，支持带构建溯源证明的签名安装脚本），再在各台开发机或构建节点安装 remyral-worker（v1.2.28）；Worker 仅发起出站连接无需暴露内网端口，接到任务后在限定作用域的沙盒工作区拉起 Claude Code、Codex、Pi 或 OpenCode 执行，并通过控制台提供任务计划草案、实时活动流、合并/发布前人工审批卡点、团队共享记忆以及每日/每月费用与运行时长硬上限。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>当团队里同时跑着十几台机器、三四种编码 Agent 时，最大痛点不是单机跑不起来，而是“不知道谁的 Agent 在干什么、花掉了多少钱、会不会在没人看时直接合并或部署”。Remyral 用出站 Worker 架构避开了复杂的反向打洞和安全组配置，同时把人工审批门、持久任务历史、成本上限和审计日志做成了一体化自托管开源底座。边界在于：项目仍处于 v0.10.x 快速迭代期（曾用名 Remana），多节点高可用与企业级 RBAC 深度仍需自行评估，且底层模型调用仍依赖各台机器或团队自备的编码代理订阅/API。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>中小研发团队自建私有编码代理调度中心，在统一控制台派发任务、查看实时日志并卡住合并前人工审批。</li>
+    <li>拥有多台本地开发机或内网构建机的极客/工作室，用出站 Worker 安全纳管分散算力，无需把本地机器暴露到公网。</li>
+    <li>需要控制 AI 编码账单的工程管理者，为不同代理任务配置日/月预算上限并保留完整审计记录。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/dotKa/remyral" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50935683" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ localdive：Apache-2.0 全本地优先的跨平台桌面语音与操控 Agent（集成 sherpa-onnx 与 MCP）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>主打 100% 本地闭环的 Apache-2.0 开源跨平台桌面语音操控 Agent（OpenAI Skydive 替代），整合 sherpa-onnx 本地语音识别/合成、Ollama 本地模型与 MCP，支持 150 毫秒内语音随时打断。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/EschatiaLabs/localdive" target="_blank">https://github.com/EschatiaLabs/localdive ↗</a></p>
+    <p><a href="https://localdive.mertkayacs.com" target="_blank">https://localdive.mertkayacs.com ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>据 GitHub 仓库与官网文档，macOS 与 Linux 用户可通过 Homebrew、Windows 用户可通过 Scoop，或跨平台用 npm/uv/pipx 安装，运行 `localdive autostart enable` 即可常驻后台开启免提全双工监听（麦克风在播报与执行期间保持开启，说出新指令 150 ms 内立即打断旧任务并保留上下文）；视觉画面、语音音频与提示词全部送往本机运行的模型（配合 Ollama 与 sherpa-onnx），每次点击前屏幕上会出现目标指针圆环提示，也支持随时喊停词在一步内终止任务，并可通过 MCP 扩展工具链。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>近三天开源社区围绕 OpenAI Skydive 涌现出多款桌面操控替代品（如此前已刊的 Freefall、DeskDive、iCode Dive），localdive 的鲜明差异化在于“彻底去云化 + 全双工语音打断体验”——所有屏幕截图与麦克风音频默认不出本机，且把指针预标圆环、逐步骤状态芯片和跨语言急停词做得非常顺手。必须看清的限制：完全本地运行时，端到端响应速度与视觉点击精度高度受限于本机 GPU/统一内存上能跑动的本地多模态模型能力；此外官网明确注明 Linux 端目前需要 X11 会话（Wayland 暂不支持），Debian/Ubuntu 可能需补装音频与 Qt 依赖库。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>对屏幕与语音隐私要求极高的个人或内网办公用户，在完全不上传云端的前提下体验全双工语音桌面操控。</li>
+    <li>拥有大内存 Apple Silicon 或独显 PC 的开发者，结合本地 Ollama 视觉模型与 MCP 搭建零 API 费用的桌面助手。</li>
+    <li>语音交互与多模态 Agent 开发者借鉴其 sherpa-onnx 本地全双工音频链路与 150 ms 语音打断状态机设计。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/EschatiaLabs/localdive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic 启动 Claude Conjectures 与最高 1 亿美元生物猜想验证基金：Model 7 扫过 6000 亿碱基公开 270 条科学猜想</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic 正式推出「Claude Conjectures」开放科学猜想门户，并发布技术报告《Scaling agentic discovery reveals anomalous biological phenomena》，宣布将其内部前沿模型（Model 4 与 Model 7）在海量基因组数据中筛选出的 270 条高价值生物学猜想向学术界公开，同时设立最高 1 亿美元资金池资助外部科研团队开展湿实验验证。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据 Anthropic 官方技术文档披露，该自动化发现代理流水线扫描了约 6000 亿个碱基（覆盖约 53 万个基因组/contig），先产出约 6 万条原始异常线索，经人工专家复核约 2,000 条后精选 270 条公开发布（涵盖疑似 8 字母扩展遗传密码机制、新型天然基因编辑系统等前沿异常现象）；报告特别指出，从内部 Model 4 演进到 Model 7，科学代理的发现效率跨代提升约 50 倍。Anthropic 同时明确立场：模型提出的仍是“未经湿实验证实的科学猜想（conjectures）”，而非已确立的科学定论，因此以最高 1 亿美元外部验证基金撬动全球实验室共同证伪与证实。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这标志着头部大模型实验室的 AI for Science 叙事正式从“帮科学家查文献/写代码”跨越到“大规模自主扫描原始自然数据批量产出可检验科学假设”。但正如官方特意强调的，算力已能把提出假设的边际成本打低数十倍，真正卡住科学发现吞吐的瓶颈正迅速转移到昂贵、耗时且强依赖物理实验室的湿实验验证环节。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2133713120694857893" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.anthropic.com/conjectures" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://conjectures.claude.com/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZx4xAzaMAEj-sy?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZx4xAzaMAEj-sy?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZx4xBAbUAAAr8Z?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZx4xBAbUAAAr8Z?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZx4xAyboAARKL4?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZx4xAyboAARKL4?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Meta 发布 Muse Video 2 与 Muse Image 2：30 秒音画同步登顶 Video Arena 三榜，开放 API 与 Muse Code</div>
+  <div class="section"><div class="section-label event">事件</div><p>Meta 正式发布新一代多模态创作模型 Muse Video 2 与 Muse Image 2，单次即可生成最长 30 秒带原生同步音轨的视频并支持按时间戳关键帧局部编辑与镜头延展，除同步上线 Instagram、Edits、WhatsApp 与 Messenger 外，还面向开发者开放 Meta Model API 及 Muse Code 接入。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据 Meta 官方新闻稿与 VentureBeat 独立报道，Muse Video 2 在 Arena.ai 公开盲测榜单中一举拿下三项第一——Text-to-Video 第一（1,595 分，领先第二名 Gemini Omni 1.2 Flash 56 分）、Image-to-Video 第一（1,580 分，领先 72 分）以及 Video Editing 第一（1,451 分，领先 Wan 3.0 27 分）。在成本侧，第三方与榜单披露生成一条 30 秒成片价格约 2.40 美元（对比 Arena 平台中位数约 1.12 美元），明显定位于高保真长镜头与精确时间轴编辑而非超低价抽卡。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这是 Meta 首次在视频生成盲测主榜对 Google 与国产视频旗舰形成全面身位领先，且直接以 30 秒音画一体 + 时间轴局部改镜切入真实广告与短视频后期工作流。借助 Instagram 与 WhatsApp 的亿级消费分发和同步开放的 Model API，视频生成赛道正从“5–10 秒炫技样片”加速迈入“可编辑、可按量调用的商用内容管线”竞争阶段。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2133607468953751953" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://venturebeat.com/technology/meta-unveils-muse-video-2-and-muse-image-2-taking-the-top-spot-on-video-arena" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133258998551859200/img/4mu2ctaIXHp58ADa.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133258998551859200/img/4mu2ctaIXHp58ADa.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Google.org 与 DeepMind 启动 Research Activation Fund：资助 9 家科研机构打通 AI 假设到湿实验验证链路</div>
+  <div class="section"><div class="section-label event">事件</div><p>Google.org 联合 Google DeepMind 宣布启动 Research Activation Fund，向首批 9 家全球科研与非营利机构（包括帝国理工学院、宾夕法尼亚大学、MIT、DNDi、麻省总医院/MGB、Brigham &amp; Women&#x27;s/BIDMC 及 Alliance Bioversity/CIAT 等）提供专项资金、云算力及 Gemini 科学代理（Co-Scientist、Google Antigravity）支持，同步发表公共政策长文探讨如何跨越“猜想机器”到现实影响的鸿沟。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据 Google 官方博客与 DeepMind 公共政策报告《Conjecture Machines》，随着科学大模型能成百上千倍地加速生成生物、材料与农业领域候选假设，传统科研资助体系与实验验证流程反而成为最大梗阻。Research Activation Fund 的核心设计并非单纯买算力，而是直接把资助经费砸在“AI 给出候选假设之后的现实世界验证、湿实验与转化落地”，覆盖耐药菌、被忽视热带病、精准医疗与作物抗逆等公益方向。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>耐人寻味的是，Anthropic 的 1 亿美元 Claude Conjectures 验证基金与 Google 的 Research Activation Fund 几乎同日亮相，两家顶级实验室不约而同把战略焦点从“拼模型多会提猜想”转向“花重金补齐物理世界实验验证基础设施”。对生物医药与材料科研团队而言，拥有自动化湿实验通量和高质量一手实验闭环，正成为 AI 时代最稀缺的护城河。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://deepmind.google/public-policy/conjecture-machines-bridging-the-gap-from-ai-discoveries-to-real-world-impact/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Cognition 收购安全审计机构 Zellic 及其自主安全 Agent V12，两个月内再落子 AI 安全</div>
+  <div class="section"><div class="section-label event">事件</div><p>AI 编码代理 Devin 的母公司 Cognition 宣布收购知名安全审计与漏洞研究机构 Zellic 及其此前孵化分拆的自主应用安全 Agent「V12」，计划将其整合入 Devin Security 体系；双方未披露交易金额与具体整合时间表。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据 CryptoBriefing 与 The Defiant 援引 TechCrunch 等信源报道，Zellic 长期以高复杂度代码与智能合约安全审计著称（客户涵盖 Solana Foundation、Polymarket、ZCash 等），而 V12 则主打像人类安全研究员一样自主审查应用代码与挖掘漏洞。这是 Cognition 在短短两个月内完成的第二起网络安全并购，显示其正加速把顶尖人工审计方法论与自主漏洞扫描 Agent 塞进编码流水线。需要指出的是，目前公开报道尚未提供 V12 在标准化外部基准上的独立准确率与误报率评测。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>随着编码 Agent 推动企业代码产出量数倍暴涨，“AI 写代码的速度远超人类做安全审查的速度”已成为最大交付瓶颈。Cognition 连续并购安全团队，与昨日 Google 发布网络防御模型 Gemini Titanium 形成呼应——编码代理平台正全面向「写代码 + 自动查漏洞 + 自动修补丁」的端到端软件工程与安全闭环演进。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2133592155608457542" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://cryptobriefing.com/cognition-acquires-zellic-v12-security" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://thedefiant.io/frontier/ai/cognition-says-it-is-acquiring-crypto-auditor-zellic-and-ai-tool-v12" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133561687924207616/img/3DgIhzlpTQoxLCUJ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133561687924207616/img/3DgIhzlpTQoxLCUJ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 百度文心智能体平台（AgentBuilder）将于 12 月 31 日停服并入“百度一镜”，国内低代码智能体平台加速收敛</div>
+  <div class="section"><div class="section-label event">事件</div><p>百度文心智能体平台（AgentBuilder）于 12 月 16 日发布正式公告，宣布将于 2026 年 12 月 31 日 0 点起停止对外运营，原有智能体创建与分发能力整合并入百度数字人平台“百度一镜”。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>据 21 世纪经济报道核实，该平台上线于 2023 年 9 月，已于今年 8 月 31 日关闭新智能体创建入口，本次停服的是面向开发者的低代码搭建平台 AgentBuilder，并非“文心一言 / 文心 App”主产品停运。把视角拉宽来看，这并非孤例：此前腾讯元器已于 11 月 9 日停止服务，字节扣子（Coze）企业版部分版本也启动分批下线，早期依赖“提示词模板 + 拖拽工作流 + 插件商店”吸引大众建机器人的第一代低代码 Bot 平台正整体退潮。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>大模型原生工具调用、MCP 生态以及直接操作文件与终端的自主编码/通用 Agent 崛起后，过去“把固定提示词包成壳子挂进应用商店”的轻量化 Bot 平台既缺留存也难形成商业闭环。大厂收缩通用低代码平台、转而聚焦垂直商业场景（如数字人直播/营销）或直接转向专业 Agent 开发框架，对中小开发者是一次明确信号：切勿将核心业务深度绑定在纯托管封闭低代码 Bot 平台上，应优先沉淀可迁移的协议与代码资产。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2133570473476702644" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.21jingji.com/article/20261217/herald/f533f1fa52e7b2a18a1a859fc2b9e2dc.html" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZv2KS5XsAAlMPw?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZv2KS5XsAAlMPw?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Meta FAIR Grog3D（稀疏视角 3D 场景重建演示，待独立复现）：基于 VGGT-Ω 与 DINOv3 从单张或少量无位姿图片重建完整 3D 场景并导出 GLB（项目页 chinmay0301.github.io/grog3d/），权重达 24 GB、需 40 GB+ 显存且限 FAIR 非商用研究协议 <a href="https://huggingface.co/spaces/facebook/grog3d" target="_blank">→</a></li>
+    <li>PixVerse-Omni（90 秒 2K 多镜头音画视频论文，待代码开源与复测）：北大与 PixVerse 团队提出 Flow-Adaptive Sparse Attention 与 Pix-MoE，论文宣称将视频注意力稀疏度推至 99% 并原生支持 90 秒 2K、最多 40 镜头生成，目前配套仓库（DAGroup-PKU/PixVerse-Omni）尚待完整开源与独立复现 <a href="https://huggingface.co/papers/2612.25958" target="_blank">→</a></li>
+    <li>siri-llm（两日获 1,521 Stars 的 iOS Siri 大模型代理规则，部分功能未真机验证）：通过 Surge、Loon、Quantumult X、Stash 或 Shadowrocket 的 MITM 重写规则，将 Siri 通用问答、写作工具与视觉智能接管至自选 Claude/GPT/Gemini/DeepSeek；单仓开源且作者明确披露画图、联网与部分客户端尚未完成真机实测，涉及 MITM 证书信任须谨慎评估安全边界 <a href="https://github.com/SirilLM/siri-llm" target="_blank">→</a></li>
+    <li>OpenSpans v1.0.0（Apache-2.0 OTLP AI Agent Trace 路由器，极早期）：单二进制无状态服务，按目标脱敏、按 session 采样将 OTLP 追踪数据分发至 Langfuse、Datadog、LangSmith 等 40 个可观测后端（openspans/openspans）；目前仓库仅 2 stars 且开源版采用内存队列、重启可能丢失未发 span，生产成熟度待观察 <a href="https://news.ycombinator.com/item?id=50936318" target="_blank">→</a></li>
+    <li>Plumb（面向安全研究与逆向分析的多 Agent 框架，待外部评测）：整合 Ghidra、radare2 与 GDB 并同步在 Hugging Face 公开 PlumbDataset/plumb-reasoning-traces 推理轨迹，属单团队早期安全研究工具，真实漏洞挖掘复现边界尚缺第三方验证 <a href="https://github.com/Exploit-Garbage/Plumb" target="_blank">→</a></li>
+    <li>Sharkode（桌面/云端/移动一体化 AI 编码 Agent 套件，待社区实测）：单仓全栈覆盖桌面端、云端沙盒运行时、Web 与移动端协同编码（配套站点 sharkode.cn），野心较大但目前缺乏外部独立使用反馈与长期维护记录 <a href="https://github.com/challmy/Sharkode" target="_blank">→</a></li>
+    <li>OpenDesign TV v0.1.3 与社区“OpenSkydive / 6G 显存 MiniMax H3”动态（较 12-17 追踪增量，性能说法待核验）：仓库 v0.1.3 正式新增交互式分支影片与语音/屏幕伴侣功能，但 X 社区关于 OpenSkydive 集成及 6G 显存免 CUDA 跑原版 MiniMax H3 的宣称尚无独立复现基准，暂列早期观察 <a href="https://x.com/tuturetom/status/2133718384952942799" target="_blank">→</a></li>
+    <li>Nix + Docker 声明式 AI 编码 Agent 沙盒实践（个人工程博客方案）：作者在 Pact 沙盒中采用 Ubuntu 基础镜像叠加 Nix Flakes 并在多容器间共享 /nix/store（alexghr.me），为需要快速隔离安装 CLI/编译依赖的 Agent 运行时提供轻量参考，偏 Linux/Nix 技术栈 <a href="https://news.ycombinator.com/item?id=50938903" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>Anthropic CEO Dario Amodei《60 Minutes》深度专访：在 Anthropic 暂缓公开高能力模型 Mythos 及获评 TIME 2026 年度人物之后，Dario Amodei 在 CBS《60 Minutes》与 Ross Douthat 系统对话前沿 AI 风险阈值、安全护栏与行业监管取向 <a href="https://x.com/Gorden_Sun/status/2133585172826333358" target="_blank">→</a></li>
+    <li>YNAB 推出官方 Opt-in MCP 直连 ChatGPT、Claude 与 Gemini：老牌个人预算软件正式向三大主流 AI 助手开放 MCP 接入与专属 Skills，支持在对话中查询真实开销并直接调整预算分类，展示垂直个人金融 SaaS 融入对话入口的清晰落地范式 <a href="https://news.ycombinator.com/item?id=50942678" target="_blank">→</a></li>
+    <li>Embodied-SafeWorld（智源研究院具身智能以人为中心安全基准）：指出“符合机器人物理运动约束”并不等同于对人类无害，构建覆盖真实伤害机制的危险世界生成流水线与基准评测，回应机器人长程自主落地后的紧迫安全缺口 <a href="https://huggingface.co/papers/2612.21936" target="_blank">→</a></li>
+    <li>StreamDuo（香港理工 VCLab 固定显存流式视频理解框架）：揭示现有复杂历史记忆压缩在流式视频理解中常不敌“只看最近帧”基线的内在矛盾，提出互补在线自蒸馏将历史与实时双教师统一进固定内存学生模型 <a href="https://huggingface.co/papers/2612.26075" target="_blank">→</a></li>
+    <li>BOXBOX（微软研究院递归 Harness 自我改进长程性能优化）：推出软件性能优化长程基准 PerfRace 与 BOXBOX 框架，支持 Agent 在任务运行过程中自主改写自身 Harness 并通过内核级热重载保留执行上下文，值得跟踪自演化代理底座进展 <a href="https://huggingface.co/papers/2611.09218" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>

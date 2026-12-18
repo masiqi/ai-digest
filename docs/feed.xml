@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:58:41 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:56:06 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/18 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-18.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-18.html</guid>
+      <description>今日 AI 生态呈现出四条非常清晰的演进主线：一是「开放权重与端侧推理全面迈向专用化和细粒度可控」——Google 推出统一影像、电子病历、文献与单细胞数据的医学开放嵌入模型 EmbeddingGemma for Biomedicine，Mistral 放出代号 NemoChonk 的 Mistral 5 Preview（95B-A7B 与 422B-A24B）双尺寸 MoE，Ollama v0.40.24-rc0 顺手把 Ai2 开源读截图浏览器代理模型 MolmoWeb2 搬到本地，AllenAI 用 molmo3-vllm 补齐坐标指向与 RLE 分割服务端，NVIDIA 开源了 Nem...</description>
+      <pubDate>2026-12-18T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/17 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-17.html</link>
