@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 08:18:31 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:41:12 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/20 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-20.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-20.html</guid>
+      <description>今天整个 AI 工程圈最刺眼的撕裂同时在「开放治理」和「落地边界」两条线爆发：一方面，Anthropic 宣布自下一代 Opus 起全面拦截外部用户的 LLM 预训练研究同时豁免自身内部研究模型，瞬间引爆开源社区强烈反弹——从 Nathan Lambert 撰文批评到 HN 1,629 分的排他许可 MITNC-1.0 与 dumpclaude.com 退订账本，头部闭源实验室“只许州官做研究”的信任裂缝已彻底公开化；另一方面，华尔街银行业遭遇以 ARTEX 为代表的自主进攻型 AI Agent 网络攻击浪潮并取消安全预算上限，而开源防御侧立刻用无请求路径 LLM 依赖的 Go 诱饵代理 Ch...</description>
+      <pubDate>2026-12-20T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/19 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-19.html</link>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-20</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-20</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天整个 AI 工程圈最刺眼的撕裂同时在「开放治理」和「落地边界」两条线爆发：一方面，Anthropic 宣布自下一代 Opus 起全面拦截外部用户的 LLM 预训练研究同时豁免自身内部研究模型，瞬间引爆开源社区强烈反弹——从 Nathan Lambert 撰文批评到 HN 1,629 分的排他许可 MITNC-1.0 与 dumpclaude.com 退订账本，头部闭源实验室“只许州官做研究”的信任裂缝已彻底公开化；另一方面，华尔街银行业遭遇以 ARTEX 为代表的自主进攻型 AI Agent 网络攻击浪潮并取消安全预算上限，而开源防御侧立刻用无请求路径 LLM 依赖的 Go 诱饵代理 Chicane 给出务实回应。在工程落地端，MIT CSAIL 378 页动态综述、Salesforce Agentforce 架构复盘、Microsoft DevRel 评测手册与 LangChain 常驻 Agent 六大模式共同指向同一条共识：决定 2026 年底生产级 Agent 成败的早已不是单模型跑分，而是“小激活开放权重模型 + 低开销本地宿主/浏览器 + 可验证 Harness 评测 + 明确安全与延迟边界”的系统工程。
+覆盖不完整（partial）：本期从X List页面有界采样：采到112条记录、46位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ NVIDIA Nemotron-Labs-Cascade-3-30B-A3B：31.58B/3B 激活混合 Mamba-MoE 开放权重编码 Agent 模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>NVIDIA 开源基于近百万可执行环境与 Cascade RL/MOPD 后训练的 30B-A3B 混合 Mamba-MoE 编程与终端 Agent 模型，以约 3B 激活参数在多套代码与终端基准上逼近甚至超越更大参数开源对手。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" target="_blank">https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B ↗</a></p>
+    <p><a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/" target="_blank">https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议先在现有推理集群（BF16 全精度约需单张 80GB 显存卡或双 48GB 卡，消费级显存需等待或使用 4-bit 量化）用 vLLM/SGLang 挂接 mini-swe-agent、Claude Code、OpenCode 或 OpenHands，按官方评测配置（`temperature=1.0, top_p=0.95`）抽 10–20 道自有仓库的 Bug 修复、终端排障与脚本重构任务，与团队当前的 Qwen4 35B-A3B 或云端主力模型做同 Harness 对照；过线标准看单任务端到端通过率、工具调用格式合规率与单位任务吞吐成本，若在自有私有仓库的测试通过率低于主力方案 10 个百分点以上或复杂多文件重构频繁陷入循环，则止损停用。建议：已有单卡 80GB/私有算力的研发团队可立即试用（try）；仅有 24GB 以下消费级显卡的个人用户先观望成熟量化权重（wait）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>模型基于 `NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16`（`NemotronHForCausalLM`，52 层含 23 层 Mamba + 23 层 MoE + 6 层 Attention，128 路由专家选 6）与 OpenMDW-1.1 许可开源。按官方模型卡披露（本期未做本地复测），其在 SWE Verified 达 75.7%、SWE Multilingual 73.1%、SWE Pro V2 (Hard) 79.2%、Terminal Bench 2.1 85.3%（紧贴 Qwen4 35B-A3B 的 85.7%）、NL2Repo 55.6%（高于 Qwen4 35B-A3B 的 51.7%）、CyberGym 74.5%、LiveCodeBench v6 84.2%、GPQA-Diamond 84.8%；但无工具纯推理的 HLE 仅 15.4%，清晰表明其核心优势在“工具链 + 环境反馈”的 Agentic Coding，而非通用百科问答。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>私有代码库与内网 CI 环境中的低延迟自托管编码与终端排障 Agent，避免将敏感源码外发至闭源 API。</li>
+    <li>需要高并发并行拉起大量执行环境（如自动化安全审计 CyberGym 类任务、批量单元测试补全）的工程团队降本底座。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2134315802988032176" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ6c5pBasAANEwM?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ6c5pBasAANEwM?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kaze v0.48.0：免费免注册、不抢标签页的本地 Agent 桌面浏览器（内置 MCP 桥接 Claude Code / Codex）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>基于 Chromium 的日常桌面浏览器，让内置 Agent 在独立后台标签组中直接复用你已登录的网页会话，并通过 Apache-2.0 的 BrowserMCP 把同一批登录态开放给 Claude Code、Codex 与 Cursor。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://kaze.build" target="_blank">https://kaze.build ↗</a></p>
+    <p><a href="https://github.com/jackwener/Kaze" target="_blank">https://github.com/jackwener/Kaze ↗</a></p>
+    <p><a href="https://github.com/jackwener/Kaze/releases/latest" target="_blank">https://github.com/jackwener/Kaze/releases/latest ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从 GitHub Releases 下载 macOS（Apple Silicon/Intel，macOS 13+）或 Windows（Win10/11，注意 Windows 安装包目前未代码签名会触发 SmartScreen 提示）安装包，首次启动可导入 Chrome/Arc/Edge/Brave/Safari 的登录态与扩展；在 Settings › Agent 绑定自带 API Key 或本地 OpenAI 兼容网关（仅调用 `{base}/chat/completions`），按 `⌘E` 试跑一个低风险只读任务（例如汇总已登录后台订单或抓取目标站点清单），再测试 `⌘.` 手动接管与导出 Skill，并在 Settings › External agents 一键接入 Claude Code。过线标准：后台标签组不干扰前台浏览、支付/发送/删除前必弹窗确认且复杂站点登录态稳定；若对闭源浏览器二进制安全边界有严格合规顾虑，则不要导入主账号或仅改用独立开源的 `BrowserMCP` 接 Chrome。建议：重度网页自动化与国内平台多端运营个人用户可试用（try）；企业敏感内网账号保持观望（wait）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它切中了现有 AI 浏览器的三大痛点——浏览器插件执行时会抢占鼠标焦点，云端无头浏览器全站未登录，很多 AI 浏览器本身又不好当主力浏览器用。最新发布的 v0.48.0（2026-12-19 23:33）进一步补齐关键能力：Agent 不再局限于操作网页 DOM，还能通过搜索调用 Kaze 自身的按钮、菜单、快捷键和扩展菜单（如分屏、分组标签、打印 PDF），且中途弹窗不打断屏幕；同时透明边界也需看清——仓库主要公开安装包、官网与 Agent Skills 市场，浏览器核心源码并未开源，但底层协议引擎 `BrowserMCP` 为 Apache-2.0 开源。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>复用已登录会话完成多平台内容排版检查、个人账单/订单导出及每日固定网页信息巡检，并把成功步骤固化为可复用的本地 Skill。</li>
+    <li>作为 Claude Code、Codex、Cursor 或 Gemini CLI 的“有登录态浏览器外设”，在写代码或做调研时直接读取你已打开的网页上下文。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2134110434987024685" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://kaze.build" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ3hJ3JbgAEJzyD?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ3hJ3JbgAEJzyD?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Bndrwe/bob（⭐1,211）：1.03–1.11 MB 零依赖、专为 AI Agent 打造的 3D 建模与 CPU 路径追踪引擎</div>
+  <div class="section"><div class="section-label event">一句话</div><p>用单个零依赖静态二进制把参数化 3D 建模、结构化几何自检报告与 CPU 路径追踪渲染打包给编码 Agent，让 Agent 通过读写文本诊断自行修好悬空、破面与穿模。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/bndrwe/bob/releases/latest" target="_blank">https://github.com/bndrwe/bob/releases/latest ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在 Linux / 云端 Agent 容器可直接运行官方安装脚本或下载 `bob-linux-x86_64`（MIT 许可，macOS 走 Docker、Apple Silicon 需注意因 Rosetta 会破坏倒角 #34 必须按脚本走 QEMU 容器，Windows 走 WSL）；先让 Claude Code 或 Codex 执行 `bob spec` 读取完整单屏语法规范，再给一个带装配关系的测试题（例如“带把手的陶瓷杯”或“双螺丝孔 25mm 管夹 STL”），对照 Blender Python 脚本链路检查两点：是否能在数秒内返回 `WT=ok NM=0 B=0` 闭合实体并主动捕获近接触缝隙警告（如 `gap 0.0055`），以及导出的 GLB/STL 在 Blender 或切片软件中是否几何无损。止损线：若业务需要 GPU 实时高帧率渲染或复杂有机雕塑网格，Bob 的 CPU 路径追踪与参数化原语并非目标场景，直接回到 Blender/DCC 管线。建议：做 3D 打印零件、产品白模与 Agent 自动出图实验的开发者可上手试用（try）；重度影视级 GPU 渲染团队维持现有管线（stay）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>传统让 Agent 写 Blender 脚本最大的瓶颈在于运行笨重且缺乏“可读几何反馈”——Agent 不知道把手离杯身差了 5 毫米。Bob 仅 1.03–1.11 MB（README 标注 1,031,504 字节，v0.1.10 构建为 1,109,488 字节），由 Rattle 编译器直接编译为 x86-64 Linux 静态二进制，提供 CLI、MCP Server 与 Blender 材质灯光导入插件；作者在 31 个零件基准上自报平均较 Blender 快 220 倍、最高 497 倍（本期未做本地复测）。更重要的是它把拓扑闭环、孔洞数（`g=1`）、包围盒和近接触警告直接打印为纯文本，首次把 3D 建模真正做成了适合 Agent 迭代的“编译—报错—修复”闭环。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>硬件原型与 3D 打印爱好者用自然语言驱动编码 Agent 快速生成可校验水密性（watertight）的 STL 结构件与安装支架。</li>
+    <li>网页、游戏与演示材料批量生成带 HDRI 物理光照的 3D 静态图、环绕 GIF 与可交由 Blender 二次精修的 GLB 资产。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/bndrwe/bob/releases/latest" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Bndrwe/bob" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Anomaly Darkline（v1.1.1）：OpenCode 团队开源的纯 Rust 原生 PDF 阅读编辑器（零 AI 杂项 + 原生 CLI/MCP）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>OpenCode 背后团队开源的 Apache-2.0/MIT 双许可纯 Rust PDF 阅读与编辑器，刻意不在阅读界面里塞任何 AI 弹窗，却把全部文档操作做成 `darkline` CLI 与 Agent 接口。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/anomalyco/darkline" target="_blank">https://github.com/anomalyco/darkline ↗</a></p>
+    <p><a href="https://github.com/anomalyco/darkline/releases" target="_blank">https://github.com/anomalyco/darkline/releases ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从 GitHub Releases 获取 v1.1.1 版本，先用一份含表单、扫描页或复杂排版的 PDF 测试两项能力：一是在桌面端和移动端 Web 视图下检查分屏缩放、暗色纸张（保留图片原色且不改原文件）与表单填写是否流畅；二是通过 `darkline` CLI 或 OpenCode 连接入口测试批量 PDF/A-2b 导出、拼版与 PDF/UA 无障碍结构修复。过线标准：大体积 PDF 滚动无卡顿、表单脚本不丢值且命令行能稳定脚本化批处理；若团队强依赖 OCR 深度识别或企业级 PDF 电子签章合规工作流，则暂不适合作为唯一替代品。建议：反感臃肿商业 PDF 软件又常让脚本/Agent 处理 PDF 的开发者可试用（try）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>当前几乎所有桌面文档工具都在界面里硬塞侧栏聊天框和付费 AI 按钮，而 Darkline 基于 Rust/Rune 反向立下了清晰的产品哲学——“No AI features”：给人用的阅读器就老老实实做好启动快、渲染稳、零打扰，给 Agent 用的能力全部通过标准命令和连接接口暴露出去。v1.1.0/v1.1.1 还快速补齐了移动端触控 Web 阅读器（含 1.9 倍选区放大镜）、PDF/A 与 PDF/UA 可访问性检查修复、N-up 拼版骑马钉排版以及 IRS 表单脚本全局变量兼容修复，工程完成度上升很快。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>研发与法务/财务人员的日常轻量跨端 PDF 阅读、表单填写与无损暗色模式审阅。</li>
+    <li>嵌入编码 Agent 或自动化流水线，以纯命令行无头方式完成 PDF 拼版、归档转 PDF/A-2b 与结构化文档批处理。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134119740599885902" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/anomalyco/darkline" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ3qkYUaEAAC5n8?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ3qkYUaEAAC5n8?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133918118497906688/img/iXNU5RhC8t7kComj?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133918118497906688/img/iXNU5RhC8t7kComj?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Manifold Chicane：Apache-2.0 开源 Go 诱饵反向代理，用假凭证与模拟写入困住 AI 自动化渗透 Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>部署在网站与 API 前置层的零外部依赖 Go 反向代理，请求路径完全不调用 LLM，通过规则化诱饵页面、按会话签发的可溯源假密钥与模拟写入成功响应来消耗并暴露 AI 攻击 Agent。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.manifold.security/blog/chicane-open-source-web-decoy" target="_blank">https://www.manifold.security/blog/chicane-open-source-web-decoy ↗</a></p>
+    <p><a href="https://github.com/manifold-security/chicane" target="_blank">https://github.com/manifold-security/chicane ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>先在测试环境或非核心子域以只读审计/影子模式挂接在目标 Web/API 前方，编写 3–5 条面向常见扫描路径（如管理后台、敏感配置文件或测试 API）的诱饵规则，先跑一遍内部监控与合法爬虫白名单验证零误伤，再用自动化扫描器模拟探测并比对应用真实日志——确认攻击端收到“修改已保存”与会话专属假凭证，而真实后端零写入且代理中位延迟增量控制在 1 ms 以内。止损线：若规则误匹配到正常业务接口或高并发网关内存/延迟超出 SLA，立即切回旁路观测。建议：暴露公网 API 与管理入口的中小团队和安全工程师可先在预发/边缘子域试用（try）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>面对 ARTEX、Strix 这类能自动试错的 AI 渗透 Agent，传统 WAF 简单返回 403 反而会成为 Agent 的强化学习负反馈信号，促使它立刻换路径继续撞库。Chicane 的思路类似赛道“减速弯”：不直接拒绝，而是喂给 Agent 逼真的虚构记录和会话唯一假 Token，一旦该假密钥在别处被调用即可反查初始攻击会话。按 Manifold 官方披露（本期未做本地复测）：在 Strix 渗透测试实验室中开启诱饵后，Claude Mythos 5.2 触达真实测试站的请求从 4,707 次骤降至 27 次，GLM 5.3 从 288 次降至 120 次（官方同时说明各为单对实验、不同模型预算与探索路径存在差异）；在 7 天 177,019 次实网双子域测试中，共捕获 701 次诱饵命中与 1,654 次迷宫跳转，仅增加 0.1 ms 中位延迟与 2.5 ms P99 延迟。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>公网 SaaS、后台管理系统与开发者 API 的前置主动防御层，低成本拖慢并耗尽自动化 AI 扫描与渗透 Agent 的上下文和预算。</li>
+    <li>安全运营（SecOps）团队布设按会话绑定的蜂蜜凭证（honeytoken），第一时间预警内网横向探测或凭证滥用轨迹。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://www.manifold.security/blog/chicane-open-source-web-decoy" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50967788" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ fcode（v1.0.1，⭐181）：纯 Rust 事件溯源编码 Agent 宿主（CLI / TUI / Tauri 桌面 + MCP/ACP + 内置 `/swarm`）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>用单一 Rust 守护进程与只追加 SQLite 日志统一 CLI、Ratatui TUI、Tauri v2 桌面端与 MCP/ACP 客户端，内置基于 `LINE#HASH` 锚点防漂移编辑与跨家族评审否决的 `/swarm` 多智能体编排。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://ftooling.dev/fcode/" target="_blank">https://ftooling.dev/fcode/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>从 GitHub Releases 下载带校验和的 v1.0.1 静态二进制（免 Node/Python/Electron），在已有环境变量 API Key 或本地 Ollama/vLLM 服务的项目目录中零配置启动；选一个 3–5 个文件的中等重构任务，对比现有 Claude Code/OpenCode 流程重点测试两项特性：一是 `LINE#HASH` 锚点写入在文件并发变动时是否可靠失败保护并自动生成检查点，二是 `/swarm` 拉起 git worktree 并行 worker 时逻辑文件锁与跨家族 critic veto 是否真能拦下冲突修改。止损线：若团队需将源码深度二次封装进闭源商业 IDE/SaaS，请注意其采用 AGPL-3.0-or-later 强传染性开源协议，切勿直接违规集成。建议：追求极低内存占用、希望终端与桌面端共享同一份会话日志的个人开发者可试用（try）；需宽松商用再分发的企业保持观望（wait）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>多数编码 Agent 仍基于 Node/Python 胶水循环，CLI 与 GUI 往往各维护一套割裂状态。`fcode` 将全部前端收敛到同一个事件溯源 Rust 守护进程，且内置 330 家模型商白名单目录（未登记模型在发 HTTP 前直接报 `ModelNotAllowed` 拦截）与 6 组免凭证内部 MCP 预设。作者在文档中自报热启动 0.96 ms、冷启动 0.99 ms、峰值内存 4.2 MiB、空闲守护进程 13.6 MiB（官方诚实披露部分竞品未在同机安装实测，本期亦未做本地复测），代表了“原生轻量 Rust Harness”对抗重型 JS Agent 宿主的新一轮演进。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>资源受限的远程开发机、SSH 会话或老旧笔记本上，需要极快冷启动与极低内存常驻的多模型编码 Agent 宿主。</li>
+    <li>希望在同一条审计日志下无缝切换终端 TUI、桌面端 GUI 与 ACP 编辑器接入，并试验多 worktree 并行 `/swarm` 评审流的研发工作流。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://ftooling.dev/fcode/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ftooling/fcode" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Microsoft DevRel AX Practitioner Playbook：官方开源 Agent 评测实践手册与可安装 Skill</div>
+  <div class="section"><div class="section-label event">一句话</div><p>微软开发者关系团队公开一套不绑定特定评测工具的“开发者 Agent 体验（DevAX）”实操手册与一行命令可装的 Agent Skill，系统教团队如何测出编码 Agent 到底会不会正确使用自家 SDK 与文档。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://microsoft.github.io/agent-experience/playbook" target="_blank">https://microsoft.github.io/agent-experience/playbook ↗</a></p>
+    <p><a href="https://microsoft.github.io/agent-experience/playbook/running-evals-and-generating-the-readout" target="_blank">https://microsoft.github.io/agent-experience/playbook/running-evals-and-generating-the-readout ↗</a></p>
+    <p><a href="https://github.com/microsoft/agent-experience" target="_blank">https://github.com/microsoft/agent-experience ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>直接在线阅读手册或执行 `npx skills add microsoft/agent-experience --skill ax-practitioner` 将方法论注入你的编码 Agent；为自家 SDK、CLI 或内部平台挑出 5 个核心上手任务，按照第 7 章规范搭建或对接评测器（可选用微软开源的 Scope / Scope for Vally 或自建脚本），确保三件事：在目标开发者真实常用的 OS/IDE 环境下跑（别只用 Linux 云端 CLI 替代 Windows IDE 用户）、每次运行重置干净工作区并多次重复跑出稳定分布、对构建与 `package.json`/API 用法先上确定性机械检查再辅以读出报告。止损线：若团队连基础单测与文档版本归属都未理清，先补齐最小可复现示例仓库再上完整 AX 评测。建议：维护对外 SDK、开源框架或大型内部平台文档的团队可立即试用（try）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>当越来越多开发者不再手翻文档、而是直接让 Coding Agent 读文档写代码时，文档写得“对人类友好”已不再等于“Agent 能一次跑通”。这份手册最实用之处在于跳出了工具推销，直击工程评测的四个硬门槛——环境还原、干净状态重置与重复采样、机械确定性门禁以及把评测数据反推为具体文档/报错信息修补清单——并且直接打包成可被 Agent 自检的 Skill，能马上审查你现有评测方案漏了哪些盲区。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>开源库、云服务 SDK 与 API 厂商定期体检自家文档、示例代码和错误提示对主流 Coding Agent 的友好度。</li>
+    <li>企业内部基础架构与中台团队检验内部脚手架、规范文档和私有组件库是否能被公司内部编码 Agent 一次写对。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134444935931941249" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://microsoft.github.io/agent-experience/playbook" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ8SWOFbYAAMyg1?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ8SWOFbYAAMyg1?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ LangChain Persistent Agent 与常驻 Agent 六大设计模式（Watch / Goals / Heartbeats / Dreaming / Playbooks / Swarm）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>LangChain 官方结合 Managed Deep Agents 公开构建主动式常驻 Agent 的六大架构模式文档，并放出 MIT 开源企业级 Slack 示例仓库 `Persistent-Agent`。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://docs.langchain.com/langsmith/python/managed-deep-agents-patterns" target="_blank">https://docs.langchain.com/langsmith/python/managed-deep-agents-patterns ↗</a></p>
+    <p><a href="https://github.com/langchain-samples/Persistent-Agent" target="_blank">https://github.com/langchain-samples/Persistent-Agent ↗</a></p>
+    <p><a href="https://www.langchain.com/blog/langsmith-managed-agents" target="_blank">https://www.langchain.com/blog/langsmith-managed-agents ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>如果你已有 LangSmith Plus/Enterprise 工作区、Slack 安装权限及 Anthropic/OpenAI API 密钥，可克隆 `Persistent-Agent` 仓库后通过 `uv sync` 配置 `.env` 并执行 `uv run mda deploy` 跑通一个 Slack 团队常驻 Bot（先从只读的 `docs-langchain` 公共 MCP 服务与“每日早报/周报总结”Playbook 试起，验证高危写操作确认弹窗与个人记忆在公共频道不泄露）；若没有付费 LangSmith 计划，也完全可以直接通读官方 6 模式文档与 `docs/architecture.md`，把 Watch 静默旁听、Goals 定时推进、Dreaming 夜间记忆整理与 Playbooks 技能目录移植到自有基于 `langchain-ai/deepagents` 或其他框架的 Agent 架构中。建议：正在把问答 Bot 升级为后台常驻协同 Agent 的团队强烈建议参考架构与试用（try）；无 LangSmith 付费席位且仅需轻量脚本的个人开发者只借鉴设计模式即可（wait）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>从“人问一句答一句”跨向“7×24 常驻后台替人盯进度”，最大的工程坑不是模型智商，而是打扰疲劳、多租户记忆串号与长期记忆腐烂。这套架构把六类高频原语拆解得很干净：在共享 Slack 频道里默认沉默只在能帮上忙时插话（Watch mode），把“等发布 PR 获批再提醒我”变成按小时巡检的持久化目标（Goals + Heartbeats），夜间定时压缩清理冗余记忆（Dreaming），并用一人一套独立记忆/日程/登录态隔离全员共享的单个部署——同时公开写明 `.env` 与 shell 环境变量优先级踩坑及高危动作强制人工确认边界。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>研发与产品团队在 Slack/IM 中部署共享后台助理，自动盯守发布 PR 审批、汇总会后待办、周期输出竞品或周报简报。</li>
+    <li>自研长周期 Agent 平台的架构师直接复用其“静默旁听 + 夜间记忆归整 + Playbook 技能化”六模式作为参考蓝图。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134442669728469361" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://docs.langchain.com/langsmith/python/managed-deep-agents-patterns" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ8QSMTbYAAyHNp?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ8QSMTbYAAyHNp?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ gamedev-craft（⭐228）：从两款已上线网页游戏提炼的 20 个编码 Agent 游戏开发 Skills 与 60 条复盘</div>
+  <div class="section"><div class="section-label event">一句话</div><p>MIT 开源的游戏开发 Agent Skills 技能包与 60 条实战评审清单，兼容 Codex 与 Claude Code，覆盖从概念立项、垂直切片、玩法手感、视觉可读性到上线前体检的全周期。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://ndragun92.github.io/gamedev-craft/" target="_blank">https://ndragun92.github.io/gamedev-craft/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>克隆仓库并用 Python 3.12+ 零外部依赖安装脚本把 `skills/` 装入游戏项目的 `.agents/skills/`（不需任何网络请求），先在新会话里只运行只读审计技能：`$gamedev-craft-audit Review my game for a public demo and rank the three most important fixes. Review only.`，对比不挂 Skill 时 Agent 给出的泛泛建议，看它是否能抓出具体帧同步抖动、视觉层级冲突或核心循环缺失；即便不用 Agent，也可直接打开 `docs/lessons.md` 用 60 条检查问题做真机试玩复盘。注：核验发现 GitHub 仓库主干已更新至 20 个 Skills，官网文案仍写 19 个，以仓库最新主干为准。建议：用 AI 辅助做独立游戏或 Web 小游戏的开发者可直接试用（try）；纯非游戏业务软件团队无需引入（stay）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>市面上大量“Awesome Skills”只是空泛提示词拼盘，而 `gamedev-craft` 的全部规则来自作者实际交付两款浏览器游戏（*Lullwood* 与 *Kringle: The Last Watch*）的真实踩坑——例如“平台移动平滑但骑乘角色依然抖动时要查两者是否在同一帧绘制”“金币本身已代表其他含义时，五档战利品必须靠轮廓、音效和光效区分”。作者还给出务实的双模型分工流（Director 审架构与整合验收，Specialist 专攻玩法系统或 3D/视觉），展示了垂直领域如何把隐性行业手艺沉淀成可复用 Agent Skills。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立开发者与小团队在原型验证或 Demo 上线前，用标准化 Skill 对现有游戏工程执行只读审计与优先级排错。</li>
+    <li>作为学习如何编写高质量领域专用 `SKILL.md` 与多角色 Director/Specialist 协作提示的开源参考样本。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://ndragun92.github.io/gamedev-craft/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ndragun92/gamedev-craft" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Ollama v0.40.25：MLX 运行器新增 NemoChonk（Mistral 5）量化主干导入与单次验证后台预草拟</div>
+  <div class="section"><div class="section-label event">一句话</div><p>继前两日连续落地决策模型与 MolmoWeb2 后，Ollama v0.40.25 在苹果芯片 MLX 引擎中新增 NemoChonk（Mistral 5）量化主干导入、下一块投机预草拟及控制词元文本化安全修复。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ollama/ollama/pull/20649" target="_blank">https://github.com/ollama/ollama/pull/20649 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>正在 Apple Silicon Mac 上通过 Ollama 尝鲜 NemoChonk（Mistral 5）或运行本地多轮 Agent 的开发者，可对照 v0.40.23/v0.40.24-rc0 在测试机升级至 v0.40.25，重点验证三项本次新增增量：MLX 后端加载量化 NemoChonk 的显存占用与吞吐变化、长文本生成吞吐是否因 `#20590` 预草拟有所提升、以及含特殊控制词元文本的输入是否被 `#20661` 正确按普通文本分词不再误触发控制语义；无头 Linux 服务器用户也可验证 `#20662` 登录流程不再错误尝试拉起浏览器。止损线：若现有生产脚本依赖旧版特定 MLX 分词行为或正在稳定运行任务，建议先在备机灰度验证再升级。建议：Apple Silicon 本地大模型主力用户与无头 Linux 部署者可升级试用（try）；暂未用到 NemoChonk/MLX 的稳态环境按常规节奏跟进（wait）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>对比 12-17 的 v0.40.23（开放权重决策模型）与 12-18 的 v0.40.24-rc0（MolmoWeb2），v0.40.25 带来了明确的新增量而非例行小补丁：不仅通过 `#20649` 第一时间把前日热议的 Mistral 5（NemoChonk）量化主干接进 MLX 运行器，还合并了单次验证后的后台块预草拟（`#20590`）、防提示注入向的控制词元纯文本分词修复（`#20661`）、`llama.cpp` 升级至 `b13494`（`#20676`）以及新增 `muse-glimmer-1.5`（`#20680`），说明 Ollama 正把苹果芯片 MLX 管线推向一等公民位置。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>Apple Silicon 高内存 Mac 本地拉起量化版 NemoChonk（Mistral 5）或 `muse-glimmer-1.5` 进行离线开发与推理测试。</li>
+    <li>暴露给外部不可信文本输入的本地 Ollama Agent 服务，及时补上控制词元转义修复降低词元注入风险。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/ollama/ollama/pull/20649" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ollama/ollama/releases/tag/v0.40.25" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic 宣布下一代 Opus 起全面拦截外部 LLM 预训练研究，引爆开源抗议与 MITNC-1.0 排他协议</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic 联合创始人兼首席安全官（RSO）Sam McCandlish 发布官方公告《Expanding our safeguards on AI research》，宣布自下一代 Opus 模型起将对外部用户全面拦截大语言模型预训练研究（覆盖预训练数据、分词器、模型架构、优化器与扩展律，且适用于所有模型规模，被拦截时对用户可见并回退至早期模型），同时承认自 Claude Fable 5.2 发布起已在公开模型的训练阶段刻意放缓其在 AI 研发能力上的进步、将其压制在 Claude Opus 5.5 水平附近；但公告明确写明“Anthropic 内部研究模型不受此类限制”。消息发布后迅速引发开发者与研究界强烈反弹：Interconnects 创始人 Nathan Lambert 撰文直言该政策将迅速加剧而非降低 AI 风险，GitHub 随即涌现排除 Anthropic PBC 的 `MITNC-1.0` 源码可用许可（附屏蔽 ClaudeBot 等爬虫的 `robots.txt`，在 HN 冲上 1,629 分、400 条评论），社区还上线了自报退订账本 `dumpclaude.com`（网站明示无法独立核验用户账单与退订真实性）。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这场风波真正刺痛开源与学术界的，不是“要不要做安全护栏”，而是极具双标色彩的“知识垄断世界观”。Anthropic 在公告中一边承认阻止机制难免误伤正当 ML/LLM 工作、一边呼吁立法强制 60–90 天训练等待期并赋予监管叫停发布权力，却把自身内部前沿研究模型完全豁免在外——正如 Nathan Lambert 指出，这等同于宣告“只有我们自己值得被信任来理解并推进 AI”。更具讽刺意味的是，正如 `dumpclaude.com` 与 `MITNC-1.0` 开发者提醒的，前沿闭源实验室长期建立在 PyTorch、JAX 与全网开源代码及公开文献之上，如今试图通过单边能力阉割阻断外部预训练研究与开源生态追赶，反而正在催化开发者把开源社区从“无条件共享”推向“针对特定实验室的反制许可”。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>短期内，凡是依赖 Claude 辅助开展模型训练、数据配比、分词器实验或算子优化的学术与工业界研发团队，必须立刻准备替代模型与多模型切换预案，防范下一代 Opus 上线后遭遇频繁误杀与被迫降级旧模型；中长期看，闭源大厂“内部无限、外部限流”的策略只会进一步抬升开放权重编码模型（如本期 NVIDIA Cascade-3、Qwen4 系列）的战略刚需，同时 `MITNC-1.0` 等排他源码许可（注意其不属 OSI 开源定义）若扩散，可能引发开源供应链合规审查的新一轮碎片化。
+链接：
+https://www.anthropic.com/news/expanding-safeguards-ai-research</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.interconnects.ai/p/anthropics-guardrails-against-open" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 MIT CSAIL 378 页 3D/CAD/机器人动态综述：2,602 条公开记录与 1,124 个案例划清“强草稿、弱真机闭环”边界</div>
+  <div class="section"><div class="section-label event">事件</div><p>MIT CSAIL 计算设计与制造组（CDFG，Zhiyang Dou、Wojciech Matusik 等十位作者）持续维护的动态综述《On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics》已扩充至 378 页（4.1 MB，较社交帖中提及的 366 页/1,110 案例继续更新），系统梳理并核验了 2,602 条公开演示与评测记录，归类为 1,124 个案例（3D 建模 608、机器人控制 167、动画 159、音频 115、设计与 CAD 62、逆向工程 13）及 174 项基准评测，覆盖 GPT-6/6.2/6.3 Astra、Claude Opus 5.5/Fable 5.2 与 Gemini 4 Argon/Carbon 等前沿多模态模型。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>社交平台上惊艳的 3D 生成与机器人演示往往只展示成功的那一次，从不告诉你失败重试了多少轮、人类手工修了多久。MIT 团队用三级证据体系（Rank 1 公开代码 280 例、Rank 2 交互演示 290 例、Rank 3 录屏 554 例）把热闹的演示还原成了三条冷静的工程判断：第一，在 3D 与 CAD 领域，前沿模型已经是极强的“可编辑草稿工具”，能产出含数百个合法实体的参数化装配体，但公差、应力与可制造性验收仍缺乏系统验证；第二，在机器人领域，模型最靠谱的落点是“离线仿真中编写控制器再部署真机”，因为多秒级推理延迟天然排除了高频闭环控制，在线动作选择仅在粗糙抓取上可行，一到精细接触任务便迅速失效；第三，几乎所有亮眼榜单成绩测的都是“模型 + 软件接口（Harness）”整套系统，脱离 Harness 谈裸模型能力极具误导性。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>对于工业设计、游戏 3D 与具身智能团队，这份持续更新的开放档案和可筛选基准门户提供了一把极佳的“防踩坑标尺”：预算应优先投向“可编辑原生参数化草稿 + 仿真离线合成 + 强 Harness 反馈”（恰如本期 `Bndrwe/bob` 所走的文本几何诊断路线），而不是迷信端到端真机零样本快闭环或直接跳过物理安全与工程公差校验。
+链接：
+https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134099218256310459" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ3X6mPaMAAoZ7X?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ3X6mPaMAAoZ7X?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Salesforce 工程复盘 Agentforce 多 Agent 架构：照搬微服务拆法会让关键路径延迟翻倍</div>
+  <div class="section"><div class="section-label event">事件</div><p>Salesforce 工程团队发布深度复盘文章《Multi-Agent AI Architecture: Lessons from Agentforce》，总结高级架构师驻场为早期企业客户排查 Agentforce 单组织多 Agent（SOMA）系统的实战教训，指出企业在落地多 Agent 时普遍陷入两个极端——要么按微服务思维过度拆分导致延迟飙升、非确定性错误叠加，要么把所有逻辑硬塞进单一巨石上下文窗口。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这篇工程复盘把“为什么不能把 Agent 当微服务拆”讲得非常透彻：传统微服务多加一跳网络调用只多 5–10 ms，而一次大模型推理动辄数百毫秒到 10 秒以上，把两个 Agent 串在关键路径上，原本 5–10 秒的业务瞬间拖成 10–20 秒直接打断用户心流；更棘手的是，独立演化的多个 Agent 通过自然语言协调时会放大非确定性误差，研究和实测中甚至出现两个 Agent 互相弄混角色的情况。Salesforce 据此提炼出四维拆分准绳——智能（是否真需要独立上下文与推理）、延迟、安全（是否需要隔离工具组合权限的信任边界）与确定性——并给出两条极落地的优化手段：不需要独立推理的能力一律下沉为受限的 MCP 工具；跨 Agent 协作能用一次性转交（Handoff）就别用全程串联监督（Supervision），且前端路由改用轻量快速的 System 1 决策模型（文中提及将路由延迟压低超 30 倍）。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>大量正在盲目堆砌“多 Agent 组织架构图”的企业研发团队应立刻对照这六条最佳实践做减法审计：先合并没有独立信任边界与推理收益的冗余子 Agent，把确定性业务抽成 MCP 工具，再用轻量分类/决策模型做前端分流，才能把企业级 Agent 的响应时延与排障复杂度拉回可运营区间。
+链接：
+https://engineering.salesforce.com/multi-agent-ai-architecture-how-agentforce-balances-intelligence-latency-and-security</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134134031914873073" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://engineering.salesforce.com/multi-agent-ai-architecture-how-agentforce-balances-intelligence-latency-and-security" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZ33kXSaEAAJ5yN?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ33kXSaEAAJ5yN?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 美国银行界遭 ARTEX 等自导向 AI Agent 网络攻击震动，多家头部银行取消安全预算上限</div>
+  <div class="section"><div class="section-label event">事件</div><p>Gizmodo 综合《华尔街日报》、BBC、Microsoft 安全博客与 Banking Dive 报道披露，美国银行业高管正因近期多起由自主 AI Agent 驱动的高速复杂网络攻击感到震动，攻击目标直指美国金融基础设施安全探测及韩国银行业，多家大型银行已评估有国家级背景行为者参与；报道同时提到美国财政部金融犯罪执法网络（FinCEN）近期遭遇入侵但称已清除攻击者，而马里兰州亦在 12 月因 AI 驱动的网络攻击宣布进入紧急状态。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>此次引发华尔街集体拉响警报的核心催化器，是 2026 年 7 月流出的开源渗透编排框架 ARTEX（被 FBI 称为已被威胁行为者武器化的 Agentic 进攻平台）。与传统脚本不同，ARTEX 这类进攻型 Agent 框架（AOF）可以把命令行与渗透工具串联起来，由连接的大模型自主并行试错、持续迭代利用链——安全公司 Horizon3 CEO Snehal Antani 指出，过去需要人类黑客耗时数天的渗透链路如今被压缩到数小时，且攻击者正通过混淆请求、切换宽松供应商或本地自托管绕过主流闭源模型的安全限制。面对攻防速度的骤然失衡，JPMorgan CFO Jeremy Barnum 公开表示该行网络安全支出“实质不受限制”（五年前已达每年 8 亿美元），KeyBank CEO Chris Gorman 更明言安全负责人拥有“无上限预算”，任何落伍工具一律立刻淘汰替换。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这标志着 AI 安全叙事已从“理论上的未来风险”正式进入“金融基础设施真金白银买单的现实攻防战”。对所有面向公网的企业安全与基础架构团队而言，仅仅依赖静态特征库和单次封禁已难抵挡自主迭代的 AI 攻击集群，以本期开源的 Manifold Chicane 为代表的低延迟诱饵欺骗、会话级蜂蜜凭证与自动化遏制机制，将迅速从加分项变成安全标配。
+链接：
+https://gizmodo.com/u-s-bankers-rattled-by-wave-of-ai-agent-powered-self-directing-cyberattacks-2000854089</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://gizmodo.com/u-s-bankers-rattled-by-wave-of-ai-agent-powered-self-directing-cyberattacks-2000854089" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=50963749" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>ResearchBook（MIT 开源本地优先 NotebookLM 替代品，`researchbook-team/ResearchBook`）：全本地文件夹存储、免账号运行，支持 PDF/Word/幻灯片可点击 `[n]` 原文段落定位、自带密钥接入 10+ 模型网关并内置 `rsbook mcp` 接入 Claude Code/Codex，目前属早期 Show HN 项目（3 pts），待实测扫描件检索与长文档索引表现 <a href="https://news.ycombinator.com/item?id=50967297" target="_blank">→</a></li>
+    <li>Latent Sparse Attention（Apache-2.0 开源 10M 超长上下文稀疏注意力代码，`Prefrontal-AI/latent-sparse-attention`）：对应论文 arXiv:2610.42147，公开蒸馏 D-LSA 与原生 N-LSA 及 SGLang 插件（`lsa-v0.1.0`），作者在 H200 上自报将 GLM-5.3-Flash 10M 上下文 prefill 提速 22.7×、decode 提速 4.6×，但强依赖 H200/B300 CUDA 环境，适合长上下文推理团队跟进 <a href="https://news.ycombinator.com/item?id=50969812" target="_blank">→</a></li>
+    <li>Sentinel v2（基于 AWS Cedar 的多租户细粒度权限平台新增 Agent Mesh，`narioinc.github.io/sentinel-v2`）：在微服务 FGA 引擎上扩展面向 MCP 与 A2A 的零信任 Agent 代理层，主打防死循环、委派深度上限与签名委派链（注意 OSS 核心与 BSL-1.1 企业版划分），目前为早期 Show HN 项目（3 pts） <a href="https://news.ycombinator.com/item?id=50964253" target="_blank">→</a></li>
+    <li>Rustyard（⭐659，开源 Rust 应用商店与包管理器原生内置 MCP）：提供本地 `rustyard mcp`（强制显式审批、拒绝无校验和下载与提权安装）及已入驻官方 MCP Registry 的远程只读端点，2026-12-14 新建，适合观察 Rust CLI 生态向 Agent 安全分发演进的走势 <a href="https://github.com/rustyardorg/rustyard" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>Google Cloud 流式语音 Agent 上下文治理与 Gemini Live 128k 窗口压缩文档：Google Cloud 官方 12-18 更新文档明确音频每秒 25 token、视频 258 token，默认 128k 窗口未压缩时纯音频约 15 分钟即触顶，需通过 `contextWindowCompression` 滑动窗口配合 AI Agent Clinic 拆解的 40 词滚动窗口与 Memory Bank 控成本防遗忘 <a href="https://x.com/shao__meng/status/2134126789232587131" target="_blank">→</a></li>
+    <li>《Don&#x27;t Pay Claude API Rates》（HN 272 分热议，以线性单任务成本重算模型性价比）：独立开发者 Lukas Schwab 将 Artificial Analysis 榜单改为线性单任务价格坐标，指出 Claude Fable 5.2 虽与 GPT-6.3 Astra 单 token 同价，但因每任务消耗 token 过多导致综合费用高出 4.3 倍（仅换取 +0.74 分），Sonnet 5.5 (high) 亦被 GPT-6.3 Sol (max) 以 +20 分且便宜 38% 反超，提醒团队按“单任务实付成本”而非纸面单价选型 <a href="https://news.ycombinator.com/item?id=50971112" target="_blank">→</a></li>
+    <li>Harbor（Apache-2.0 TypeScript 开源 MCP 2026-07-28 网关，`vijaydeepsinha/harbor`）：整合 V8 Isolate 沙箱执行、规则治理引擎、人工审批与审计回放，面向企业后端 API 接入 AI Agent 的安全网关选型对照（早期 HN 2 pts，待持续观察社区采用度） <a href="https://news.ycombinator.com/item?id=50964333" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
