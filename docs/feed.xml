@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:56:06 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:18:31 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/19 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-19.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-19.html</guid>
+      <description>今天的主线非常清晰：AI 工程正同步向「更快更省的并行子 Agent / 全双工多模态执行」与「更硬核的验证与监督基础设施」两端收口。执行侧，Google 推出定位高频与并行子 Agent 的 Gemini Helium，OpenAI 将 GPT-Live-1.2 升级至全双工实时视频与屏幕共享，Apple MLX v0.33.0、NVIDIA 模块化 Dynamo Sidecar、DiveMakeup、Dexter-1-0.8B 与 A7s-Builder 分别在端侧训练、集群推理编排、只读安全桌面辅助和 Agent-Native 全栈部署上拿出可验证的新架构；验证与治理侧，Anthropi...</description>
+      <pubDate>2026-12-19T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/18 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-18.html</link>
