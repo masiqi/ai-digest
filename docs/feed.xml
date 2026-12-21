@@ -5,8 +5,17 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 08:41:12 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:53:10 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/21 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-21.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-21.html</guid>
+      <description>覆盖不完整（partial）：本期从X List页面有界采样：采到120条记录、43位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。补充源同步拉取 35 条免登录公开记录（HN 18、GitHub 15、HF 1、RSS 1），仅用于扩大候选发现面，不改变 X List 覆盖不完整（partial）的事实。
+
+今天整条技术线高度聚焦在三个工程转折点：第一，Agent 基础设施正从“提示词拼凑”转向“模型外确定性护栏 + 原生高性能底座”——NVIDIA 以 Apache 2.0 开源电脑操...</description>
+      <pubDate>2026-12-21T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/20 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-20.html</link>
