@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-22</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-22</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今日 AI 生态同时迎来「前沿能力跃升」与「日常工程降本」的双重推进：Anthropic 推出维持原价的 Claude Opus 5.6 / Sonnet 5.6 与对话式 3D 建模工具 Claude 3D Builds，月之暗面发布主打 1M 上下文和低价缓存的 Kimi K3.2 Flash，Fireworks 用开源 FireConnect 与 Nexus 路由为编程 Agent 降本，Google Antigravity 移动端与开源桌面阅读器 Sip 把工作流延伸至手机和本地知识库，斯坦福 CS329Z 与 CS146S 也同步公开整套 Agent 工程化实战课程。与此同时，美国参议员敦促 DOJ 审查英伟达 130 亿美元收购 Hugging Face，吴恩达等联合反对要求下载登记的国会 TRACE 法案，开源权重治理与算力平台垄断的博弈明显升温。
+本期覆盖不完整（partial / 非全量）：从 X List 页面有界采样共观察到 117 条原始记录（96 个去重 ID）、29 位可识别作者、58 次 DOM 观察、50 次滚动，停止原因：bounded_list_observation；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。当日 4 路公开补充源（HN/GitHub/HF/RSS）因采集脚本降级未并入（0 条）。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Claude Opus 5.6 与 Sonnet 5.6：视觉空间与编程大涨、维持原价且 1 月 3 日前额度翻倍</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Anthropic 于 12 月 21 日同步发布 Claude Opus 5.6 与 Sonnet 5.6，维持上代 API 单价不变并让 Sonnet 5.6 成为免费层默认模型，重点强化视觉空间、3D 表达与工程编程能力。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 ↗</a></p>
+    <p><a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank">https://claude.dev/blog/getting-the-most-out-of-opus-5-6/ ↗</a></p>
+    <p><a href="https://aicoreupdates.com/article/claude-opus-5-6-and-sonnet-5-6-review-same-price-free-sonnet-reroute-catch" target="_blank">https://aicoreupdates.com/article/claude-opus-5-6-and-sonnet-5-6-review-same-price-free-sonnet-reroute-catch ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>免费用户打开 Claude 即可默认使用 Sonnet 5.6；Pro、Max、Ultra 与 Team 付费套餐用户可在 2027 年 1 月 3 日前享受现有额度翻倍（社区亦反馈附带一次重置机会），API 开发者沿用 Opus $4/$20、Sonnet $2/$10 每百万输入/输出 token 的既有定价直接切换模型 ID。上手 Opus 5.6 时可先参考官方 claude.dev 博客中的 16 组实测提示词策略，把文档内容提供给自己的编程 Agent 以校准协作方式（以上信息核验自官方公告、实践指南与外部评测，未做本机调用实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>在同价位下同时拉高编程与视觉空间能力，且把接近前沿水平的 Sonnet 5.6 下放至免费层，显著降低了日常高并发任务与原型开发的门槛。但官方公告与独立评测均指出一项关键限制：针对生物、网络安全、密码学以及（Opus 端的）大模型预训练研究等敏感领域，新的保守安全分类器可能在后台静默将部分请求重定向至旧版本模型，且社区评测者 Simon Willison 亦指出新的使用政策引发广泛争议，涉及上述领域的研发团队迁移前须核查拦截与降级边界。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>日常研发与长程编码任务：借助 Sonnet 5.6 的免费默认与高性价比档位处理常规代码生成、重构与测试，用 Opus 5.6 攻克复杂架构与多步调试。</li>
+    <li>纯代码可视化与交互动画原型：利用 5.6 在视觉节奏、空间布局与 3D 表达上的提升，直接通过代码生成产品演示动画、交互组件与场景草图。</li>
+    <li>法律与商业文档精细分析：在维持原有 Token 成本预算的前提下，升级既有 Claude API 流水线以提升长文档审阅与结构化输出质量。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiaohu/status/2135148665333576030" target="_blank"><span class="handle">@xiaohu</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Claude 3D Builds：在对话中从自然语言、图片或草图生成可打印与可导出 3D 模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Anthropic 推出的新型 3D Builds Artifact 功能（Beta），允许用户在 Claude 对话内用文字、照片、手绘草图或 CAD 参考图迭代生成实体 3D 模型并导出打印或进 CAD 二次加工。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://claude.com/resources/articles/claude-3d-builds" target="_blank">https://claude.com/resources/articles/claude-3d-builds ↗</a></p>
+    <p><a href="https://aicoreupdates.com/article/claude-3d-builds-review-chat-to-printable-model-20-catch" target="_blank">https://aicoreupdates.com/article/claude-3d-builds-review-chat-to-printable-model-20-catch ↗</a></p>
+    <p><a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/" target="_blank">https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>目前该功能于 12 月 21 日面向 Claude Pro（$20/月）、Max 与 Ultra 付费订阅用户以 Beta 形式开放（免费账号暂不可用）。用户在 Claude 中开启 3D Builds 后，可输入物体尺寸、结构约束（如可旋转外环、可拆装部件）与打印机型号，或上传参考照片反复对话调整，最后导出至 3D 打印切片软件、独立 CAD 程序或纸板裁剪模板（基于官方文档与独立媒体评测核验，未做实体打印实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>过去用通用大模型写 OpenSCAD 或 Blender 脚本往往缺可视化闭环，3D Builds 把生成、预览、基础仿真与导出收拢为标准 Artifact 工作流，让非专业 CAD 用户也能快速得到实体原型。但必须注意官方帮助文档明确标注的工程限制：内置应力测试只是针对单个零部件的估算值，即便通过提示检查的设计在真实承重或装配时仍可能失效，仅适合外观件、桌面摆件与早期结构验证，不可替代专业机械工程校核。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>桌面摆件与创意手工快速打样：从动画截图、手绘草图或口头想法出发，快速生成带分件结构的 3D 打印原型文件。</li>
+    <li>硬件与工业设计早期概念评审：产品经理与设计师在进入 SolidWorks/Fusion 360 精细建模前，先在对话中低成本验证外观比例与装配思路。</li>
+    <li>教学模型与纸板结构原型制作：利用导出 CAD 文件与纸板模板的能力，辅助创客教育或空间结构演示。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2135114055119769848" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://claude.com/resources/articles/claude-3d-builds" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2135098514237722624/img/4CPWab-aCZhURDyL.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2135098514237722624/img/4CPWab-aCZhURDyL.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kimi K3.2 Flash：百万上下文原生多模态低价模型，缓存输入单价直降 98%</div>
+  <div class="section"><div class="section-label event">一句话</div><p>月之暗面推出首款主打速度与性价比的 Flash 档位多模态模型 Kimi K3.2 Flash，原生支持 1M 上下文及图像视频输入，专为高频 Agent 流水线降本设计。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank">https://www.kimi.ai/blog/kimi-k3-2-flash ↗</a></p>
+    <p><a href="https://alphasignal.ai/news/moonshot-ai-s-kimi-k3-2-flash-cuts-agent-costs-with-1m-token-context" target="_blank">https://alphasignal.ai/news/moonshot-ai-s-kimi-k3-2-flash-cuts-agent-costs-with-1m-token-context ↗</a></p>
+    <p><a href="https://timesof.ai/2026/12/moonshot-launches-kimi-k3-2-flash" target="_blank">https://timesof.ai/2026/12/moonshot-launches-kimi-k3-2-flash ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>普通用户与开发者今日起可在 Kimi.ai、Kimi Work、Kimi Code 与 Kimi App 中直接体验（官方称全量灰度推送最长需 12 小时）。规划 API 定价为输入 $0.30/百万 token、输出 $1.20/百万 token、缓存命中输入仅 $0.006/百万 token（降幅达 98%），开放平台 API 与开源模型权重官方预告将于未来数周陆续放出，并已完成华为昇腾 950DT 与平头哥真武 M890 芯片适配（以上据官方博客与外部报道核验，尚未实测 API）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>面对长上下文 Agent 动辄数十万 Token 的重复前缀开销，极低的缓存命中单价配合原生图像/视频理解，让「旗舰模型做编排 + Flash 模型做并发执行」（官方建议搭配 K3.1 Pro 使用）的经济账显著跑通。但需保持客观预期：月之暗面自己在公告中坦承，K3.1 Pro 在高难度任务上依然更强，且 K3.2 Flash 相比其他前沿旗舰模型仍存在能力差距；此外目前 API 与开源权重尚未落地，现有跑分属于厂商自测，仍待外部独立基准检验。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>多 Agent 并发执行层：由旗舰模型负责规划与验收，把高频检索、子任务编写、浏览器操作等长上下文循环交给 K3.2 Flash 压低整体账单。</li>
+    <li>长视频与多图文档批处理：利用 1M 窗口和原生图像视频输入，一次性审阅产品演示录屏、设计稿合集或超长 PDF 技术规格书。</li>
+    <li>国产算力环境下的私有化部署筹备：关注后续开源权重释放，用于昇腾或平头哥硬件集群上的低延迟推理服务。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2135199545437130953" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaHAnAAbAAAnAdh?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaHAnAAbAAAnAdh?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaG9VUbbEAAAxg3?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaG9VUbbEAAAxg3?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Google Antigravity 移动端 App（iOS/Android）：手机直连云端与桌面编程 Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Google Antigravity 正式发布 iOS（含 iPad 多栏布局）与 Android 原生客户端，替代旧网页端遥控，支持免费用户在手机上启动云端编码任务或加密接管本地电脑工作区。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://apps.apple.com/app/id6825611661" target="_blank">https://apps.apple.com/app/id6825611661 ↗</a></p>
+    <p><a href="https://antigravity.google/docs" target="_blank">https://antigravity.google/docs ↗</a></p>
+    <p><a href="https://9to5google.com/2026/12/21/google-antigravity-android-iphone" target="_blank">https://9to5google.com/2026/12/21/google-antigravity-android-iphone ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>前往 Apple App Store 或 Google Play 免费下载 Google Antigravity（含应用内购买选项）。若无电脑在手，可直接借助近期向免费用户开放的 Remote Agents，在 Google 托管的隔离云端环境中拉起 GitHub 项目任务；若需操控本机代码库，则通过加密连接配对 macOS、Windows 或 Linux 上的桌面端/CLI，并在锁屏状态下接收任务完成或高危命令审批的推送提醒（信息核验自 App Store 页面、官方文档与 9to5Google 报道，未在实机安装测试）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>长时间自治运行的 Coding Agent 最痛的体验断层在于「人离开电脑就无法看进度、改方向或点确认」。原生 App 补齐了推送通知、任务中途插话纠偏、语法高亮的逐行代码 Diff 审阅以及终端命令审批，把移动碎片时间变成有效的 Agent 指挥入口。需要注意的边界是：移动端仍定位为监控、审阅与轻度纠偏面板，复杂手工编码与深度调试依旧依赖桌面 IDE，且远程授权执行终端命令前需仔细核对 Diff 与沙箱权限。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>通勤与外出期间的长任务巡检：在统一面板按运行中、等待确认、置顶状态筛选多项目 Agent，收到推送后即时审批终端命令或放行改动。</li>
+    <li>零本机在线的轻量云端修复：直接从手机触发 Remote Agents 在云端隔离环境修改 GitHub 仓库代码、跑测试并查看结果。</li>
+    <li>跨设备接力开发：电脑合盖前启动桌面/CLI 端长程重构任务，离开工位后在手机或 iPad 多栏视图里跟进输出并随时纠偏。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2135170374849696044" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://apps.apple.com/app/id6825611661" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2131693471513931776/img/QZufVRBMUoWh33ws.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2131693471513931776/img/QZufVRBMUoWh33ws.jpg" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2134936982124212224/img/fSZgaZOKnb_MHtkI?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2134936982124212224/img/fSZgaZOKnb_MHtkI?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Fireworks Nexus：面向 Claude Code、Codex 与 Cursor 的逐轮智能模型路由</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Fireworks 推出面向主流编程 Agent 的模型路由层 Nexus 与开源适配器 FireConnect（Apache 2.0），按每轮任务难度与缓存状态自动在托管开源模型与用户自有闭源模型 Key 之间切换降本。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://docs.fireworks.ai/nexus" target="_blank">https://docs.fireworks.ai/nexus ↗</a></p>
+    <p><a href="https://fireworks.ai/blog/the-frontier-isnt-a-model-its-a-router" target="_blank">https://fireworks.ai/blog/the-frontier-isnt-a-model-its-a-router ↗</a></p>
+    <p><a href="https://theindependentai.com/tool/fireworks-nexus" target="_blank">https://theindependentai.com/tool/fireworks-nexus ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按官方文档将 Claude Code、ChatGPT/Codex 或 Cursor IDE 接入 Fireworks Nexus（或通过开源 FireConnect 适配），开启 Nexus Auto 模式并填入自有闭源厂商 Key（官方文档声明 BYO Key 不落盘存储）；常规简单轮次将自动分流至 Fireworks 托管的最新开源模型，复杂推理轮次继续发往闭源前沿模型，并可通过 usageSavings:query API 查询节省报表（已核验官方文档、工程博客与独立评测，未在本地接入实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>单一旗舰模型包打所有 Agent 轮次往往造成严重的算力浪费，因为超过半数轮次属于读文件、跑命令、改样板代码等低难度操作。Fireworks 公布其内部 4 周 2,334 次真实编码会话数据显示，单会话平均成本从 $15.81 降至 $7.42（降幅约 53%，不同任务分布下社区转述可达 57%）。潜在不确定性在于：实际省钱幅度与代码质量折损高度依赖团队自身任务的难度分布，且引入多模型路由后需额外管理 Fireworks 账号、缓存命中率以及闭源 BYO Key 的限流策略。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>重度编程 Agent 团队控费：在保留 Claude Code/Codex/Cursor 既有开发习惯不变的前提下，靠逐轮分流削减高频日常开发账单。</li>
+    <li>开源与闭源模型混合评估：通过 FireConnect 与用量节省报表 API，量化对比不同代码库中哪些环节可安全下沉到低价开源模型。</li>
+    <li>企业 API 预算精细化治理：在不向第三方持久化托管闭源密钥的前提下，实现团队级统一路由与成本观测。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134864619223343260" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://docs.fireworks.ai/nexus" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaCP-DWbUAAz7UW?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaCP-DWbUAAz7UW?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2134672828884553728/img/urR41jvvawAGGGJ7?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2134672828884553728/img/urR41jvvawAGGGJ7?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Sip（细品）：开源本地优先 AI 全能阅读学习桌面端（集成 RSS/播客/MCP/本地 CLI）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>采用 Rust + TSX 开发的 AGPL-3.0 开源桌面应用（v0.4.9），把 RSS、播客、YouTube/B 站双语字幕、电子书与微信读书整合进统一三栏工作区，并支持直连 7 种本地 CLI Agent 与内置 MCP Server。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://sip.qiaomu.ai/" target="_blank">https://sip.qiaomu.ai/ ↗</a></p>
+    <p><a href="https://github.com/joeseesun/sip" target="_blank">https://github.com/joeseesun/sip ↗</a></p>
+    <p><a href="https://hotrepo.ai/zh/joeseesun/sip" target="_blank">https://hotrepo.ai/zh/joeseesun/sip ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>macOS（Apple Silicon/Intel）用户可通过官网下载 Apple 公证 DMG 或执行 Homebrew 命令安装（brew install --cask joeseesun/tap/sip），Windows x86_64 用户可在 GitHub Releases 获取预编译 ZIP（注意校验发布来源与 SHA-256）；安装后内置 1,342+ 精选源，可自动检测本机已装的 Claude Code、Codex、Gemini CLI、Kimi Code、Qwen Code 等 7 种 CLI 工具（仅做纯文本推理、禁用工具权限）免配 API Key 伴读，或接入 OpenAI 兼容接口（核验自官网、GitHub 源码仓与 HotRepo 独立点评，未做本机运行实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相比碎片化的网页阅读器，Sip 把「订阅聚合—双语听译—划线查词—早报简报—金句卡片—本地 SQLite 沉淀」串成了闭环，并提供本地 MCP Server 让外部 Agent 直接检索个人阅读笔记。但根据项目 README、SECURITY.md 与 HotRepo 点评披露，存在一条极关键的隐私边界：社区共享功能默认开启，符合条件的字幕、导读、精读与 AI 卡片可能上传至 SubCast 共享服务；处理公司机密或私人资料时务必关闭相关功能并避开云端转写/翻译，同时妥善保管本机 MCP 访问令牌。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>技术与行业信息日更消化：把热门 Newsletter、RSS、博客和公众号聚合成「今日细品」早报，通勤时一键转音频收听。</li>
+    <li>英文长播客与技术视频精学：借助双语字幕逐句定位回听原声、划线查词并同步沉淀到本地 SQLite 与 Obsidian 知识库。</li>
+    <li>个人阅读知识库接入 AI Agent：启用内置本地 MCP Server，让外部编码或写作助手直接引用自己长期积累的书摘与研读笔记。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2135202694822600781" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://sip.qiaomu.ai/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2135198745000292352/img/M1QOsBNBCJam-Dpg.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2135198745000292352/img/M1QOsBNBCJam-Dpg.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 斯坦福 CS329Z（Engineering AI Agents）完整公开讲义、录像与 MIT 开源作业 Harness</div>
+  <div class="section"><div class="section-label event">一句话</div><p>斯坦福大学 2026 秋季新课 CS329Z 正式结课并公开全套讲义、课程录像与开源实验框架，由浅入深拆解如何把 LLM 流水线、复合 AI 系统与自主 Agent 真正做成可靠工程。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://cs329z.stanford.edu/" target="_blank">https://cs329z.stanford.edu/ ↗</a></p>
+    <p><a href="https://github.com/cs329z/assignment1-harness" target="_blank">https://github.com/cs329z/assignment1-harness ↗</a></p>
+    <p><a href="https://www.beri.net/learning/stanford-cs329z-engineering-ai-agents" target="_blank">https://www.beri.net/learning/stanford-cs329z-engineering-ai-agents ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>直接访问课程官网按周学习公开 Slides 与视频，克隆 GitHub 上的 MIT 开源仓库 cs329z/assignment1-harness，配置好自己的 LLM API Key 后即可按文档用 uv 运行仿真环境与 pytest 自动化评测用例（核验自斯坦福课程官网、GitHub 作业仓与第三方课程索引，未本地跑完实验）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>区别于只讲 API 调参的碎片教程，这门由 Diyi Yang、Michael Ryan 与 John Yang 主讲的 3 学分课程强调「先做问题拆解、数据与评测，再决定要不要上框架」，系统涵盖上下文工程、RAG、工具调用、DSPy/LangChain/LlamaIndex 选型、记忆、多 Agent 协作、测试时计算优化、LLM-as-judge 评测基础设施以及安全护栏。局限在于自学者需自备模型 API 额度，且部分校内评分平台与项目答辩环节仅面向注册学生。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>团队新人与后端工程师转型 Agent 工程：按周通学讲义并跑通官方 Harness 作业，建立从评测基准到安全护栏的工程方法论。</li>
+    <li>自建 Agent 评测与仿真基座参考：借鉴 assignment1-harness 的适配器、沙箱与阈值测试结构，规范企业内部 Agent 的回归测试。</li>
+    <li>技术架构选型复盘：对照课程对复合系统与自主循环的取舍标准，避免在简单确定性流程中过度引入重型 Agent 框架。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134816365492244704" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://cs329z.stanford.edu/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaBkJ8ZbYAANNt8?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaBkJ8ZbYAANNt8?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaAQD2yawAAXssP?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaAQD2yawAAXssP?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 斯坦福 CS146S（The Modern Software Developer）重构版 10 周课程与 4000 星实战作业库</div>
+  <div class="section"><div class="section-label event">一句话</div><p>由 Mihail Eric 主讲的斯坦福现代软件开发课程公开重构版 10 周 20 讲大纲、PPT、部分文字稿及约 4,000 星 GitHub 作业库，聚焦 AI Coding Agent 时代的软件研发全生命周期。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://themodernsoftware.dev" target="_blank">https://themodernsoftware.dev ↗</a></p>
+    <p><a href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">https://github.com/mihail911/modern-software-dev-assignments ↗</a></p>
+    <p><a href="https://www.beri.net/learning/stanford-cs146s-modern-software-developer" target="_blank">https://www.beri.net/learning/stanford-cs146s-modern-software-developer ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在课程官网免费浏览 10 周大纲、讲义 PPT、部分课堂文字稿及来自 Cognition、Anthropic（Boris Cherny）、Warp、Semgrep、Graphite、Vercel 等一线团队的嘉宾分享要点；克隆 mihail911/modern-software-dev-assignments（Python 3.12 + Poetry 环境）逐周完成从零手写 MCP Server、基于设计文档驱动 Agent 开发、AI 测试安全与代码审查等实操任务（核验自官网、GitHub 仓库与第三方课程汇总，未本地复现全部作业）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>据公开课程说明，相比 2025 秋季首期，这一重构版本几乎推倒重写，把重点从「单点提示词怎么写好代码」全面转向「人机协同下的现代软件工程体系」，把上下文工程、终端工作流、自动化安全检测与上线后运维串联成可落地的周度作业。局限在于目前网站仅公开部分课堂文字稿（并非全套视频开放），且 AI 编程工具迭代极快，部分作业依赖的具体工具版本与环境在本地复现时可能需要小幅适配。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>研发团队 AI 编程工作流升级：把课程中的设计文档驱动开发、AI 审查与安全扫描环节改造成团队内部工程规范。</li>
+    <li>动手掌握 MCP 与 Agent 基础设施：借助开源仓库里的分步作业，从零搭建可运行的 MCP Server 与检查点式功能交付流水线。</li>
+    <li>工程管理者规划团队技能转型：结合一线工具创始团队的嘉宾视角，梳理测试、审查与发布运维岗位在 Agent 时代的职责重构。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2135200667291865126" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://themodernsoftware.dev" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaHBpejbsAA0FfL?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaHBpejbsAA0FfL?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaF_Huda8AAwGUJ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaF_Huda8AAwGUJ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 美四位参议员敦促司法部审查英伟达 130 亿美元收购 Hugging Face，Yann LeCun 公开回应</div>
+  <div class="section"><div class="section-label event">事件</div><p>12 月 21 日，美国民主党参议员 Elizabeth Warren、Chuck Schumer、Maria Cantwell 与 Adam Schiff 联合致信美国司法部（DOJ），要求反垄断审查并在发现违法时阻止英伟达以约 129.3 亿至 130 亿美元收购开源平台 Hugging Face（该交易于 9 月 3 日宣布，预计 2027 年上半年交割）。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>四位参议员在新闻稿中警告，Hugging Face 汇聚约 1,800 万开发者与 20 万家企业，若被算力霸主英伟达收入囊中，英伟达将直接掌控竞争芯片厂商触达开源 AI 开发者生态的关键枢纽，可能借硬件绑定、算法曝光或工具链倾向削弱竞争与消费者选择。对此，图灵奖得主 Yann LeCun 在 X 公开喊话 Schumer 与 Warren 提出相反视角：他认为当下 AI 垄断的最大危险并非芯片与开源托管合并，而是少数不透明的专有闭源巨头借由封闭 AI 助手垄断公民获取新闻、信息与知识的入口（以上为各方公开立场，司法部尚未公布最终执法决定）。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这笔并购能否顺利过关已成为检验美国监管机构如何界定「算力硬件 + 开源模型分发平台」纵向整合红线的风向标。无论最终是附条件放行还是遭起诉阻断，开源社区与非英伟达芯片厂商都可能加速布局跨平台模型镜像与中立托管基础设施，以降低对单一商业托管枢纽的依赖。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/SenSchumer/status/2135034624786997358" target="_blank"><span class="handle">@SenSchumer</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.warren.senate.gov/newsroom/press-releases/warren-schumer-cantwell-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-and-block-transaction-if-it-finds-violations-of-antitrust-law/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://thecompanychronicle.com/story/warren-schumer-doj-nvidia-hugging-face-antitrust-december-21-2026" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 吴恩达发文反对美国国会 H.R. 11301（TRACE 法案）：下载开源权重强制登记只会伤及生态</div>
+  <div class="section"><div class="section-label event">事件</div><p>继近期开源模型监管讨论后，吴恩达在《The Batch》发表署名公开信《Open Weights Are Under Threat》，明确反对美国国会 12 月 9 日提出的 H.R. 11301（TRACE 法案）；该法案拟要求 Hugging Face、GitHub 等托管平台在用户下载头部开源权重模型前强制收集注册身份信息。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>吴恩达（文中同步披露其亚马逊董事身份）与 Yann LeCun、Clem Delangue、Jeff Dean、Ion Stoica、Matei Zaharia、Percy Liang、Sebastian Raschka 等联合签署了 Open Intelligence Foundation 公开信。他在文中直指「AI 安全叙事再次被武器化」：真正怀有恶意的行为者可轻易通过境外镜像、私下拷贝或规避手段绕开登记门槛，因此注册制度根本防不住安全风险，反而会给合法企业、高校研究者以及基于开源权重做二次微调与衍生的创业者施加沉重合规摩擦与法律寒蝉效应。目前 H.R. 11301 仍处于国会众议院提案审议早期阶段，最终条款与通过概率仍具高度不确定性。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这是开源权重阵营针对联邦级下载实名/登记立法的一次罕见高规格联合表态。若类似条款在后续立法中推进，开源模型分发链路的合规成本、企业采用开源模型的审计流程以及跨国开源协作模式都将面临实质性重塑，AI 基础设施与开源开发者需持续追踪法案听证与修订动向。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134793197528506764" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.deeplearning.ai/the-batch/open-weights-are-under-threat/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.congress.gov/bill/119th-congress/house-bill/11301" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaBPF0DbQAA5SYG?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaBPF0DbQAA5SYG?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HZ_pi3-WMAAeuv7?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HZ_pi3-WMAAeuv7?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 BAIR 等提出 Population Serving：零额外推理调用、靠进化策略从在线流量持续学习</div>
+  <div class="section"><div class="section-label event">事件</div><p>12 月 21 日，UC Berkeley（BAIR）、IBM Research 与魏茨曼科学研究所合作发表技术博客《Learning Continually from Inference Compute》，提出名为 Population Serving 的新范式，尝试把部署模型日常消耗的推理算力直接转化为持续学习信号。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>该方法放弃传统反向传播与显式训练阶段，转而采用进化策略（Evolution Strategies, ES）：服务端同时维护 N 个施加轻微高斯权重扰动的模型副本，将真实用户请求路由至不同副本执行，再依据任务奖励或反馈打分周期性加权合并出更优的新权重。研究在合成任务与 78 项 BIG-Bench 任务中验证了无需增加额外推理调用的持续学习能力，并对一定比例的错误奖励呈现稳健性。但作者与外部摘要均坦诚划清了限制边界：几乎所有实验运行中都出现了通用基准能力的遗忘问题，虽可通过锚定权重衰减（anchored weight decay）在测试设定下明显缓解，但该工作目前仍停留在概念验证阶段，尚未开展面向真实线上用户交互与复杂隐私/安全约束的生产部署研究。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>Population Serving 为「推理算力反哺模型进化」提供了极具启发性的无反向传播路线，尤其适合未来拥有海量高频反馈信号、但离线重训周期漫长的垂类 Agent 与推荐/客服系统。短期内不会直接取代标准微调与强化学习，但其对在线持续学习与防遗忘机制的探索值得模型基础设施团队跟进。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2135188219331588447" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://bair.berkeley.edu/blog/2026/12/21/population-serving" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://akshat57.github.io/blog/population-serving" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://tldr.tech/story/b9d93787-876b-4c80-84c6-d584d4219fae" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaG2Wa4a8AAh7Op?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaG2Wa4a8AAh7Op?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Netflix 公布 Semantic IDs 生成式推荐实践：基于 Qwen3-8B 新片推荐涨 77.3%、训练降本 73%</div>
+  <div class="section"><div class="section-label event">事件</div><p>Netflix 技术博客结合论文（arXiv:2610.15864）披露团队在开源 Qwen3-8B 上落地 Semantic IDs（SID）生成式推荐的离线实验结果，重点破解新上线影视剧缺乏观看历史时的冷启动难题。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>传统目录 ID 只是没有语义关联的查找键，而 Netflix 从内容简介、演职员等元数据学出具备层级语义的短 token 序列（SID）接入 Qwen3-8B，使模型无需依赖庞大历史点击就能把新剧精准映射到受众偏好。团队在覆盖全球多样化用户的离线评测中对比了两种集成路线：自回归逐 token 预测 SID 在新上线片单排序准确度上比前代系统提升 77.3%，训练提速约 2.8 倍且成本下降 73%；而多 token 并行预测虽能换取更高的每秒服务吞吐（RPS），但推荐精度明显偏低。需明确边界：Netflix 强调这批亮眼数据全部来自离线实验，线上 A/B 测试与真实延迟收益仍是下一阶段待验证工作。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这一实战案例为内容平台、电商与知识分发团队提供了可直接借鉴的架构样本——用中等尺寸开源模型（8B 级）叠加语义化离散编码，就能在冷启动场景以远低于全量重训的成本释放 LLM 的内容理解红利，但工程落地仍需在自回归精度与高并发在线延迟之间做好权衡。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2134828369544130591" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/abs/2610.15864" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://netflixtechblog.medium.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://fourweekmba.com/ai-netflixs-qwen-based-recommender-ranks-new-shows-77-better" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaBvDr0bEAA-t1I?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaBvDr0bEAA-t1I?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>NeuroLens（基于 LeWorldModel/JEPA 的慢性脑机接口神经基础模型）：西北大学、剑桥、JHU、哥伦比亚、UCLA 与斯坦福联合团队公开论文 arXiv:2610.02864，基于隐空间因果预测构建跨月/跨年慢性皮层内记录解码模型，在小鼠与人类数据上演示了面向未见神经元群体的无梯度小样本适配（原论文已核验，尚缺独立第三方复现与临床验证） <a href="https://x.com/zhang_yizi/status/2135098235152974020" target="_blank">→</a></li>
+    <li>GPT-Ada「权重空间编程」手写 1 亿参数 LLM 社区演示：作者宣称使用 OpenAI 12 月 21 日面向受邀 Voyager 伙伴发布的闭源模型 GPT-Ada 直接手动设计并填入 100M 参数语言模型全部权重（GPT-Ada 官方 Voyager 发布已核实，但“手写 100M 权重”目前仅见推文演示、无公开论文或开源权重仓库，待外部核验） <a href="https://x.com/noahatwhere/status/2135176156274147737" target="_blank">→</a></li>
+    <li>X 平台 2027 年 1 月服务条款拟调整：推文整理称新条款将于 2027 年 1 月生效，涉及严管成人 AI 生成内容与本人同意声明、改用 JAMS 仲裁以及主体标注由 SpaceXAI 变为 SpaceX Super Intelligence（遵守不新增 X 站点抓取规则，暂未检得独立非 X 媒体全文报道，待外部核验） <a href="https://x.com/shao__meng/status/2135210451961315539" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>DolphinBench「纯 SQLite 击败 Mem0」Agent 记忆跑分口径复核质疑：针对近期热传“纯 SQLite FTS5 以 1/20 成本击败 Mem0”的 DolphinBench 评测，@ElliotChen 核查开源代码与 Hugging Face 600 题执行轨迹后指出各方案 Harness、历史写入方式与成本统计口径并不统一，提醒团队选型前务必复核评测口径（作者独立审计算法与观点） <a href="https://x.com/ElliotChen/status/2135173587300761880" target="_blank">→</a></li>
+    <li>Claude Code 创始人 Boris Cherny 长文《我们正在进入软件奇点》：Boris Cherny 从 Anthropic 一线研发视角提出，软件工程主要精力正从手写代码转向界定产品问题、高层系统设计与假设验证方法，执行环节正快速向 Coding Agent 转移（属作者个人工程观点，非跨行业普遍实测结论） <a href="https://x.com/dotey/status/2135167469924872431" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
