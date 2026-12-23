@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 06:16:53 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:56:14 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/23 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-23.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-23.html</guid>
+      <description>今日三条主线高度交织：一是开发者工作流从单一对话加速迈向跨工具迁移、端侧高速推理与自动化测试（Google Antigravity 推出 Claude Code 一键配置迁移，Liquid AI 开源无损树状投机解码 LFM3-DFlash2 与 Metal 4 引擎，微软用 Rust 重写终端测试框架 tui-test，Hugging Face OpenEvals 上线 100+ 本地量化模型 DeepSWE 实测榜，南京大学发布支持 Linux 与 Realtime API 的 MiniSkydive v0.2.0）；二是开源与开放科研正面回应闭源收紧（Mistral 成立开放科学实验室 ...</description>
+      <pubDate>2026-12-23T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/22 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-22.html</link>
