@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-24</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-24</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今日最大工程主线是「MoE 与多模态进入“按显存/延迟拆件运行”时代，而 Agent 评测开始戳穿“只过基础检查”的假繁荣」。从执行优先级看，Mac 开发者今天最值得先试的是 MIT 开源的 Inferrax（23 GiB 统一内存零 Swap 跑 95B MoE 并直连 Claude Code）与端云混跑的 WorkX，以及需要可审计本地长期记忆的 EverOS v1.8.0；有单卡 H100 服务器或语音业务需求的团队应立刻评估 Apache-2.0 统一语音模型 ZONOS3-Small；有大规模多模态集群的工程团队必读 Cloudflare TEPD 四段解耦实测与智谱 GLM-5.4 开放权重配方；同时，Salesforce 去中心化编码集群、BeyondDRC 模拟芯片压测与 AlienLab 反事实实验三份实证共同泼了冷水——多加 Agent、过了基础 DRC 或盲信开源多模态看图能力，并不自动带来可靠交付。
+
+本期 X List 采集为不完整（partial / 非全量）有界页面采样：实采 136 条 X 记录、29 位可识别作者、58 次 DOM 观察、50 次滚动，停止原因 bounded_list_observation；成员总数与逐成员覆盖未核验，未读到不代表无活动（另合入 48 条公开免登录补充源，含 HN 13、GitHub 15、HF 13、RSS 7，4 个 HNRSS 端点 502 降级，不改变 X 非全量属性）。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ GLM-5.4：智谱首个旗舰 Loop Transformer MoE 开放权重（754B 总参 / 32B 激活 / 1M 上下文）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>11 月 23 日 API 上线后，智谱于 12 月 23 日在 Hugging Face 开放 754B 参数 Loop Transformer MoE 权重，并配齐 Day-0 vLLM 与 SGLang 推理配方。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://z.ai/blog/glm-5.4" target="_blank">https://z.ai/blog/glm-5.4 ↗</a></p>
+    <p><a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank">https://recipes.vllm.ai/zai-org/GLM-5.4 ↗</a></p>
+    <p><a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4" target="_blank">https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议先在具备 Blackwell（单机 4×GB300 TP4 或 8×B300 TP8，配 NVFP4 KV Cache）或 AMD 8×MI350X/MI355X（DP8+EP8，FP8 KV Cache）算力的团队按 vLLM 配方拉取预览镜像 vllm/vllm-openai:glm54（或 ROCm 版）加载默认 ~780 GB MXFP8 权重。最小试跑可选取 20 道本团队仓库级长上下文跨文件改代码任务，以现役 DeepSeek-V4.1-Flash 或闭源旗舰为基线，对比单任务总耗时、Token 消耗与单测通过率；若出现单题推理超时或思考链发散即停止扩容并启用思考上限约束。无多卡集群的个人开发者建议先观望云端 API 或量化衍生版，无需强行自建（基于官方文档核验，编者未实机部署）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>架构上将 78 层解码器拆为 26 层前置 + 中间 28 层带门控渐进更新循环执行 2 次 + 24 层后置，配合 256 专家 top-8（约 32B 激活）与 MLA + DSA top-2048 稀疏注意力，在 1M 长上下文与泛化编码场景尝试以循环深度换算力效率。受益者是拥有高端 GPU 集群、希望私有化部署超长上下文代码大模型的企业研发与推理基础设施团队；消费级显卡或单卡用户完全不适用。局限很明确：权重 ~780 GB 部署门槛极高、需专用预览版推理引擎（Transformers 使用 glm_loop 实现），且官方在博客中主动披露模型容易陷入过长的“马拉松思考”循环，生产必须配合输出长度与思考预算护栏。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>私有化超长上下文代码库重构与跨模块缺陷排查（利用 1M 窗口与 DSA 稀疏注意力）。</li>
+    <li>企业推理平台基于 vLLM/SGLang 验证 Loop Transformer 与 MXFP8/NVFP4 组合的吞吐成本曲线。</li>
+    <li>对比闭源旗舰模型在多轮复杂工具调用下的思考开销与任务完成率。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://z.ai/blog/glm-5.4" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/zai-org/GLM-5.4" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ ZONOS3-Small（Zyphra）：Apache-2.0 开源 61B/3.9B 激活统一语音模型（TTS + 声音克隆 + 描述式 ASR + 音频理解）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>单模型打通高可控语音合成、零样本声音克隆、100+ 语种描述式转写与音频问答，Apache-2.0 开源并提供单卡 H100 CuTe DSL 服务引擎。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/Zyphra/ZONOS3-Small" target="_blank">https://huggingface.co/Zyphra/ZONOS3-Small ↗</a></p>
+    <p><a href="https://github.com/Zyphra/ZONOS3-Small" target="_blank">https://github.com/Zyphra/ZONOS3-Small ↗</a></p>
+    <p><a href="https://www.zyphra.com/our-work/zonos3-small" target="_blank">https://www.zyphra.com/our-work/zonos3-small ↗</a></p>
+    <p><a href="https://huggingface.co/docs/transformers/main/model_doc/zonos3_small" target="_blank">https://huggingface.co/docs/transformers/main/model_doc/zonos3_small ↗</a></p>
+    <p><a href="https://note.com/xenoah_memo/n/n9605baa9859d?hl=en" target="_blank">https://note.com/xenoah_memo/n/n9605baa9859d?hl=en ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>有单张 NVIDIA H100 80GB（需 sm_90a 与 CUDA 12.8 驱动 570+）的团队，可直接用仓库推荐的 uvx 拉起 zonos3-serve（默认 q8 精度约占 73 GiB 显存，或加 --precision nvfp4 压至 ~40 GiB），通过 OpenAI 兼容接口调用 /v1/audio/speech 与 /v1/audio/transcriptions。最小试跑可用 5 段含中英混说、停顿与背景音的 30 秒真实客服/播客音频，对照 Whisper-Large-V3 与现有商用 TTS 测算首音频延迟（厂商单流报 70 ms p95）、描述式标签准确度与语音自然度；若 16 路并发延迟超过业务实时阈值（&gt;500 ms）或中文专有名词错读率过高则先停留于离线配音。只有 Mac 或消费级显卡的团队应继续使用端侧 ZONOS3-Mini 或托管 API（基于官方卡、代码仓与独立评测核验，未实机测试）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>底层采用 48 层 Gated DeltaNet + 全局注意力混合 Latent-MoE（256 专家 top-8，3.9B 激活）配 44.1 kHz 10 码本 ZAC-1 编解码器，把音色设计、65 类非语音标签、多达 16 角色对话脚本和结构化 YAML/JSON 描述式 ASR 全部收进 Prompt 控制。厂商公开在 ZTTS2-Eval 35 语种 Clean 拿下 4.84% WER（中英 2.52%）、Open ASR 多语榜排名开源第一（总榜第三），配 Qwen4-35B-A3B 在 Big Bench Audio 达 99.1%，且同步开源数据集与 SGLang/Transformers Day-0 支持。受益者是语音 Agent、有声剧/配音工作室与自托管实时客服团队；痛点与限制也同样突出：独立评测指出虽然名叫 Small，但原生推理硬门槛仍是服务器级 H100（bf16 需 2 卡 H100），且完整技术报告尚未释出，部分极端口音与商用合规审核仍需团队自测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>低延迟语音 Agent 后端：一套 OpenAI 兼容服务同时承接带情绪/背景音标注的 ASR 与流式增量 TTS（3 个词即可起播）。</li>
+    <li>多角色播客、有声书与游戏 NPC 配音：通过文字捏声或参考音频克隆，用行内标签控制笑声、气口与停顿。</li>
+    <li>客服质检与音频结构化分析：直接用系统提示词把录音转为含说话人、情绪、语速与环境音的 JSON/YAML 卡片。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2135659023462711339" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/Zyphra/ZONOS3-Small" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Inferrax（MIT）：纯 Rust + Metal 4.1 苹果芯片推理引擎，23 GiB 统一内存零 Swap 跑 95B MoE</div>
+  <div class="section"><div class="section-label event">一句话</div><p>零 Python/MLX/llama.cpp 依赖的 Apple Silicon 原生引擎，靠只读 mmap 与硬上限专家槽位池把 95B MoE 塞进 32–36 GiB 内存 Mac 并直连 Claude Code。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://inscraper.com/story/6378/inferrax-a-rust-and-metal-4-1-engine-that-runs-a-95b-moe-in-about-23-gib-on-a" target="_blank">https://inscraper.com/story/6378/inferrax-a-rust-and-metal-4-1-engine-that-runs-a-95b-moe-in-about-23-gib-on-a ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>持有 32–64 GiB 统一内存 Apple Silicon Mac（特别是 M5 Pro/Max，Metal 3+ 机型亦可自动回退）的开发者，克隆仓库执行 cargo build --release --locked 后，直接指向本地已有的 MLX SafeTensors 权重启动服务（例如设置 --quant mxfp4 --expert-cache-mib 19456 --port 8085），再把 ANTHROPIC_BASE_URL 指向本机 8085 端口并配置本地 Key 即可直连 Claude Code。最小试跑建议拿 10 轮超过 4K 上下文、切换不同文件类型的真实编码对话对比现有 Apple MLX 或 llama.cpp，重点记录活动监视器物理内存、Swap 是否维持 0 B 以及长会话后半段吐字速度；若多主题切换引发频繁 SSD 缺页导致速度掉至 15 tok/s 以下，则留在 35B 级常规驻留模型（基于仓库与独立分析核验，未本机实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>大型 MoE 每生成 1 个 token 仅激活不到 2% 专家（如 Mistral-Large-5-95B-A7B 仅 10/512），传统运行时全量载入在 MLX 上吃掉 42.6 GiB 并在 64 GiB 机器上仍触发 5.2 GiB Swap；Inferrax 用 ~0.8 ms Metal 路由提前触发多线程异步读盘，并用硬上限 SLRU GPU 槽位池锁住热专家，作者自测在 M5 Max 上 95B MoE 达 91.1 tok/s、Qwen4-35B-A3B 配 MXFP4 DFlash2 投机解码达 275 tok/s 且保持 0 Swap。受益者是想在 32–36 GiB 笔记本上离线跑超大 MoE 代码模型的 Mac 开发者；独立媒体同时提醒三大边界：仅支持 Apple Silicon macOS、仅纯文本推理（多模态附件会被归一为占位符），且目前全部基准均为作者 128 token 贪心解码自测，长上下文与高随机性采样下的专家缓存命中率尚缺第三方复现。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在 32–36 GiB 内存 MacBook Pro 上本地托管 95B MoE 模型，免 Swap 驱动 Claude Code 或本地 OpenAI SDK。</li>
+    <li>零 Python 运行时依赖的离线代码补全与长文档私有审查，避免 macOS 内存膨胀拖死系统。</li>
+    <li>测试 MXFP4/NVFP4 实时加载量化与 DFlash2 投机解码在 Apple M5 NAX 矩阵单元上的本地吞吐上限。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://inscraper.com/story/6378/inferrax-a-rust-and-metal-4-1-engine-that-runs-a-95b-moe-in-about-23-gib-on-a" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/erfanzar/inferrax" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Skyfall（MIT）：全本地端侧 macOS 控屏 Agent（Gemma 4 E2B + Apple Neural Engine + 动作预览门禁）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>4 天斩获 1,876 星的纯 Swift 菜单栏控屏 Agent，全部截屏、语音与规划在 Mac 端侧进程内完成，默认先预览确认再操作并支持 MCP。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://skyfallmac.github.io/" target="_blank">https://skyfallmac.github.io/ ↗</a></p>
+    <p><a href="https://hotrepo.ai/PycKamil/skyfall" target="_blank">https://hotrepo.ai/PycKamil/skyfall ↗</a></p>
+    <p><a href="https://dailylaunch.org/p/skyfall" target="_blank">https://dailylaunch.org/p/skyfall ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>需 Apple Silicon Mac 且系统升级至 macOS 27 及以上；下载 v0.3.0 Release 或本地 Swift 6.4+ 源码构建，首次引导将下载约 3.2 GB 微调 Gemma 4 E2B Core AI 模型（按 config/models.lock 校验哈希）与可选 500 MB Parakeet TDT 语音模型，授予辅助功能与录屏权限。最小试跑务必先停留在默认 Preview（Just Show Me）模式，用 CLI 的 skyfall act &quot;open the downloads folder&quot; 或 5 条高频 Finder/浏览器非破坏性指令测试识别率与响应耗时，确认每步建议动作与权限范围均准确后再对单一低风险应用开启 Live 模式；若在非标准自绘 UI 窗口频繁误点或冷启动编译耗时难以接受，建议保持预览或暂缓日常接管（基于仓库、官网与独立评测核验，未实机测试）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>不同于把屏幕帧实时推上云端的控屏工具，Skyfall 硬性拒绝一切云端与非 loopback 端点，用进程内 liblitert-lm.dylib 直跑 ANE 模型，先过规则层与辅助功能树、缺失控件才回退截图视觉定位；架构上内建 Preview 默认、按应用授权、不可逆操作强制确认、物理接管即停与 20 步上限，并支持通过 Settings → Agents 暴露 MCP 给 Claude Code 等外部代理调用。受益者是重视屏幕隐私、愿意尝鲜端侧 Computer Use 与 MCP 桌面桥接的 Mac 极客；不适合追求稳定生产自动化的办公用户——项目明确标注 Alpha、依赖 nightly LiteRT-LM 与 macOS 27+、首次冷加载编译约 25 秒，且官网 336 ms 语音中位响应与云端对比采用了不同机型和回放延迟，并非同机严格对照。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>本地隐私敏感窗口（财务、个人文档、内网后台）的辅助定位与“先看建议再放行”半自动操作。</li>
+    <li>开启内置 MCP 服务，作为 Claude Code 等终端编码代理在 macOS 上读取窗口状态和执行受控 UI 操作的本地桥接层。</li>
+    <li>端侧 Computer Use 研发团队参考其“规则层 → 辅助功能树 → 端侧 VLM 视觉回退”级联低延迟设计。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://skyfallmac.github.io/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/PycKamil/skyfall" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ FlashCUA（CMU L3 实验室）：免训练 7 项工程栈，让开源 VLM 在单卡 B300 实现 ~100ms 实时控屏</div>
+  <div class="section"><div class="section-label event">一句话</div><p>卡内基梅隆大学 L3 实验室开源整套实时电脑操控工程栈，不重训权重即可让现成开源 VLM 反应速度达到 OpenAI Skydive 的约 2 倍，同时公开了准确率与成本取舍。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://cmu-l3.github.io/blog/2026/flashcua/" target="_blank">https://cmu-l3.github.io/blog/2026/flashcua/ ↗</a></p>
+    <p><a href="https://github.com/Pranjal2041/FlashCUA" target="_blank">https://github.com/Pranjal2041/FlashCUA ↗</a></p>
+    <p><a href="https://ai-on-x.takushio2525.com/en/articles/20261223-flashcua-realtime-computer-use-open-vlms" target="_blank">https://ai-on-x.takushio2525.com/en/articles/20261223-flashcua-realtime-computer-use-open-vlms ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>无 GPU 开发者可先在 Linux x86-64 上按 README 运行零 GPU 坐标闭环自检（live/net/build.sh + python tools/check_desktop.py --out .build/demo），检查 4 组配置是否精准命中绿色条带 (511, 413) 以理解其 RIL 解析与传输架构；需真模型实测的团队可在 Modal 租用 1×B300（约 $9/小时，测试完毕务必执行 live/serve.sh stop 防止持续计费）加载自备 Qwen4-35B-A3B NVFP4 权重，在独立 Xvfb 虚拟桌面跑 10 个日常浏览器/表单任务，记录端到端延迟与点击偏差（若准确率不足 80% 或点击偏移超 20px 即回退慢思考模型）。面向普通办公用户当前直接观望即可，不建议用于生产桌面（基于官方博客、GitHub 与独立评测核验，未实机测试）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它把实时控屏瓶颈拆解为 7 项可复用工程模块——极简 RIL 动作语言（单次点击从 ~50 token 压到 &lt;10 token 且边生成边执行）、QUIC 持久连接仅传变化图块/HEVC 视频、魔改 vLLM 在指令到达前预读屏幕帧并利用空档压缩历史截图、自定义 CUDA 核结合 4-bit 与多 token 投机解码。Aim Trainer 30 目标实测 Qwen4 均耗 219 ms 对比 Skydive 504 ms。但独立评测与官方 README 同时给出了必须正视的短板：在 OSWorld-50 复杂任务上 FlashCUA+Qwen4 得分 75.8%（中位 6.36s、均值 16.1s），显著落后 Skydive 极速模式的 88.3%（均值 13.0s）；DeepSeek-V4.1-Flash 与 Inkling 2 Small 存在约 40 像素垂直点击偏移；更关键的是仓库目前未附开源许可文件，且 Live 指南明确警告共享密钥走未加密 TCP、不校验服务端证书且默认保存截图与提示词，仅限隔离测试环境研究借鉴。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>Computer Use 基础设施团队借鉴其 RIL 紧凑动作协议、QUIC 增量传图与 vLLM 帧预填补丁，改造自有控屏链路延迟。</li>
+    <li>在独立 Xvfb 沙盒中复现并对比开源 VLM（Qwen4 / DeepSeek-V4.1-Flash）的反应速度与坐标精度权衡。</li>
+    <li>面向低思考、高频点击交互原型（如网页导览或游戏反应测试）验证 ~100–200 ms 级端到端交互闭环。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2135620653034185095" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://cmu-l3.github.io/blog/2026/flashcua/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaM_mqoXEAAL_KS?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaM_mqoXEAAL_KS?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ EverOS（Apache-2.0，v1.8.0）：Markdown 为唯一真源的本地优先 Agent 记忆运行时与跨工具插件层</div>
+  <div class="section"><div class="section-label event">一句话</div><p>将全部对话、轨迹与知识以可 Git 管理的明文 Markdown 落盘，自动级联同步本地 SQLite + LanceDB，现已迭代至 v1.8.0 并打通多款主流编码 Agent。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/EverMind-AI/EverOS" target="_blank">https://github.com/EverMind-AI/EverOS ↗</a></p>
+    <p><a href="https://github.com/EverMind-AI/EverOS/releases" target="_blank">https://github.com/EverMind-AI/EverOS/releases ↗</a></p>
+    <p><a href="https://evermind.ai/everos" target="_blank">https://evermind.ai/everos ↗</a></p>
+    <p><a href="https://www.marktechpost.com/2026/06/29/meet-everos-an-open-source-markdown-first-agent-memory-runtime-with-hybrid-bm25-vector-retrieval-and-self-evolving-skills" target="_blank">https://www.marktechpost.com/2026/06/29/meet-everos-an-open-source-markdown-first-agent-memory-runtime-with-hybrid-bm25-vector-retrieval-and-self-evolving-skills ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>需要 Python 3.12+；零 API Key 可先执行 uv pip install everos &amp;&amp; everos demo 体验本地记忆提取可视化；真实接入可配置一个 OpenRouter/OpenAI 兼容 Key 启动 everos server start，挂接 Claude Code 插件、Hermes、OpenClaw 或 MCP 客户端。最小试跑可导入 20 段真实项目决策对话，先验证人工直接编辑 .md 文件后级联索引是否实时生效，再以“跨 5 个会话召回特定约束与提炼 Skill”为测试集，对比纯系统提示词或裸向量库；若混合检索命中率或离线提炼的 Skill 噪声过高则仅保留其 Markdown 归档与关键词检索（基于仓库、Release Notes、官网与 MarkTechPost 评测核验，未本机实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它避开了重型 MongoDB/ES/Redis 运维，把可读可 diff 的 .md 设为唯一真源（文件改动自动触发索引重同步），并将用户侧（episodes/profile）与 Agent 侧（cases/skills）彻底分离，支持按 user_id/agent_id/app_id/project_id/session_id 正交隔离；最新 v1.8.0 补齐了跨站 Origin 与 file:// 目录白名单安全收口、1-bit 向量索引重排（4 核 8G 169k 条记忆混搜从 &lt;4 提至 14–16 QPS）、原始输入防重切日志与可选 MemTrace 执行图追踪。受益者是希望跨多个 AI 工具共享可控长期记忆的开发者与中小团队；限制在于 94.61% LoCoMo / 94.00% LongMemEval 等高分均属厂商自测口径，推文展示的声纹/视频多模态场景在开源端需安装 everos[multimodal] 并外接多模态模型与 LibreOffice（Office 文件），且固定版 LanceDB 0.34 在 60 秒默认 optimize 周期前存在新写入关键词短暂不可见特性。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>为 Claude Code、Hermes、Codex、OpenClaw 挂载统一本地 Markdown 记忆库，直接用 Obsidian 或 Git 审阅/回滚 Agent 记忆。</li>
+    <li>多 Agent / 多项目工作流利用五维正交作用域隔离不同客户与项目的知识，同时沉淀跨会话可复用 Skill。</li>
+    <li>开启可选 MemTrace（everos[memtrace]）排查 Agent 记忆召回遗漏与边界切分问题。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/ElliotChen/status/2135692819004342700" target="_blank"><span class="handle">@ElliotChen</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/EverMind-AI/EverOS" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaN_sT7bAAAkkxA?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaN_sT7bAAAkkxA?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaN_txfacAAqT-A?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaN_txfacAAqT-A?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaN_veIaAAA12dP?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaN_veIaAAA12dP?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaN_xZOaQAAVn5c?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaN_xZOaQAAVn5c?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2133049240343683072/img/eNMddJzLP59ZBTKA?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2133049240343683072/img/eNMddJzLP59ZBTKA?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ iris-360 Dev（Speridlabs）：9B 开放权重 3K 等距柱状 360° 全景图生成模型（16GB 显存可跑）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>基于 FLUX.2 [klein] 9B 微调的开源权重全景图模型，输入文字或照片直接生成 5.1MP 等距柱状 360° 天空盒，默认 8-bit 仅 9.2GB 且 16GB 显存即可运行。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/speridlabs/iris-360" target="_blank">https://huggingface.co/speridlabs/iris-360 ↗</a></p>
+    <p><a href="https://speridlabs.com/research/iris-360" target="_blank">https://speridlabs.com/research/iris-360 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>持有 16GB 及以上显存显卡（如 RTX 5080 / 3090 / 4090 / 5090）的创作者可从 Hugging Face 拉取默认 8-bit 权重（9.2 GB，免下 18.2 GB 全精度版），或先到 Speridlabs 平台免费试跑 fast 模式（厂商报 H100 10 秒、RTX 5090 25 秒、RTX 5080 约 1.6–2.3 分钟且需最高 25.5 GiB 系统内存）。最小试跑可输入 5 组室内/室外建筑场景提示词与参考照，在任意 360° 查看器中重点检查左右接缝连续性与天顶/天底极点畸变，对照既有 HunyuanWorld 1.0 或 DiT360；若业务需要可漫游真 3D 网格或商用 API 托管则不宜作为最终生产引擎（基于 HF 模型卡与研究页核验，未实机测试）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相比同类 1.8–2.1 MP 开源全景模型，iris-360 Dev 输出分辨率拉到 5.1 MP（3K），官方 160 提示词双随机种子程序化评测显示其在 Q-Align、MUSIQ 等多项图像质量指标及极点瑕疵率（2.8%）、可见接缝率（1.2%）上领先 HunyuanWorld 1.0、DiT360 等基线。受益者是独立游戏美术、VR/XR 场景原型、室内外环境贴图（HDRI/Skybox）制作者与个人研究团队；必须看清两道硬边界：一是许可为「非商业开源权重协议」（叠加 FLUX.2 klein 基础协议，禁止将模型用于商业托管、API 服务、付费代工或内嵌商业产品，但个人非商业合规生成的全景图本身允许出售和使用）；二是产出为 2D 等距柱状天空盒而非真 3D 几何体，全景编辑与修复能力仅留存在闭源 Pro 平台。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立游戏与 Unity/Unreal/Blender 场景快速生成低接缝 360° 天空盒与环境光照参考背景。</li>
+    <li>建筑、展陈与空间设计团队输入实景参考图快速生成 360° 氛围预览方案。</li>
+    <li>VR/WebXR 交互原型低成本批量制作 3K 球面全景底图。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2135785649055858790" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/speridlabs/iris-360" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2135785408491593728/img/JvXHF43sxl_ZwVDx.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2135785408491593728/img/JvXHF43sxl_ZwVDx.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Ideogram 4.6 Layerize：将成品海报/广告一键拆解为透明前景 PNG + 补全底图 + 可编辑 SVG 文字层</div>
+  <div class="section"><div class="section-label event">一句话</div><p>面向成品平面设计的图像拆层 API 模型，自动或按自然语言指令把单张扁平图片拆为带投影的透明对象层、无痕补全背景与匹配字体的可编辑 SVG 文本层。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://runware.ai/docs/models/ideogram-4-6-layerize/guides" target="_blank">https://runware.ai/docs/models/ideogram-4-6-layerize/guides ↗</a></p>
+    <p><a href="https://www.segmind.com/models/ideogram-4.6-layerize" target="_blank">https://www.segmind.com/models/ideogram-4.6-layerize ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>可通过 Runware（支持 Zero Data Retention 零数据留存）或 Segmind API 直接接入，传入扁平海报 image URL 并开启 editable_text；空白 prompt 走自动拆层，精细控制时在 prompt 中逐一指明需分离的主体、保留阴影及需提取的文案，返回 JSON 图层文档（含画布信息、由底到顶各透明 PNG 与 SVG 文字层）。最小试跑选 5 张带多层叠字与产品阴影的电商主图或活动海报，评估拆层后直接改字/换商品/多语种本地化的返工时间，与设计师手工 PSD 抠图修底对照；若单张拆出图层过多（按 $0.04/图 + $0.03/前景层封顶 $0.94 估算）或中文字体匹配度不达标则仅用于外语/纯物体拆层（基于 Runware 与 Segmind 文档核验，未实测 API）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>过去生成式设计最大的落地断层是“出图即死图”——改一个折扣数字或换语言就得重抽卡；Ideogram 4.6 Layerize 直接把逆向工程做成结构化 JSON 接口，在保留物体投影的前提下补全背景，并把文案还原为带字号、颜色、位置与嵌入字体的 SVG 层，方便 Agent 或设计自动化流水线做二次排布。受益者是跨境电商、多语种投放团队与 AI 设计 Agent 开发者；局限是闭源按次计费、非本地权重，且官方指南明确提示若 prompt 仅列出物体名而未要求提取文字，系统可能把文字留在背景层，需要规范 Prompt 模板，中文复杂艺术字体的还原稳定性也需按样本实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>跨境电商与营销素材多语种本地化：保留原海报构图与产品投影，仅替换 SVG 文字层快速出多国版本。</li>
+    <li>AI 广告工作流自动化换品与改版：把成品 Banner 拆层后替换商品主体、隐藏元素或重排不同比例尺寸。</li>
+    <li>设计协作 Agent 接管“已有图片微调”需求，打破传统文生图无法精准局部改字的死结。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2135600380725858513" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://runware.ai/docs/models/ideogram-4-6-layerize/guides" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2135599943809396736/img/kUVSZt4q2ZcNvd9Y.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2135599943809396736/img/kUVSZt4q2ZcNvd9Y.jpg" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2135427340821835776/img/NgkuLLW8B8acRyCG?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2135427340821835776/img/NgkuLLW8B8acRyCG?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ WorkX（高德 AMAP-ML）：端云协同混合路由隐私优先 Mac 桌面 Agent（HF 日榜 #2）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>高德团队发布并开源论文的桌面办公与开发 Agent，在同一段对话内按轮次复杂度自动切换本地 MLX 与云端模型，在 9 组办公开发任务中省下 42.61% 云端 Token。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/AMAP-ML/WorkX" target="_blank">https://github.com/AMAP-ML/WorkX ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>持有 Apple Silicon Mac（需 macOS 26 及以上）的用户可从 GitHub Releases 下载 WorkX 0.1.0 .dmg 安装包并粘贴发布页激活码，在「设置 → 模型」中下载内置本地 MLX 模型（LFM3-1.7B 或 MiniCPM-V 4.7）并按需配置免费云端通道（Kilo Free/OpenCode Free/OpenRouter）、自有 API（OpenAI/Anthropic/百炼/DeepSeek）或订阅账号。最小试跑选取一份含敏感数据的本地 Excel 销售报表分析任务，先测试常规解释轮次是否留在端侧离线执行、复杂跨表同比计算是否无缝带上下文升级云端，并核对实际生成 Word/Excel/PPT 排版与云端消耗账单；若任务高度依赖 Windows 环境或本地 16GB 以下内存运行 MiniCPM-V 4.7 卡顿，则等待 Windows 版或改用纯轻量模型（基于 HF 论文页与 GitHub 文档核验，未安装实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它切中了桌面 Agent“全走云端又贵又泄密、全走端侧又做不好长程复杂任务”的两难，核心设计是在共享执行历史之上为本地与云端维护各自适配 Token 预算的工作上下文，实现跨模型无缝接力而不用重头喂对话；同时内置文档/表格/PPT/PDF 并排预览、Skill 定时任务与 MCP 接入。厂商自测显示使用 MiniCPM-V-4.7-35B-A3B 混跑比全云降费 38.05%、办公任务 Excel 美观度平均排名领先 Codex/WorkBuddy，且平均 Token 较 Codex 少 12.68%。受益者是常处理本地敏感文档与 Office 交付物的 Mac 职场人及开发者；局限在于当前仅支持 Apple Silicon macOS 26+、需发布页激活码（且核心客户端以 .dmg 安装包形态分发，并非完整开放桌面客户端源码），评测数据来自团队自测且 Windows 版仍在开发中。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>敏感财务/运营本地文档离线初读与草稿修订，仅在跨表建模或复杂编程环节按需路由云端模型。</li>
+    <li>对照多份 PDF/表格/网页资料批量产出带图表的 Word/Excel/PPT，并在侧栏直接预览校对。</li>
+    <li>把周期性周报整理、网页资料收集固化为定时 Skill 并通过 MCP 联动外部内部系统。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/AMAP-ML/WorkX" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/papers/2612.36899" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Nested-MoE（复旦大学）：一次轻量蒸馏，将单个预训练 MoE 导出为多档显存预算的嵌套模型家族</div>
+  <div class="section"><div class="section-label event">一句话</div><p>针对 MoE“单 Token 激活少但全部专家常驻显存”的痛点，仅需 125 步联合蒸馏即可把同一预训练 MoE 按需裁切导出为适配多档 GPU 显存的严格嵌套子模型。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/Transl9/Nested-MoE" target="_blank">https://github.com/Transl9/Nested-MoE ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>适合拥有多档异构 GPU 卡池（如同时维护 24GB/48GB/80GB 推理节点）的算法与部署团队。按仓库 docs/TRAINING.md 准备离线教师回复，先在目标冻结 MoE 上跑第一阶段重校准反向专家排序，再执行 125 步验证器保护联合蒸馏，随后按各档显存直接导出不同专家数的完整子模型（如 64/128/256 专家），并可参考仓库已放出的 Hugging Face 模型集合先行评估。最小试跑可在 Qwen3.5-35B-A3B 或 Qwen4-35B-A3B 的 128 专家半容量档位上跑本团队 50 条业务评测集，对比原始全量权重与常见静态剪枝/INT4 量化；若业务垂类推理掉点超过 3% 则保留更高专家比例档位或直接量化（基于 HF 论文与 GitHub 仓库核验，未实机训练）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它不破坏预训练投影矩阵宽度（比宽度切片超网恢复后高 10–36 分），保持完整专家结构与每 Token 相同激活数，并且独创“验证器保护”梯度门控——当小预算子模型在某题已通过验证时，阻断大子模型对重叠专家的直接梯度覆写，避免大小模型互相打架。论文跨 Qwen、GLM、DeepSeek 7 款多模态 MoE 与 9 项基准测试显示：Qwen3.5-35B-A3B 砍半专家省 45.9% BF16 显存仍保 97.1% 均分，DeepSeek-V4.1-Flash 降 134.5 GiB（28.8%）显存仍保 98.4%，最新还补测了 Qwen4-35B-A3B 跨 15 个档位（含 7 个训练未采样尺寸）。受益者是模型压缩与多终端/多档显存部署团队；限制在于需额外离线教师响应与轻量蒸馏算力，且蒸馏前纯排序阶段在 Qwen3.8 与 GLM 上并非全面领先所有基线（NAEE/RAZOR 分别占优）。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>为单卡工作站、双卡节点与集群节点从同一开源 MoE 基座统一产出多档显存版本，避免逐档重训与重复存储。</li>
+    <li>与量化（FP8/INT4）正交叠加，进一步把 35B+ 或百 B 级 MoE 压进受限显存卡。</li>
+    <li>推理成本优化实验：针对特定业务容忍度快速探索“专家保留比例—显存—精度”帕累托前沿。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/Transl9/Nested-MoE" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/papers/2612.37744" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Roll-JEPA（天津大学）：20M 轻量机械臂策略开源代码，附第三方空间泛化失效率反例警示</div>
+  <div class="section"><div class="section-label event">一句话</div><p>单张 RTX 5090 两小时训练的 19.88M 推理参数轻量策略在 40 个 LIBERO 任务报出 96.70% 高分并拓展多仿真基准，但独立复现同时揭开了“高分不等于空间泛化”的关键真相。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/teee000/Roll-JEPA" target="_blank">https://github.com/teee000/Roll-JEPA ↗</a></p>
+    <p><a href="https://jepa.fyi/zh/pulse/roll-jepa-libero" target="_blank">https://jepa.fyi/zh/pulse/roll-jepa-libero ↗</a></p>
+    <p><a href="https://www.promptfission.com/posts/roll-jepa-20m-robot-policy-ablation-row" target="_blank">https://www.promptfission.com/posts/roll-jepa-20m-robot-policy-ablation-row ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>具身智能研究者无需立即下载 16GB+ ModelScope 数据，可先按 jepa.fyi 提供的纯 CPU 结构脚本检视 ResNet-18 + 注意力适配器 + 16 步预测/9 步执行前向图；若要复现 LIBERO 训练，须严格对齐 MuJoCo 3.3.7 + robosuite 1.4.1 + Gym 0.26.2 并预留 40 GiB 渲染磁盘空间。最小试跑务必把“LIBERO-PRO 物体位置交换 / 外观扰动”纳入必测验收，而非只盯原版 40 任务均值；若业务需求是开放环境或语言指令泛化，当前建议仅作轻量行为克隆基线参考，不直接上真机部署（基于仓库与两家独立分析核验，未实机训练）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>这是一条兼具“可复现小模型基线”与“防基准幻觉教材”双重价值的条目。积极面是它证明了不到 20M 参数的 ResNet-18 轻量策略（部署期直接丢弃未来预测器）只需 2 小时单卡训练就能把 40 项 LIBERO 做到极高成功率，作者新推文也给出了 LIBERO-Plus/RoboTwin 2.0/Meta-World 的新扩展数字。但独立拆解（PromptFission 与 jepa.fyi）扒出了两个硬核真相：一是作者自带消融表显示关掉 JEPA 未来预测损失后仍高达 95.40%（JEPA 仅带来 +1.30 pp / 26 次成功，甚至小于同配置不同 epoch 间的 1.55 pp 波动）；二是社区复现（openhe-hub）在原场景拿 95.35%，可一旦在 LIBERO-PRO 中交换物体位置成功率便断崖跌至 0.50%–0.85%（&lt;1%）。此外仓库目前未释出预训练权重与开源许可文件，且策略仅接收固定任务 ID、不支持自然语言指令。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>具身算法团队用极低算力（单 RTX 5090 约 2 小时）搭建轻量多任务机械臂行为克隆与潜在预测对照基线。</li>
+    <li>作为机器人策略评测防坑样本：强制在自家训练管线中加入位置交换与外观扰动 OOD 压力测试。</li>
+    <li>研究无 EMA/无 stop-gradient 条件下动作监督如何防止表征坍缩的极简教学代码库。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/teee0w0/status/2135735476380381533" target="_blank"><span class="handle">@teee0w0</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/teee000/Roll-JEPA" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaOoF4gbIAAmbW3?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaOoF4gbIAAmbW3?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Claude 移动小组件（iOS / Android）：Opus 5.6 定制风格并直达锁屏、控制中心与操作按钮</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Claude 手机端推出自然语言自定义小组件 Beta，支持让 Opus 5.6 按指定审美定制外观，并扩展至锁屏、控制中心与 iPhone 操作按钮。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://claude.com/resources/articles/make-widgets" target="_blank">https://claude.com/resources/articles/make-widgets ↗</a></p>
+    <p><a href="https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios" target="_blank">https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>需 Claude Pro/Max/Ultra 付费订阅并更新 App 至最新版，系统门槛为 iOS 26.4+ 或 Android 12+；在移动应用内向 Claude 描述想要追踪的信息与视觉风格（如极简天气/日程/城市/摄氏华氏切换），生成后添加到主屏、锁屏、控制中心或操作按钮。最小试跑建议先建 1 个非高频刷新的个人日程或重点提醒小组件观察 48 小时，重点核查套餐额度消耗速度与信息准确度；若发现后台刷新悄悄吃掉编码/工作主配额，应调低刷新频率或直接移除（基于官方博文与 Help Center 指南核验，未真机实测）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它把移动端大模型从“打开 App 聊天”推进到“系统级常驻入口 + 对话生成个性化微组件”，减少了日常碎片信息查询的启动摩擦。受益者是重度 Claude 移动端付费用户；Help Center 同时暴露了 4 个容易踩坑的真实限制：小组件每 15–60 分钟后台刷新且单组件上限 30 次/天，「即便 App 关闭也会计入你的套餐用量配额」；数据仅存设备本地，登出即清空且不同步其他设备；处于 Beta 阶段且暂不允许接入金融与健康类敏感连接器；免费版与旧系统版本暂不可用。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>将高频一键触发的个人摘要、城市天气或待办清单固化到 iPhone 锁屏与操作按钮，免开 App 秒查。</li>
+    <li>利用 Opus 5.6 对话调整配色、版式与单位制，无需写 WidgetKit 代码即可定制匹配桌面主题的小组件。</li>
+    <li>配合非敏感日历/邮件连接器做轻量化日常行程提醒（注意控制组件数量以防耗尽会话配额）。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/claudeai/status/2135828725987987575" target="_blank"><span class="handle">@claudeai</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://claude.com/resources/articles/make-widgets" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HZhJMW5W0AAMiv2.jpg" target="_blank"><img src="https://pbs.twimg.com/media/HZhJMW5W0AAMiv2.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ 斯坦福 CS 329X（Human-Centered LLMs）：Diyi Yang 2026–2027 新结课全套大纲与公开课件</div>
+  <div class="section"><div class="section-label event">一句话</div><p>斯坦福 NLP 学者 Diyi Yang 刚结课的 17 讲前沿课程公开多讲 2026–2027 最新 PPT，系统覆盖人类偏好对齐、人机交互、AI 陪伴、隐私风险与未来工作，与前日刊出的 CS 329Z 互补。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="http://cs329x.stanford.edu" target="_blank">http://cs329x.stanford.edu ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>直接打开课程官网按周浏览下载 slides/2627/ 下各讲 PDF（如 Lecture 1 导论、Lecture 3 人类偏好学习、Lecture 5 人机交互、Lecture 7 人机代理协作等）。最小试跑可挑与当前项目最相关的 2 讲课件（例如做产品评估看偏好与人机交互、做多 Agent 体验看人机协作），在 45 分钟内抽出 3 条可落地的产品评测或 UX 指标纳入团队评审清单；若只关注底层模型训练与代码脚手架，可优先留在 12-22 推荐的 CS 329Z 与 CS 146S（基于课程官网核验，未逐份精读全部 PDF）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相比偏工程脚手架的 CS 329Z，CS 329X 补齐了“大模型产品如何真正围绕人来设计与评估”的另一半拼图，包含人类偏好建模、个性化、HCI 界面整合、隐私风险度量与多场业界客座分享。受益者是 AI 产品经理、HCI/Agent 交互设计师与大模型应用研究者；限制在于官网标注为 2026 秋季课程页面，部分讲次仅公开 PPT 与阅读清单而未附公开完整录像或开源作业脚手架，适合做方法论校准与文献索引。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>AI 产品与交互团队速查“人机代理协作（Human-Agent Collaboration）”与 HCI 评估框架，改进确认流与可控性设计。</li>
+    <li>负责对齐与评测的工程师对照 Lecture 3 等最新讲义梳理人类偏好学习与风险度量边界。</li>
+    <li>研究者按周次阅读列表快速建立 2026 年底“以人为中心的大模型”领域参考文献地图。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2135593225964400810" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="http://cs329x.stanford.edu" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaMmsJKXMAAsiSk?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaMmsJKXMAAsiSk?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaJyuiea4AA1oG7?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaJyuiea4AA1oG7?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Cloudflare 公开 TEPD 四段解耦推理架构：拆离分词与视觉编码，生产 p95 TTFT 砍半（-51.9%）</div>
+  <div class="section"><div class="section-label event">事件</div><p>Cloudflare 工程团队发布长文，披露其在 Workers AI 生产集群部署 DeepSeek-V4.1-Flash-1214、GLM 5.4、Gemma 4 等开源多模态大模型时，将业界主流的 PD（Prefill-Decode）两段解耦进一步拓展为 TEPD（Tokenize-Encode-Prefill-Decode）四段独立扩缩架构。12 月 9–10 日生产流量从 0.8% 切至 ~89% 后，p95 首字延迟（TTFT）从 10.31 秒降至 4.96 秒（降幅 51.9%），p50 压进 1 秒内，提示吞吐提升 24.2%，p99 预填充排队等待腰斩（4.43s → 2.20s）。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>传统 PD 架构把 CPU 密集型分词与多模态图像编码塞进昂贵的 GPU Prefill 节点，一旦高分辨率图像或长请求并发涌入，GPU 算力被 CPU/视觉前处理严重拖死。Cloudflare 把分词拆到轻量 CPU 池（vLLM launch render + 自研 Rust fastokens）、视觉编码独立为仅 4 台单卡 H200 池（vLLM --mm-encoder-only），前端经 Rust 调度器配合 KV Lookup 服务（仅占 ~10 GiB 内存即索引 7.45 亿个 Mooncake 缓存键，p95 查询 5 ms）和 vLLM EC Connector 经 Mooncake RDMA 传输特征，生产中直接跳过了 92.36% 的重复视觉编码，并将 L1 本地 GPU KV 命中率从 34% 推高至 51%、L3 Mooncake 命中率从 76% 推高至 86%。在 MP-DocVQA 温 KV 压测（7,758 次请求）中，32 并发下吞吐达 4.2 倍（按活跃 GPU 计 3.1 倍）、p90 TTFT 暴降 84%（3.16s → 0.49s）。相关修复已向上游 vLLM 提交（PR #72012）并与 SGLang 协同。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>对于自建开源多模态推理服务的企业与云厂商，这意味着提升多模态并发与降低首字延迟的关键不再只是堆更多 Prefill GPU，而是检查集群中分词/视觉编码造成的 GPU 空转与重复图像编码浪费；建议推理基础设施团队优先评估 vLLM 新版 EC Connector 与缓存感知路由，并针对多轮带图对话测算视觉特征缓存复用率。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://blog.cloudflare.com/tepd-disaggregation/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic 联手 David Jordan 开源 7,700 万行 Lean 4 量子拓扑库，揭露 AI 形式化“定义失真”审计盲区</div>
+  <div class="section"><div class="section-label event">事件</div><p>Anthropic 发布与数学家 David Jordan（及 Shayne Longpre 等人）合作的正式研究博文，并按 Apache-2.0（代码）与 CC BY 4.0（英文说明）开源 Lean 4 量子拓扑形式化库 formal-math-library/quantum-topology。该库由 Claude Opus 5.5/5.6 与 Fable 5.2 多代理团队构建，包含 356,343 个 Lean 文件、约 7,700 万行代码、24,957 个定义与 421 个核心里程碑（pinnacles），其中 380 项已获证明（含自定义表述下的零特征几何朗兰兹等价等）、58 项以无证明猜想收录、另有 5 项既有文献读法被 Lean 反驳。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>比 7,700 万行代码更值得整个 AI 科研与形式化验证界警醒的，是 David Jordan 公开的外部审计数据：他对 6 个外部 AI 生成数学库中的 13,605 条目进行语义审查，发现约 1% 存在严重或重大错误。核心痛点在于“Lean 内核编译通过 ≠ 数学定义忠实于原著”——模型完全可能把前提悄悄改弱、遗漏边界条件或用琐碎定义绕过难点，从而写出逻辑自洽却货不对板的“合法证明”。为此团队将整套分级缺陷清单（audit/known-faults.csv）、与原文献的显式差异表（openly-stated-differences.csv）以及可离线浏览的英文 Wiki 一并开源，要求人类专家审计从“逐行看证明”转向“严查定义与文献一致性”。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>继上周 OpenAI 提交 209 万行 BSD 猜想 Lean 证明与 Google 发布 Cogentic 之后，AI 形式化数学的竞争焦点已正式从“能否跑通内核编译”转向“定义保真度与可审计标准”。高校、形式化验证及高安全软件团队引入 AI 写 Lean/Coq/形式化规约时，必须把独立定义核对与反例检查纳入必选门禁，不能再把编译绿灯当成正确性终审。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/AnthropicAI/status/2135847190467641383" target="_blank"><span class="handle">@AnthropicAI</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.anthropic.com/research/tools-for-a-golden-library" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/formal-math-library/quantum-topology" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://runtimewire.com/article/anthropic-claude-quantum-topology-lean-library" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Salesforce AI Research 实测去中心化编码 Agent 集群：并发互检不足 9%、77% 任务现文件冲突</div>
+  <div class="section"><div class="section-label event">事件</div><p>Salesforce AI Research 发布研究论文（arXiv:2612.31265），在最长 2 小时、覆盖 5 个真实编程基准的环境中，系统横评 GPT-6-Luna、GLM-5.3-Flash、Qwen3.8-27B 与 Qwen3.5-9B 在 1、4、8 个去中心化（无中心调度器）Coding Agent 集群下的真实表现，结论直指“简单堆 Agent 数量不等于更高交付质量”。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>量化拆解揭示了无中心多 Agent 编程失灵的三大病灶：代理间并发核查同伴代码的任务比例不到 9%；高达 77% 的任务出现多个 Agent 各写各的竞争性文件版本；即便产出了较优版本，其他代理在其基础上继续迭代的比例也最高只有 21%，大量算力耗在重复造轮子与相互覆盖上。对比实验同时给出了三条极有实操价值的设计收敛规律：第一，仅通过 PR 沟通对比复杂群聊消息损失不到 3%，没必要过度设计花哨聊天协议；第二，提供共享工作区可带来最高 2 倍任务提升；第三，显式划定文件所有权边界与硬性停止规则，能在不损质量的前提下砍掉超过 33% 的无效 Token 消耗。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>近期不少开发团队盲目引入多 Agent 并行写同一仓库，结果账单翻倍而合并冲突频发。研发负责人应立刻检查自有编码 Agent 编排器，避免在无锁、无明确文件归属的同一目录放任多代理自由并行；优先采用“单主控分治 + 显式文件所有权 + 共享工作区 + 早停止损”架构，把集群算力留给真正可解耦的子模块或独立评测/审核角色。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2135651224422666726" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/abs/2612.31265" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://mandajayde.github.io/receipts/notes/2026-12-21-paper-decentralized-agent-swarms.html" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaNbaIAXwAAJvwW?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaNbaIAXwAAJvwW?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/HaMk24XWYAAt1Cu?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaMk24XWYAAt1Cu?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Google Research 用规则化学 + 3D 机器学习 + 多 Agent 脚手架实现原始 NMR 谱图到精确 3D 分子结构解析</div>
+  <div class="section"><div class="section-label event">事件</div><p>Google Research（Hadi Tavassol 与 Eric First）于 12 月 23 日发文公布核磁共振（NMR）谱图自动化解析新进展，通过结合经典化学规则、3D 机器学习模型与 Antigravity /teamwork 多 Agent 编排脚手架，将原始 NMR 谱图直接解码为包含手性中心在内的精确 2D/3D 分子结构。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>NMR 谱图解析长期依赖资深有机化学家结合峰形、化学位移与立体构型反复推演，纯黑盒端到端模型极易在手性异构体与复杂骨架上产生违背物理化学定律的幻觉。Google Research 的路线展示了科学 AI 的务实范式迁移：让确定性化学规则承担硬约束、让 3D 机器学习捕捉空间构象关联，再由多 Agent 脚手架在假设提出、交叉验证与冲突消解间循环收敛，而非强求单一通才大模型“看图直出答案”。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>药物研发、新材料合成与分析化学实验室值得持续关注这一“领域确定性规则 + 专用 3D ML + 多 Agent 协同”组合范式；对垂直行业 Agent 架构师而言，这也是高价值信号——在存在严谨物理或合规边界的场景，把领域求解器/规则引擎前置为硬校验器，远比单纯调大通用模型上下文有效。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 BeyondDRC 模拟芯片版图压测基准：94.5% 过 DRC 的 Agent 版图仍在物理应力测试输给人类专家</div>
+  <div class="section"><div class="section-label event">事件</div><p>开源模拟集成电路版图评测基准 BeyondDRC（arXiv:2612.35410，代码仓 LiixTT/BeyondDRC）基于 30 个 SKY130 模拟电路与 5 项物理应力测试，将前沿 LLM 代理与人类版图专家做正面实测。结果显示：在超过 60 个器件的大型电路上非前沿模型全军覆没；即便在通过基础设计规则检查（DRC）的 Agent 版图中，仍有高达 94.5% 在至少一项物理应力测试上落后人类专家（即便剔除过孔冗余后落后比例仍达 45.9%），人类专家在 Stress-Win% 指标上领先最强 Agent 达 15.0 个百分点。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>论文最发人深省的不是“Agent 暂时不如人类”，而是它对三类常见增强手段的残酷消融：第一，给 Agent 喂纯视觉版图截图反馈几乎无效；第二，在循环里硬塞物理仿真求解器虽然能修一部分问题，但极其耗时且诱导模型只做局部打补丁；第三，把人类专家经验浓缩成简洁、可执行的版图设计规范指南写进上下文，竟然能在零求解器额外开销下大幅缩小物理退化差距。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>EDA、硬件工程与一切依赖“静默物理/性能约束”的 Agent 赛道（含底层系统与性能敏感代码）都应警惕“只测语法/基础 Linter 通过率（DRC）”带来的虚假繁荣；工程团队在给 Agent 挂昂贵闭环工具前，先把资深专家的隐性设计约束提炼为短小精悍的规范文档，往往性价比远高于盲目加视觉截图循环。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.35410" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/LiixTT/BeyondDRC" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 AlienLab 反事实科学实验基准（耶鲁）：GPT-6.3-Astra 完成率 80.2%，最强开源权重模型仅 14.7%</div>
+  <div class="section"><div class="section-label event">事件</div><p>耶鲁大学 NLP 实验室开源科学发现基准 AlienLab（arXiv:2612.37602，MIT 协议代码仓与 Hugging Face 门控数据集），构建 116 个光追 3D 实验室（348 个实验实例，涵盖物理、化学、生物与地球科学），在每个实例中偷偷替换 1 至 3 条自然定律为“外星反事实定律”，要求 AI Agent 亲自操作仪器、看实验图像并归纳出能预测留出测试的新定律。20 款主流模型评测结果显示巨大断层：GPT-6.3-Astra 完整完成率达 80.2%，而表现最好的开源权重模型 DeepSeek-V4.1-Flash-1214 仅为 14.7%。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>因为实验室改写了真实自然法则，模型无法靠背诵预训练题库蒙混过关，且评测规定只有同时“预测准留出测试、实验记录自身支撑该假设、且未编造不存在的变化”才算完成。误差分析与对照实验精准定位了开源模型掉队的根因：不是不会推理，而是频繁误读 3D 仪器渲染图像，并在此基础上强行脑补出实验室里根本没发生的定律变化；同时所有受测模型在增加测试时推理算力（test-time scaling）后均获得稳定提分。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>科研 Agent 与工业视觉质检团队在选型开源多模态模型时必须正视“精细视觉读数与不编造阴性结果”的巨大鸿沟；若开源底座用于带仪器读数或图像观测的闭环实验，务必通过结构化读数工具剥离纯看图压力，或引入更强视觉校验层与显式拒答机制（注：AlienLab 数据集条款禁止用于模型训练）。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.37602" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/AlienLab-Bench/AlienLab" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>MiniCPM-o 5.5（面壁智能端侧全模态模型，待官方权重与发布页核验）：X 社区传出面壁智能发布基于 Qwen3.5 MoE（35B 总参 / 3B 激活）的端侧全模态模型并已在 M4 iPad 跑通本地实时视听交互原型、宣称实时交互跑分 75.1，但两轮公开检索截至成稿均未命中 OpenBMB 或 Hugging Face 官方权重与技术公告，暂列早期信号待官方落地后复核 <a href="https://x.com/MinLiBuilds/status/2135729653566631989" target="_blank">→</a></li>
+    <li>Claude Artifacts 开放摄像头与麦克风交互权限（待官方隐私与分享细则补齐）：多源社区及第三方更新追踪确认 Claude 网页与桌面端全档位（企业版需管理员开启）现已支持在 Artifacts 中逐次授权调用摄像头与麦克风，可快速制作体感/声控互动应用且不限定特定模型，但 Anthropic 官方帮助中心尚未补全详细数据留存与分享权限文档 <a href="https://x.com/xiaohu/status/2135609648501919862" target="_blank">→</a></li>
+    <li>HN Lab Sentiment（Show HN，325 赞 / 159 评）：独立开发者基于 Hacker News 评论构建的历年 AI 实验室与模型情绪追踪面板，显示 2026 年 12 月 OpenAI（-34）与 Anthropic（-32，Opus 5.6 净值 -14）遭遇明显负面波动，而开源系的 DeepSeek-V4.1-Flash-1214（+68）与 Mistral 5（+55）居前；属单一开发者社区晴雨表且部分新模型样本量偏低，宜作舆情温度参考 <a href="https://news.ycombinator.com/item?id=51026332" target="_blank">→</a></li>
+    <li>WeiminWu2000 生命科学五阶段开源 JEPA 套件（较 12-21 Genome-JEPA 增量拓展，收益审慎待复现）：作者在 12-21 已刊 Genome-JEPA 基础上继续开源 RNA-JEPA、Tissue-JEPA 等覆盖 DNA→RNA→蛋白→细胞→组织五阶段仓库并获 LeCun 转发；实读仓内 README 见其罕见诚实披露微弱净收益（RNA-JEPA 单模板 +0.49 pp、12 模板持平；Tissue-JEPA 较打乱目标对照仅 +0.078 pp 且 seed 73 落后），适合作为高透明度消融样本跟踪 <a href="https://x.com/WeiminWu1199089/status/2135752553346248928" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>E2B 工程选型指南《Firecracker vs. gVisor for AI Agent Sandboxes》（HN 103 赞 / 55 评）：系统梳理两类 AI Agent 沙盒的适用边界——代理需在沙盒内跑 Docker Compose 或动态变更工具链选 Firecracker 微虚机，需无 KVM 云主机、复用 Kubernetes RuntimeClass 或生产直通 NVIDIA GPU（nvproxy）选 gVisor；注为 E2B 厂商视角，落地宜结合自身延迟与隔离模型复测 <a href="https://news.ycombinator.com/item?id=51028083" target="_blank">→</a></li>
+    <li>AuroRUA（开源通用机器人操控 Agent 与反思微调框架，HF 日榜论文）：基于 Qwen3.8-27B、vLLM、RPent 脚手架及 SAM 3 / Contact-GraspNet 组合构建的开源具身操作代码仓（ruili3/auro-rua），支持 LIBERO-PRO 与 ManiSkill3 评测并探索仿真到真机泛化，值得具身工程团队与今日 Roll-JEPA 对照观察 <a href="https://huggingface.co/papers/2612.31345" target="_blank">→</a></li>
+    <li>Harness Leaderboard（千赞编码 Agent 脚手架横评榜，HF 热门 Space）：面向“同一底座模型该配哪套编码 Agent Harness”的开源横向榜单，近期已切换至 GitHub 自动化测试比对部署并持续重跑限流中断样本，便于研发团队追踪不同脚手架的真实增益 <a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>

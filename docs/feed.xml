@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:56:14 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:00:39 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/24 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-24.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-24.html</guid>
+      <description>今日最大工程主线是「MoE 与多模态进入“按显存/延迟拆件运行”时代，而 Agent 评测开始戳穿“只过基础检查”的假繁荣」。从执行优先级看，Mac 开发者今天最值得先试的是 MIT 开源的 Inferrax（23 GiB 统一内存零 Swap 跑 95B MoE 并直连 Claude Code）与端云混跑的 WorkX，以及需要可审计本地长期记忆的 EverOS v1.8.0；有单卡 H100 服务器或语音业务需求的团队应立刻评估 Apache-2.0 统一语音模型 ZONOS3-Small；有大规模多模态集群的工程团队必读 Cloudflare TEPD 四段解耦实测与智谱 GLM-5.4...</description>
+      <pubDate>2026-12-24T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/23 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-23.html</link>
