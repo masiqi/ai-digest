@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:00:39 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:55:28 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/25 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-25.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-25.html</guid>
+      <description>端侧高效推理与跨端 Agent 操控正从“能跑起来”迈入“低内存、低延迟、可定时值守”的工程化阶段，与此同时，闭源前沿厂商的安全护栏与商业/生态边界集中暴露反噬。工具侧，Fermion Research 将 26.4B 循环推理模型压进 4.8 GB 在 16 GB 无风扇笔记本跑出 102 tok/s，腾讯混元开源 220B/12B 激活的百万上下文图文模型 Hy4.1-flash，Neuphonic 用 80 MB 纯 CPU 权重实现 9 语种 47 ms 首音延迟端侧语音克隆；开发与协作侧，yetone 以 MIT 协议全量开源跨五端 Agent Harness Alma，GitHub...</description>
+      <pubDate>2026-12-25T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/24 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-24.html</link>
