@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:55:28 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:51:54 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/26 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-26.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-26.html</guid>
+      <description>今日社区聚焦四条清晰主线：第一，递归自改进（RSI）开始从概念走向可量化评测与权重内化——RSIBench 暴露部分模型自改脚手架会在未见任务上过拟合退化，Multivac-RSI 给出解耦循环与异构沙箱的开源底座，可灵团队 RSI-Galaxy 则进一步把万级任务演化出的 Harness 蒸馏进 27B 模型；第二，MCP 生态从“能连上”迈向“控权限、可审计”的工程实战——AnywhereMCP 引入只读令牌、人工审批与熔断开关，Lightkeeper 以白名单模块替代裸 Shell，Google 公开百余数据源供应链 ADK+MCP 平台，PayPal 复盘月调 360 万次网关的身份治...</description>
+      <pubDate>2026-12-26T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/25 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-25.html</link>
