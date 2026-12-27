@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:51:54 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:53:37 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/27 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-27.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-27.html</guid>
+      <description>端侧与“确定性工程边界”成为年末 AI 工具演进的共同底色：从 26 MB 零 Chromium 无头浏览器 Blood Browser、用代码编译确定性成片的 Bloodshot，到把 AI 法条核对与 Lean 4 算税引擎彻底解耦的 OpenReturn，再到把角色、验收与审批固化进纯文本的 OpenFactory，开发者正在把原本脆弱的“全靠提示词碰运气”改造成可复现、低内存、带硬约束的工程系统；与此同时，Epoch AI 实证显示 48GB 笔记本级开源小模型在编程与 STEM 推理上距闭源前沿仅剩 5–7 个月，而 Claude Opus 5.6 一边在 Artificial An...</description>
+      <pubDate>2026-12-27T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/26 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-26.html</link>
