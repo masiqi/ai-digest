@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2026-12-28</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2026-12-28</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>今天真正值得优先动手的工程主线是「长上下文 KV 缓存破局 + Agent 交付闭环与安全护栏落地」：端侧与服务端同时迎来两条截然不同的 KV 缓存压缩路径——零重训 NVMe 分页的 HorizonKV v0.2.0 与跨层共享最后一层 KV 的 LastKV（UW-Madison/Adobe），建议先按自身是否允许重训/续训分别做最小基准验证；应用侧 Google Antigravity Apps 把「一句话生成全栈应用并托管到 Cloud Run（10 个免信用卡名额）」打通，而 AgentRules &amp; MCP Guard 与 Coevon v1.3.1 则分别把规则文件/MCP 供应链审计与零 LLM 代码库范围守卫拉进日常工作流。行业面上，OpenAI 研究员 Jiayi Weng 用 GPT-6.3 Astra 在禁止神经网络条件下靠纯代码拿下 ImageNet-1K 66.0%，Box 披露投入四成人力建 Agent 评测底座将架构重构从超 6 个月压到 2 个月内，40C3 演讲与 Armin Ronacher 年终长文则从推理层安全消融与开源维护者倦怠两侧敲响警钟。
+本期覆盖不完整（partial，非全量）：从 X List 页面有界采样采到 129 条记录、36 位可识别作者、58 次 DOM 观察、50 次滚动，并合并 4 路公开免登录补充源 37 条（HN 2 个子源 HTTP 502 已优雅降级）；X 成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ Google Antigravity Apps（Cloud Run 全栈一键部署，免信用卡 10 个在线应用）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>在 Google Antigravity 远程 Agent 对话中一句话生成并直接部署全栈 Web 应用到 Google Cloud Run，自动配好自定义 `.cloud.run` 域名、Cloud Firestore 与 Firebase Auth（Google 登录），免信用卡提供最多 10 个免费在线名额。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://antigravity.google/docs/apps" target="_blank">https://antigravity.google/docs/apps ↗</a></p>
+    <p><a href="https://www.testingcatalog.com/google-will-let-users-publish-10-apps-for-free-via-antigravity" target="_blank">https://www.testingcatalog.com/google-will-let-users-publish-10-apps-for-free-via-antigravity ↗</a></p>
+    <p><a href="https://www.826pc.com/ai/8893.html" target="_blank">https://www.826pc.com/ai/8893.html ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「立即可试（个人原型/内部小工具）」。先在 Antigravity App（运行环境切至 Remote）、网页端或 CLI（`agy --remote-agent`）开启远程会话，输入具体小实验指令（如构建一个带 Google Sign-In 与 Firestore 持久化的团队午餐投票 Web 应用，并映射自定义 `.cloud.run` 子域名），点击 Agent 弹出的 Connect 授权个人 Google 账号并确认服务条款；以原有手工配置 Vercel/Supabase 或自建 Cloud Run（约 30–60 分钟）为基线，验收标准为 10 分钟内拿到可访问 HTTPS URL、刷新页面数据持久化且登录回调正常，若出现账号不符合 Starter Tier 资格或需多实例自动扩缩容则停止白嫖并改用标准计费项目。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相较近七日已刊的 Antigravity 移动端（12-22）、Claude Code 一键迁移（12-23）与 30 语言界面（12-26），本次 Antigravity Apps 补齐了最卡壳的「写完即上线」最后一公里，且后续超出限额时可在 Apps 侧边栏原地绑定结算账户零重部署升级。不过文档明确限定免费 Starter Tier 需符合资格的个人 Google AI Pro/Ultra 账号（而非无条件开放所有免费账号），10 个同时在线名额与 AI Studio 共享且删除可释放，运行时限定单区域、最大 1 实例、无 CPU boost 且采用 `--no-build` 源码直传（支持 Node.js 24/22、Python 3.14/3.13、Go 1.26/`osonly24`，需留意 `.gcloudignore` 勿漏掉依赖）；适合独立开发者与产品经理快速验证全栈 MVP，不适合高并发生产业务或需自定义多容器构建流水的团队。核验基于官方文档与独立报道，未实操部署。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立开发者与产品经理免运维验证带登录与数据库的全栈 SaaS 原型，几分钟拿到 `.cloud.run` 分享链接收集真实反馈。</li>
+    <li>团队内部快速上线轻量表单、评审看板或数据工具，借助自动生成的 scoped `firestore.rules` 隔离用户数据。</li>
+    <li>结合 Google Workspace APIs 或 Maps APIs 在单页内验证小型自动化脚本，跑通后再原地升级标准 Cloud Billing 扩缩容。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2137059469611630721" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://antigravity.google/docs/apps" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.testingcatalog.com/google-will-let-users-publish-10-apps-for-free-via-antigravity" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.826pc.com/ai/8893.html" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ HorizonKV（HKV v0.2.0，MIT）：冻结大模型零重训 O(1) 显存与 NVMe 分页长上下文 KV 缓存</div>
+  <div class="section"><div class="section-label event">一句话</div><p>MIT 开源的 Python 库与 CLI 工具，无需重训权重即可把冻结 Transformer、稀疏 MoE 与 MLA 模型的 GPU KV 缓存锁死在 10–56 MiB，冷 `int8` KV 块经 NVMe Direct-I/O（`F_NOCACHE`）分页落盘并支持毫秒级会话冷恢复。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ashhart/HKV" target="_blank">https://github.com/ashhart/HKV ↗</a></p>
+    <p><a href="https://hotrepo.ai/zh/ashhart/HKV" target="_blank">https://hotrepo.ai/zh/ashhart/HKV ↗</a></p>
+    <p><a href="https://xerj.org/science/horizonkv-kv-cache-1m-context" target="_blank">https://xerj.org/science/horizonkv-kv-cache-1m-context ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「Apple Silicon 大内存长上下文用户优先试用；NVIDIA CUDA 生产服务端先观望」。在 macOS（M 系列芯片 + `mlx-lm`）上按上述仓库说明用 `pip install` 安装 `ashhart/HKV`，先跑 `hkv info` 校验 Metal 设备与模型适配器；取一份 64K–128K token 本地代码库或长文档做最小对照实验，对比原生 `mlx-lm` 与 `horizonkv.attach(model, nvme_dir=&quot;/tmp/hkv_l4&quot;)` 在相同问题上的峰值内存、解码 tok/s 与关键信息召回率，并通过 `save_session`/`load_session` 检查冷恢复耗时；若内存降幅显著且多跳检索答案准确则保留，若涉及全文档一次性密集汇总出现遗漏或 NVMe 空间吃紧则退回原生全 KV。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它直击本地大模型长上下文爆显存痛点——据仓库回执与第三方核查（单台 128 GB M5 Max 实测），`Qwen3-30B-A3B-2507-4bit` 在 256K 上下文下 GPU KV 从 24.58 GiB 降至 42.38 MiB（580×），峰值显存省下 24.5 GiB 且预填充/解码分别提速 6.13×/5.10×；`Qwen4-35B-A3B` 跑满 1,048,576 tokens 时全注意力 KV 仅 10.00 MiB（2,560×），冷恢复会话仅 556.1 ms（对比重新 prefill 需 31 分 45 秒）。但限制必须看清：常驻主机内存近零是以 SSD 空间换来的（256K Qwen3-30B 占 6.56 GiB、1M Qwen4 占 10.70 GiB 且依赖 `F_NOCACHE`）；每步解码仅关注约 512–2,048 个活跃 token，适合点检索与多跳定位，不适合单步密集综合数万符号；且 PyTorch/CUDA MLA 后端目前仅有 CPU 610K 一致性测试，尚未给出 NVIDIA GPU 实机耗时回执。核验基于 GitHub README 与独立外站拆解，未本地实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>Mac Studio / 高配 MacBook Pro 本地运行 Qwen3-30B/Qwen4-35B 或 DeepSeek-Coder-V2-Lite 处理 128K–1M 级代码仓与长合同检索。</li>
+    <li>本地 Coding Agent 跨天持久化长会话，利用 `save_session`/`load_session` 秒级恢复百万级上下文而无需重算半小时 prefill。</li>
+    <li>多并发本地推理实验，把原本单会话吃满内存的 128K/256K 场景压出余量以同时并行 3–5 路会话。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2137134684018819420" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ashhart/HKV" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://hotrepo.ai/zh/ashhart/HKV" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://xerj.org/science/horizonkv-kv-cache-1m-context" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HadgEugWgAAm78L?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HadgEugWgAAm78L?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ LastKV（MIT）：UW-Madison 与 Adobe 开源跨层共享最后一层 KV 架构、8B/256K 权重与 vLLM 服务</div>
+  <div class="section"><div class="section-label event">一句话</div><p>让 Transformer 所有层共同读取已完成分块的最后一层历史 KV，将长上下文持久 KV 存储压向标准架构的 1/L（128K 下实测省约九成），并同步开源 MIT 许可的 LLM/视频/3D 推理与训练代码、8B 256K 权重及 vLLM 0.25.0 服务入口。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/Zefan-Cai/LastKV" target="_blank">https://github.com/Zefan-Cai/LastKV ↗</a></p>
+    <p><a href="https://zefancai.com/zh/research/lastkv" target="_blank">https://zefancai.com/zh/research/lastkv ↗</a></p>
+    <p><a href="https://clawpk.net/ai-news/1162-wisc-adobe-lastkv-shared-last-layer-kv-cache" target="_blank">https://clawpk.net/ai-news/1162-wisc-adobe-lastkv-shared-last-layer-kv-cache ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「模型训练/推理架构研究者优先复现；仅用现成闭源或标准权重做推理的团队保留现有方案或改看 HorizonKV」。克隆仓库并按需安装 `pip install -e &#x27;.[llm]&#x27;`，先用 `python llm/examples/generate.py --model ZefanCai/LastKV-LLM-8B-Base --revision 256k-step-001209` 在 64K–128K 输入上测试显存与输出质量，或在独立环境安装 `vllm==0.25.0` 运行 `PYTHONPATH=vllm/src python vllm/examples/serve.py --revision 256k-step-001209 --max-model-len 131072` 对比同尺寸标准 8B 模型在相同并发下的 KV 显存占用与吞吐；验收以能正常通过内置 `pytest -q` 与长文本检索不崩坏为通过，若强依赖 HLE 类高难推理或无法承受续训成本则停止引入。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>与 HorizonKV 的「冻结权重外挂分页」路线互补，LastKV 从模型架构根源把每层重复保存的历史 KV 合并为单一深层共享历史，同时在分块边界用可学习门控平滑衔接并带来跨深度与时间的类 BPTT 循环效应。据论文与官方项目页，3B 模型 128K 预填充 KV 从 36.00 GiB 降至 3.75 GiB（约 10.4%），8B 续训版在 17 项基准均分从 46.21 升至 48.62（HumanEval 从 36.46 跃升至 50.30），且 X 上已有独立开发者反馈本地复现成功。但也要看清代价：它不是标准 Llama `DynamicCache` 的无损外挂，必须经过预训练或持续预训练（训练步耗时增至 1.10–1.13×）；注意力计算仍是二次方复杂度，省下的显存主要换并发与长度而非线性解码提速；且 8B 模型在 HLE 基准上反从 4.87 降至 2.63，124M 长上下文尾部损失略高于标准 Transformer。核验基于官方仓库、研究页与独立报道，未本地实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>自研或持续预训练长上下文开源基座模型的团队，用于验证跨层共享 KV 对 128K–256K 推理显存与高并发槽位的真实收益。</li>
+    <li>推理引擎研发者借助仓库内置的 `vllm/` 适配层，评估非标准跨层共享缓存接入生产级 OpenAI 兼容服务栈的工程改造量。</li>
+    <li>因果视频生成（LastKV-Wan-1.3B/14B）与新视角合成（DL3DV/Objaverse）研究者测试长序列时空上下文压缩。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/MinLiBuilds/status/2137155068868903145" target="_blank"><span class="handle">@MinLiBuilds</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Zefan-Cai/LastKV" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://zefancai.com/zh/research/lastkv" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://clawpk.net/ai-news/1162-wisc-adobe-lastkv-shared-last-layer-kv-cache" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ M5-TTS（西工大 ASLP 组）：50M 参数多语种及粤语/四川话离线 CPU 流式 TTS 与音色克隆</div>
+  <div class="section"><div class="section-label event">一句话</div><p>西北工业大学 ASLP 组联合多机构开源的轻量级语音合成系统，语言模型仅 50M 参数，支持中英德法日韩 6 语及粤语/四川话零样本音色克隆，提供 FP32 ONNX 离线 CPU 流式推理、Android 原生离线示例及 SFT/GRPO 训练代码。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/ASLP-lab/M5-TTS" target="_blank">https://github.com/ASLP-lab/M5-TTS ↗</a></p>
+    <p><a href="https://ttsnavi.com/blog/m5-tts-50m-multilingual-grpo" target="_blank">https://ttsnavi.com/blog/m5-tts-50m-multilingual-grpo ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「移动端/桌面端离线朗读与边缘语音开发者优先小试；对极致拟真情感配音有要求者继续用云端大 TTS」。先在 Hugging Face Space 在线试听，或本地拉取仓库执行 `python infer_onnx.py --model ASLP-lab/M5-TTS-50M-ONNX --device cpu --threads 4 --stream`（ONNX CPU 路线无需 FlashAttention 与 NVIDIA GPU），用 10 段含中英混排、粤语（`--lang Chinese --accent yue`）与四川话（`--accent chuan`）的真实业务文本做小样本听感与延迟验收，以本机 CPU RTF &lt; 1.0 且清晰度可接受为通过线；若复杂绕口令或强情绪片段出现破音、音调怪异则改选更大参数本地模型或混合云端方案。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它把「帧级局部 GRPO 过程反馈」塞进了极小体积的端侧包里——将 ASR 字符编辑误差回传到具体出错的语音帧而非整句粗粒打分。据论文与独立评测站 TTS Navi 拆解，其 50M LM（30M 时序骨干 + 20M 帧内解码器）在 Seed-ZH（1.37% CER）与 Seed-EN（2.91% WER）上较两倍大的 MOSS-TTS-Nano（100M）分别降错 62.2% 与 35.3%，4 核 Intel Xeon CPU 流式 RTF 0.653、热首包延迟 225 ms。但务必注意四项现实边界：一是 50M 不含独立的 Qwen 12Hz 语音 codec（全套打包后参数量更大）；二是 16 码本自回归局部解码仍拖累低端 CPU，且论文自报 Xeon 数据不代表手机 ARM 实测速度；三是在 Seed-Hard 难句上仍输给 MOSS-TTS-Nano（17.48% vs 15.77% CER），输出仅 24 kHz 单声道且一线开发者实测反馈「音调略显诡异」；四是 HF 权重标明 Apache-2.0 而 GitHub 代码仓未见独立 LICENSE 文件，商用前须核清授权。核验基于官方仓库与独立评测，未本地跑音。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>离线阅读器、播客与学习类 App（如 iOS/Android/桌面端文章朗读）替换按字计费的云端 TTS API，大幅压缩长期调用成本。</li>
+    <li>面向粤语、四川话及多语种混合场景的端侧语音助手或嵌入式设备播报，利用 `android/` 原生 ONNX 示例直接打包离线运行。</li>
+    <li>语音合成研究者复用仓库已公开的 `train.py` 与 `grpo/` 代码，验证局部编辑距离对齐奖励在自有发音人微调中的效果。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/vista8/status/2137211393887855058" target="_blank"><span class="handle">@vista8</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/ASLP-lab/M5-TTS" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://ttsnavi.com/blog/m5-tts-50m-multilingual-grpo" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Coevon v1.3.1（Apache-2.0）：纯 Rust 零 LLM 静态代码库架构地图、范围守卫与 MCP 服务端</div>
+  <div class="section"><div class="section-label event">一句话</div><p>面向 Claude Code、Codex 与 Cursor 的纯 Rust 本地静态分析工具，不耗一个 Token 即可将大型代码库提取为紧凑架构地图，并附加写前范围守卫（Scope Guard）与可选本地 MCP 服务防止 Agent 越界乱改代码。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/rockpunkgod/coevon" target="_blank">https://github.com/rockpunkgod/coevon ↗</a></p>
+    <p><a href="https://dev.to/carson_white_52bb94614a48/how-a-zero-llm-c-architecture-map-helped-trace-a-linux-kernel-bug-iio-rescale-coevon-v11-5cg" target="_blank">https://dev.to/carson_white_52bb94614a48/how-a-zero-llm-c-architecture-map-helped-trace-a-linux-kernel-bug-iio-rescale-coevon-v11-5cg ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「中大型多语言代码库重度 Coding Agent 用户做一次低风险对照试用」。按仓库文档安装单一 Rust 二进制（支持 CLI、本地桌面端与 `coevon mcp`），选一个超过 100 个文件、过去 Agent 常迷路或改坏无关模块的真实功能任务：先运行扫描命令生成 `docs/arch-map.json` 并配置 Scope Guard 白名单路径，对比「直接让 Claude Code/Cursor 全仓搜索修改」与「挂载架构地图 + Scope Guard」两次的上下文 Token 消耗、误改文件数与定位耗时；若越界修改清零且首轮定位明显提速则纳入常规工作流，若对动态反射/元编程重度仓库的静态调用图缺失过多则停止依赖。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>Coding Agent 在大仓库中反复 `grep`/`read` 既烧 Token 又容易改坏边界外模块，Coevon 用确定性 Rust 静态解析（零 LLM 调用、支持跨模块依赖与原生 WinUI/AppKit/GTK4 桌面查看）把「结构认知」和「写入护栏」前置到模型推理之外；作者还在 dev.to 详细记录了用其零 LLM C 架构图追踪 Linux 内核 `iio-rescale` 子系统缺陷并提交上游补丁的实战过程（含 96k 文件级内核演示）。证据边界需诚实说明：目前可读的 HN 帖尚无第三方独立评论，dev.to 案例为作者自述，尚缺乏外部大样本基准评测，且纯静态分析天然难以覆盖高度动态分发与运行时拼装逻辑。核验基于 GitHub 仓库、HN 原帖与作者技术长文，未本地安装实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>接手 C/C++/Rust/TypeScript 等中大型存量代码库时，先生成静态架构图喂给 Claude Code 或 Codex，减少盲目全仓扫读的 Token 浪费。</li>
+    <li>给自动改代码的 Agent 套上 Scope Guard，严格锁定本次 PR 只允许触碰的目录与模块边界，阻止「顺手重构无关文件」。</li>
+    <li>通过可选本地 MCP Server 把精确符号锚点与架构拓扑暴露给 Cursor 等编辑器，辅助架构评审与影响面排查。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/rockpunkgod/coevon" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://dev.to/carson_white_52bb94614a48/how-a-zero-llm-c-architecture-map-helped-trace-a-linux-kernel-bug-iio-rescale-coevon-v11-5cg" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=51070732" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ AgentRules &amp; MCP Guard v1.0.1（MIT 核心）：面向规则文件与 mcp.json 的本地零外传安全扫描器</div>
+  <div class="section"><div class="section-label event">一句话</div><p>完全离线运行的 MIT 开源 CLI 与 VS Code/Cursor/Windsurf 扩展，用 18 条规则专项扫描 `.cursorrules`、`CLAUDE.md`、`AGENTS.md` 与 `mcp.json` 中的隐形 Unicode 注入、双向文本欺骗、明文密钥与未锁版本 `npx`/`uvx` 风险。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/yannabadie/agentrules-mcp-guard" target="_blank">https://github.com/yannabadie/agentrules-mcp-guard ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「任何克隆外部仓库并在 Cursor/Claude Code/Windsurf 中打开的开发者立刻做 2 分钟静态体检」。在待审查仓库根目录运行其开源 CLI 或安装 IDE 扩展执行本地零遥测扫描（对照平时直接人工肉眼扫一眼 `.cursorrules`/`mcp.json` 的基线）；检查是否命中 `AR001–AR009`（如 `U+E0000–U+E007F` Unicode Tag 隐形字符、Trojan Source 双向控制符）或 `MCP001–MCP009`（未锁版本号的 `npx`/`uvx`/`bunx`、`autoApprove` 通配符、明文凭据），以零网络外连且能准确标出高危行号为通过标准；个人日常免费版已够用，仅当团队需要 CI SARIF 导出、lockfile 漂移校验与 pre-commit 钩子时再评估其离线 Ed25519 授权的 Pro/Team 付费版。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>随着开源项目普遍自带 `CLAUDE.md`、`.cursorrules` 和 `.mcp.json`，攻击者只需塞入肉眼不可见的 Unicode Tag 字符或把 `mcp.json` 指向未固定版本的 `npx` 包，就能在开发者打开仓库瞬间劫持 Agent 权限。该工具把 18 条核心检测规则永久开源免费且严格本地零外传（无云端上报），精准卡在「打开陌生仓库前」的第一道防线，HN 讨论中亦获安全关注者正向反馈。局限在于它只做静态配置与文本模式审计，无法替代沙箱隔离或拦截运行时动态下发的恶意工具返回值，且 CI/lockfile 等企业集成位于 €29/€99 商业档位。核验基于 GitHub 仓库文档与 HN 讨论帖，未本地安装实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>下载开源模板、第三方 Skill 或外包代码库后，在交给 Claude Code / Cursor 读取前一键排查隐藏提示词注入与暗门 MCP 配置。</li>
+    <li>团队自查内部 `mcp.json` 是否误提交 API Key、误开 `autoApprove: [&quot;*&quot;]` 或使用随时可能被投毒替换的未锁版本 `npx -y` 命令。</li>
+    <li>将 IDE 插件常驻 Cursor/Windsurf，在多人协作仓库编辑规则文件时实时捕捉规则漂移与异常不可见字符。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/yannabadie/agentrules-mcp-guard" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://news.ycombinator.com/item?id=51078585" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ BUADive v2.0.1（纯 Rust）：Windows 本地 UIA 控屏与流式语音实时纠偏桌面 Agent</div>
+  <div class="section"><div class="section-label event">一句话</div><p>纯 Rust 编写的 Windows 电脑操作 Agent，结合 Windows UI Automation 结构化控件树、本地指令路由与本地流式语音（Moonshine + Silero VAD），让你在 Agent 操作桌面期间直接开口打断、纠偏或撤回，且可复用现有订阅或 BYOK。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://hotrepo.ai/AliSharjeell/BUADive" target="_blank">https://hotrepo.ai/AliSharjeell/BUADive ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「仅在测试机或非生产 Windows 电脑上源码构建小试；企业与敏感工作机先观望」。具备 MSVC Rust 工具链与 Windows SDK 的用户可按文档运行 `cargo build --locked --release --workspace` 并先跑无需调用外部模型的离线测试套件 `cargo test --locked --workspace` 与 `.\target\release\buadive.exe test-suite --mode native`，随后用无破坏性小任务（如 `.\target\release\buadive.exe run &quot;Open Calculator and compute 57 * 8&quot;`）并配合口头「Scratch that」打断验收 UIA 控件识别精度与中途接管响应，对比纯截图视觉类电脑操作 Agent 的延迟；若出现抢夺鼠标焦点或误点风险立即停止并限制 `max_steps`。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>多数桌面 Computer Use Agent 过度依赖每步截图发大模型导致慢且贵，BUADive 拆出本地命令路由与 37–70 ms 级 Windows UIA DOM 提取，只在必要时触发视觉截屏，同时引入每约 3 个词上送一次增量转写的本地流式语音纠偏与后台上下文预压缩，直接复用用户已有的 Codex、Claude Code、Cursor 等模型连接而无额外订阅费。但三项硬限制必须提前避坑：一是经查 GitHub API 与仓库根目录，该项目目前缺少 `LICENSE` 文件（商业/二次分发权属未明）；二是预编译 Windows 安装包未做代码签名；三是尽管语音识别在本地完成，模型决策步骤仍会将转写文本、屏幕上下文与按需截图发往你配置的外部模型服务商，且仅支持 Windows x64。核验基于 GitHub 仓库、API 元数据与独立站点 HotRepo 剖析，未实机运行。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>Windows 开发者研究「UIA 控件树 + 本地路由 + 按需截图」低延迟桌面 Agent 架构，直接阅读其多 crate Rust 工作区源码。</li>
+    <li>个人测试环境中体验边执行边语音插话纠偏（Mid-task Voice Steering）的人机协同桌面自动化交互。</li>
+    <li>结合 `max_steps` 硬上限与本地 trace 日志，把重复性 Windows 办公软件操作（仅限脱敏非敏感窗口）交给可控桌面代理试跑。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://hotrepo.ai/AliSharjeell/BUADive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/AliSharjeell/BUADive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ VP0（vp0-mcp / npx vp0com）：面向 Claude Code 与 Cursor 的免费 iOS 原生 UI 设计参考库与 MCP</div>
+  <div class="section"><div class="section-label event">一句话</div><p>永久免费、免注册且无需 API Key 的 iOS（Expo React Native）原生风格界面设计库，通过 `vp0-mcp` MCP 服务或 `npx vp0com` CLI 让 Claude Code 与 Cursor 直接检索并拉取 AI 可读结构化界面代码，摆脱「AI 廉价感页面」。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://vp0.com/mcp" target="_blank">https://vp0.com/mcp ↗</a></p>
+    <p><a href="https://skillselion.com/mcp/tool/com.vp0/vp0-mcp" target="_blank">https://skillselion.com/mcp/tool/com.vp0/vp0-mcp ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「正在用 Expo/React Native 原型化 iOS App 的开发者直接试用；纯 Android 或纯原生 SwiftUI 生产团队跳过」。在 Claude Code 中运行 `claude mcp add vp0 -- npx -y vp0-mcp`（或在 Cursor/Windsurf 的 `mcp.json` 中配置 `npx -y vp0-mcp`，也可免装 MCP 直接执行 `npx vp0com search coffee` 或粘贴单页 `vp0.com/source/` 链接）；选一个具体 iOS 页面（如健身追踪首页或消费记账卡片），对比「裸写提示词让 Agent 凭空画」与「先调用 `search_vp0_designs` + `get_vp0_design` 拉取参考再改造」，以控件层级、间距刻度与加载/空态完整度显著提升且能在 Expo 模拟器正常渲染为通过标准，若需要复杂后端逻辑或非 Expo 技术栈则只作视觉参考不硬套源码。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>AI 写移动端 UI 之所以总像简陋网页套壳，往往不是模型能力不够，而是缺少真实符合 iOS 规范的间距、状态与控件参照。VP0 专门把 iOS 设计模板做成面向 Agent 按需检索的结构化源（而非塞爆 20 万上下文的巨型 JSON），支持版本锁定与标准 `shadcn` CLI 兼容拉取，独立 MCP 目录 Skillselion 亦肯定其在早期 TestFlight 风格验证阶段的提速价值。明确边界在于：它只是基于 Expo React Native 的 UI 起始参考层，不是完整 Xcode 工程生成器，不含后端与数据逻辑，且生产上架所需的原生 SwiftUI 细节、自有素材与 App Store 合规仍需开发者自行把关；此外从外部 API 拉取模板代码前建议搭配静态检查审阅依赖。核验基于官方 MCP 文档、独立开发者推荐与 Skillselion 目录评审，未实操接入。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立开发者使用 Claude Code / Cursor 快速拼装具备原生 iOS 质感的 Expo React Native MVP 界面，跳过从零手画 Figma 的耗时阶段。</li>
+    <li>产品原型评审前，用 `search_vp0_designs` 按业务品类（金融、健康、社交等）快速拉出多套可交互导航流在模拟器对比定型。</li>
+    <li>单次只需改一个页面时，免装 MCP 直接丢 `vp0.com/source/` 服务端渲染页给 AI 编程工具对齐排版与间距规范。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/lxfater/status/2137068463021572366" target="_blank"><span class="handle">@lxfater</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://vp0.com/mcp" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://skillselion.com/mcp/tool/com.vp0/vp0-mcp" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Kaku V0.34.0–V0.35.0（MIT）：开源 macOS AI 编程终端连更两版，补齐多 Agent 状态识别与安全修错</div>
+  <div class="section"><div class="section-label event">一句话</div><p>基于 WezTerm 的 MIT 开源 macOS 终端于 12 月 25–26 日连发 V0.34.0 与 V0.35.0，新增 Antigravity CLI、OpenCode、Aider、Amp、Goose、Crush 标签图标与等待提示点、行号级 IDE 跳转及只读/写操作分级修错。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/tw93/Kaku/releases/tag/V0.35.0" target="_blank">https://github.com/tw93/Kaku/releases/tag/V0.35.0 ↗</a></p>
+    <p><a href="https://github.com/tw93/Kaku/releases/tag/V0.34.0" target="_blank">https://github.com/tw93/Kaku/releases/tag/V0.34.0 ↗</a></p>
+    <p><a href="https://kaku.fun" target="_blank">https://kaku.fun ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>建议「同时跑多个终端 Coding Agent 的 macOS 用户可低成本试用；Windows/Linux 用户或已深度定制 Ghostty/WezTerm 且无痛点者保持现状」。通过 `brew install --cask kaku`（或已安装用户执行 `kaku update`）升级至 V0.35.0；开 3 个并行标签分别运行 Claude Code、OpenCode 或 Antigravity CLI（`agy`），重点验收三件事：Agent 停下等你审批时标签是否出现提醒点、`Cmd + Click` 点击报错里的 `src/main.rs:42:10` 能否直达 Cursor/VS Code/Zed 对应行列、`Cmd + Shift + E` 遇写文件类修复命令是否只粘贴待审而不自动执行且对密钥脱敏；若多标签并行盯盘效率明显高于现有终端则切换，否则卸载无残留成本。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>同时盯多个长耗时命令行 Coding Agent 时，终端最痛的不是渲染帧率，而是「不知道哪个标签卡住等我确认」「报错路径点不开对应行号」「快捷修错误删文件或泄露环境变量 Key」。Kaku 在 V0.34.0/V0.35.0 精准补齐这些工程细节：支持 `agy`/OpenCode/Aider/Amp/Goose/Crush 标签态与 `Shift + Enter` 透传、Kaku Assistant 改文件前强制展示 unified diff 并支持 `@file`/`@git` 附加上下文与按目录隔离会话、自动修错仅发送失败命令输出并自动脱敏 Key/Token、WebGPU 字体渲染与 macOS 27.3 原地升级修复，且无需注册账号、支持 BYOK 或复用本地 Codex 连接。限制也很清晰：仅支持 macOS，且目前两个圣诞新版本主要核验自官方 GitHub Release 与官网文档，尚未见到独立第三方横向实测报告。核验基于 GitHub Release 原文与官网，未本地安装实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>重度多开 Claude Code、Codex、Antigravity CLI、OpenCode 与 Aider 的 macOS 开发者，借助顶部标签图标与等待提示点统一调度多 Agent。</li>
+    <li>频繁在终端排障与编辑器跳转之间切换的工程师，利用 `Cmd + Click` 精确跳至 Cursor/VS Code/Zed/JetBrains 报错行列及 `Cmd + V` 贴图给 Agent。</li>
+    <li>不愿折腾 dotfiles 与插件的新手或非工程岗位，开箱即得 JetBrains Mono、自动浅深/纯黑/纯白主题、Lazygit/Yazi 快捷键与安全分级命令纠错。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/HiTw93/status/2137118531112271886" target="_blank"><span class="handle">@HiTw93</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Kaku/releases/tag/V0.35.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/tw93/Kaku/releases/tag/V0.34.0" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://kaku.fun" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/HaiQV58bsAAg2lI?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/HaiQV58bsAAg2lI?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 OpenAI 研究员 Jiayi Weng 实测 GPT-6.3 Astra：禁用神经网络与梯度下降，纯代码拿下 ImageNet-1K 66.0% 与 1290+ Elo 围棋</div>
+  <div class="section"><div class="section-label event">事件</div><p>2026 年 12 月 24 日，OpenAI 研究工程师 Jiayi Weng（`@Trinkle23897`）在个人博客与开源仓库发布《Beating Neural Nets with Code》实验报告。他在严格禁止最终程序在训练和推理全流程中使用任何神经网络、预训练特征或梯度下降的前提下，让 GPT-6.2 Astra 与 GPT-6.3 Astra（max 推理模式）从零编写并迭代纯代码策略：在完整 ImageNet-1K 50,000 张官方验证集上，GPT-6.3 Astra 写出的 237 行 Python 推理代码（9 尺度颜色/边缘特征 + 992 模式 Fisher 向量 + 岭回归闭式解 + 512 关联类别联合二次复核 Top-25 启发式）取得 66.0% Top-1（Top-5 83.9%，权重 62.18 MiB），高于 TorchVision AlexNet（56.5%）近 10 个百分点、逼近 ResNet-18（69.8%）；在 19×19 围棋中，GPT-6.3 Astra 亲自下棋对 Pachi 500 胜率仅 18.75%（6/32），但用其迭代 300 轮生成的约 2,000 行无神经网络 C++ 程序（MCTS + 局部棋型表/决策树 + 36,000 盘自弈，权重 34.9 MiB）对 Pachi 500 胜率飙至 75.0%（384/512），相对 Leela Zero 参考网络估算棋力超 1,290–1,364 Elo；此外在 11 项 MuJoCo 连续控制对强深度强化学习基线拿下 7 胜 1 平 3 负，《蒙特祖玛的复仇》均分达 389,348（原始 RGB 帧 413,929），CIFAR-100 仅 1,704 字节代码达 81.15%。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这项实验真正震撼之处不在于「推翻深度学习」——66.0% 距离当代前沿视觉模型仍相去甚远，Atari 57 款全集对 Agent57 仍是 19 胜 1 平 37 负，且分类器仍从 128 万张训练图拟合了 62.18 MiB 统计权重——而在于证明了「启发式学习（Heuristic Learning）」的拐点正在提前到来：当编码 Agent 的算法探索与自迭代成本持续暴跌，大模型不再需要在推理期每次决策都昂贵地充当「在线控制器」，而是退居「离线研发工程师」，把昂贵推理沉淀为确定性、可审计、运行时零 Token 开销的高效程序。正如作者本人半年前还在前作《Learning Beyond Gradients》中认为无法想象纯 Python 解 ImageNet，短短半年模型代际跃迁就推翻了旧边界；但也要保持审慎：作者明确声明这是个人探索而非 OpenAI 官方路线图，且仓库虽公开了代码、权重与结果日志，仍尚待独立第三方在同等算力预算与分布偏移条件下复现。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>对于高频、规则边界清晰、但实时调用大模型成本与延迟过高的业务（如边缘分类、游戏/调度策略、工业控制、日志过滤与高频路由），研发团队应立刻重新评估「让前沿 Coding Agent 离线写并进化专用确定性算法」的架构选项，将 Token 预算从线上每次请求转移到离线迭代与验证流水线；同时在医疗、物理机器人等高风险领域切勿把「代码可读」误等同于「行为安全」，仍须执行严格的分布外测试与安全边界校验。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2136988722789003565" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.gpts24.com/en/news/gpt-6-3-astra-writes-a-neural-net-free-imagenet-classifier-that-outperforms-alexnet" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/Hagb4aIaoAAOU0G?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/Hagb4aIaoAAOU0G?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Box 工程复盘：投入 40% 人力建 Agent 评测底座，将 Skills 架构重构从超 6 个月压到 2 个月内</div>
+  <div class="section"><div class="section-label event">事件</div><p>企业云内容平台 Box 发布工程复盘文章《The hidden bottleneck in agent development: The quality of your feedback loop》，详细披露其生产级 Agent 工程化历程。Box 团队首次从单轮 LLM 调用升级为多步推理 Agent 时耗时超过 6 个月，核心卡点并非写不出编排代码，而是「构建能力的速度远超验证其是否真变好的速度」。为此他们在 10 人团队中顶住业务排期压力，阶段性抽出 4 名工程师（40% 人力）专职夯实评测底座，并将评测开发列为每个 Agent 项目的同步必选项；回报在最近一次把多套定制 Agent 统一重构为基于 Skills 的自适应框架（Adaptive Agent Harness）时集中爆发——整个高难度重构在不到 2 个月内交付，期间仅用约 1 周便并行跑完至少 3 条顶层架构路线、约 10 组对照实验，最终基于实测证据收敛到「按子任务渐进式披露 Skills（Progressive Disclosure）」方案。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>Box 给出的不是抽象口号，而是一套极少公开的成熟企业级 Agent 评测架构设计。第一，不按单一最终答案率（task success rate）评判非确定性 Agent，也不锁死固定步骤顺序，而是对「必经行为、工具调用、真实环境状态（绝不轻信 Agent 自称已保存文件，必须独立反查环境）与执行效率」联合打分——他们正是靠监控 Token 与工具调用异常尖峰，抓出了动态扩展上下文后 Agent 在错误目录死循环读文件却不懂反问用户的隐性推理缺陷。第二，按决策用途将评测集硬分为三层：CI/CD 冒烟集（要求 100% 通过，Token 消耗涨幅超 5% 即需人工审批）、30%–40% 通过率的挑战集（允许以更多 Token 换完成率、回归只标红不卡死创新）以及永不用于上线前调参的生产盲测保留集（防刷榜过拟合）。第三，用「评测扩展 Agent + 改进提议 Agent（经人类把关）」形成双飞轮，把工程师从手工翻 trace 解放到定目标、审证据与做架构决策。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>所有正在推进多工具或 Skills 化改造的 Agent 研发团队都应警惕「先上线功能、有空再补 Eval」的陷阱——在缺少分层评测集与真实环境状态校验前，任何提示词与编排大改都会退化为盲人摸象。建议工程负责人立即核查自家 CI 中是否已拆分冒烟回归集与高难挑战集、是否设置了 Token 异常涨幅告警，以及是否用独立环境查询替代了「相信模型嘴上说已完成」。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2137339566826893373" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://blog.box.com/hidden-bottleneck-agent-development-quality-your-feedback-loop" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/Hala_2QacAA6ri7?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/Hala_2QacAA6ri7?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 40C3 安全大会技术披露：零开销「代数空操作」SGLang 分支 + CMA-ES 消融 284B+ 前沿 MoE 安全护栏</div>
+  <div class="section"><div class="section-label event">事件</div><p>在 2026 年 12 月第 40 届混沌通信大会（40C3）上，安全研究员发表题为《We don&#x27;t need Mythos, we have Mythos at home — ablating frontier MoE LLM models for security research》的技术演讲并引发 Hacker News 讨论。演讲摘要披露，由于前沿闭源安全能力模型高度受限、而开源权重前沿模型（如 284B+ 参数的 GLM-5.3 等 MoE 架构）在安全审计、SOC/WAF 防御与渗透测试场景频繁触发误拒，研究者基于开源 SGLang 构建了定制分支，利用静态预分配 GPU 缓冲的 CUDA-Graph 兼容「代数空操作（algebraic no-ops）」插桩机制，以仅 4%–8% 吞吐代价实现分布式张量并行 MoE 的实时激活追踪与引导；随后用 CMA-ES 黑盒优化器在极小方向子空间内自动搜索最优消融参数以剔除安全研究误拒，最后将 rank-1 更新直接烘焙进 FP8 权重中，使其在原版 SGLang 或 vLLM 上以零运行时开销运行。HN 现场参会者评论称，演讲者在台上数分钟内演示了针对新近披露 CVE 构建漏洞利用验证。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这项工程突破将过去仅适用于小尺寸稠密模型的表示工程与消融（abliteration）技术，直接推进到了多卡分布式、CUDA Graph 与 FP8 量化并存的超大规模 MoE 推理引擎层。核心创新在系统工程侧：传统前向钩子在多卡 CUDA Graph 与 MoE 路由下极易破坏捕获图并暴跌吞吐，而把引导向量做成固定显存地址的代数空操作，让研究人员得以在生产级推理速度下跑完黑盒进化优化，再通过权重离线烘焙彻底抹平部署成本。然而技术本身具有鲜明双刃剑属性：尽管作者将动机严格界定为欧洲本土开源安全防御（替代闭源独占工具），但同一套低开销 FP8 权重永久消融流程一旦被恶意行为者复用，同样意味着开源前沿权重在发布后几乎无法仅靠后训练拒答守住安全边界。目前演讲摘要已公开，但具体开源分支代码与复现细则仍待完整会议材料落地。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>企业安全团队与红蓝队应密切关注「本地开源前沿 MoE + 领域防御适配」带来的攻防效率跃升，加快内部资产补丁周期并测试针对 AI 自动化漏洞挖掘的 WAF/检测规则；模型发布方与合规团队则必须正视「开放权重无法单靠拒答微调维持长期防线」的现实，在开源前置评估、发布分级与基础设施侧纵深防御上提前做制度与技术准备。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://news.ycombinator.com/item?id=51079058" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://events.ccc.de/congress/2026/hub/en/event/40c3-2617-we-don-t-need-mythos-we-have-mythos-at-home-ablating-frontier-moe-llm-models-for-security-research/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Armin Ronacher 2026 年终反思《Endings and Beginnings》：智能体编码爆发下的开源维护者倦怠与生态断层</div>
+  <div class="section"><div class="section-label event">事件</div><p>2026 年 12 月 27 日，Flask 创建者、知名开源老兵 Armin Ronacher 发表长文《Endings and Beginnings》（获技术博主 Simon Willison 推荐并引发广泛共鸣），系统复盘自己在过去一年从「传统手写软件」彻底转向「Agentic Engineering」的心路震荡。他披露自己在不到三个月内靠编码 Agent 接连写出了 Python/JavaScript 引擎、AirPlay 实现、操作系统、以及可替代 Photoshop/Premiere 的原型，并以约 2 个月写出 150 万行代码的自研语言 Blood 为例，指出当前面向人类设计的语言与工具链（如冗长报错、依赖社区 RFC 共识的慢节奏评审）正在与 AI 编码工作流产生结构性摩擦；更尖锐的是，他坦言自己曾引以为豪的开源作品在「人人都能几小时 vibecode 一个类似轮子」的环境下失去关注度，而越来越多像他一样手握核心基础设施的资深维护者正在因倦怠与价值感流失考虑退出。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>这篇文章之所以在年末引发一线工程师集体共鸣（注意以下均属 Armin Ronacher 个人观察与判断），在于它撕开了 2026 年软件业最真实的撕裂面：一方面，代码生产边际成本趋近于零让单兵创造力空前释放，促使一部分开发者转向为 Agent 定制极简、高反馈密度的新一代语言与工具；另一方面，软件工程最稀缺的从来不是「写出第一版代码」，而是「长期维护安全边界、向后兼容、文档共识与社区信任」。当 AI 让低门槛 PR 洪峰淹没仓库、又让普通用户不再珍视人类打磨的公共轮子时，真正撑起整个互联网底座的资深开源维护者若大规模离场，后续谁来兜底供应链安全与关键协议演进，正成为整个行业尚未答出的考题。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>技术管理者与开源依赖方在 2027 年技术选型中，不能只看星标增长或 AI 生成 Demo 的炫目速度，更要审视关键底层库的核心维护者活跃度、资金赞助可持续性与治理防线；对个人工程师而言，与其在「写代码速度」上与 Agent 拼体力，不如加速把自身护城河转向系统边界定义、长期可维护性把关、评测标准建设与真实业务问题拆解。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>SparseTileAurora（WTFPL v2，GitHub 仓 danveloper/SparseTileAurora）：面向 NVIDIA Blackwell（Triton）与 Apple Silicon（MLX）的 64×64 块稀疏 + SQ4 4-bit 谱优化器（2.501 B/param），作者 M3 Max 自测 1B 推理微调端到端提速 2.48×、优化器状态较 FP32 AdamW 省约 24×，但 HN 尚无讨论且缺第三方独立复现，待外部核验 <a href="https://news.ycombinator.com/item?id=51074171" target="_blank">→</a></li>
+    <li>Compute on Demand（GitHub 仓 Pinchloaf/compute-on-demand-mainnet）：12 月 26 日上线 Base 主网的去中心化 P2P GPU 算力市场，结合 libp2p、USDC 链上托管与已上架官方 MCP Registry/Glama 的 MCP 服务，但刚上线两天且 HN 社区已警示容器隔离与真实主网资金安全风险，建议仅作架构观察勿轻率充值或跑生产任务 <a href="https://news.ycombinator.com/item?id=51069464" target="_blank">→</a></li>
+    <li>Cordure（GitHub 仓 huo-ju/cordure）：开发者 virushuo 用 Clojure 借鉴 DeepSeek Harness 思路重构的函数式 Agent 验证与约束内核，集成 systemd/cgroup v2/bubblewrap 隔离并给出 GLM-5.3-Flash-EXL3 17/18 验收与 145 tests，但作者明示尚未达终端用户可用水平且通用纯工具包待补，适合关注 Agent 约束框架者早期跟踪 <a href="https://x.com/virushuo/status/2137242495570637039" target="_blank">→</a></li>
+    <li>纯 SVG 滤镜 img 标签运行 98.8% MNIST CNN：X 转发披露零 JavaScript、零 WebAssembly、仅靠 1,134 个 SVG 滤镜原语在普通 HTML img 标签内编译运行 98.8% 准确率手写数字卷积网的极客实验；经两轮公开非 X 检索尚未命中原演示页与源码仓，标注待外部核验 <a href="https://x.com/xleaps/status/2137247795237060766" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>Rust 社区 LLM 贡献政策失灵争议（HN 28 赞 / 63 评）：Rust 贡献者撰文批评现行 LLM 披露政策与停滞的 RFC #3959 既拦不住低质 AI 垃圾 PR，又让合规开发者陷入自我怀疑与道德审查，折射出开源治理亟待从「查出身」转向「可验证测试与硬门槛」 <a href="https://news.ycombinator.com/item?id=51074176" target="_blank">→</a></li>
+    <li>Boris Cherny 存量代码库提示词实践（一夜回溯历史 Bug 建 CI 护栏）：Claude Code 创始人分享高复用 brownfield 提示词——让 AI 回溯全部历史 Bug 与回归、优先用类型检查与 Lint 规则自动补齐 CI 防线并向 90% 覆盖爬坡，自述在 Claude Code 仓库一夜达 30%–40% 历史回溯覆盖（属历史回溯评估，不等同未来线上故障率已降同等比例） <a href="https://x.com/shao__meng/status/2137059731315528039" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
