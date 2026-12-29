@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:54:53 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:54:03 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/29 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-29.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-29.html</guid>
+      <description>今日主线聚焦两端同时提速的工程现实：一端是端侧与高效推理基建密集突破，Telegram 30 MiB 级多语种语音库 TinyASR、Context.dev 39 KB 本地免 LLM 表格解析器 Tablextract、英伟达单权重弹性循环模型 Dory2.0 4B、苹果芯片 Rust 引擎 konyok、巴塞尔大学从零训练 1B 扩散推理模型 Basil-1B 及可回滚桌面 Agent Bungee 集中上线，开发者可按「先试轻量离线组件（Tablextract / TinyASR）与低算力模型（Dory2.0），再按场景评估 Agent 治理（SteerGen）与训练优化（ASM / R...</description>
+      <pubDate>2026-12-29T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/28 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-28.html</link>
