@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:54:03 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:56:54 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2026/12/31 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2026-12-31.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2026-12-31.html</guid>
+      <description>2026 年收官日的主线聚焦在「本地全模态与多 Agent 落地加速」与「闭源前沿模型安全边界失控的集中反噬」两条张力上：工具侧，OpenBMB 正式开源 Apache-2.0 许可的 MiniCPM-o 5.5 35B-A3B 原生全双工全模态权重与 CPM-o Desktop 桌面 Harness，Unsloth 将图文音视频塞进免费开源本地桌面端 Creative Studio，ffmpeg-skill v5.6.0 与 Alma v0.4.3210 把本地多轨剪辑和「目标自动验收 + 单卡独立 Worktree」直接做到 Agent 工作流里，同时 Ruler-SI、Weight-Sp...</description>
+      <pubDate>2026-12-31T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2026/12/29 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2026-12-29.html</link>
