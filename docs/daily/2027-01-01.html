@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AI 资讯日报 RSS" href="../feed.xml">
+<title>📡 AI 资讯日报 | 2027-01-01</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; --accent2: #f78166; --green: #3fb950; --purple: #bc8cff; --yellow: #d29922; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --text: #1f2328; --text2: #656d76; --accent: #0969da; --accent2: #cf222e; --green: #1a7f37; --purple: #8250df; --yellow: #9a6700; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+  .header .date { font-size: 16px; color: var(--text2); }
+  .header .main-thesis { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(188,140,255,0.1)); border: 1px solid rgba(88,166,255,0.2); border-radius: 10px; font-size: 17px; text-align: left; line-height: 1.8; }
+  .header .main-thesis .label { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .topic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section { margin-bottom: 14px; }
+  .section-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: inline-block; }
+  .section-label.event { color: var(--accent); }
+  .section-label.analysis { color: var(--purple); }
+  .section-label.usecase { color: var(--green); }
+  .section-label.impact { color: var(--yellow); }
+  .section p { font-size: 17px; color: var(--text); line-height: 1.8; }
+  .usecase-list { list-style: none; padding: 0; }
+  .usecase-list li { font-size: 16px; padding: 6px 0 6px 20px; position: relative; line-height: 1.7; }
+  .usecase-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+  .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sources .label { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 14px; color: var(--accent); transition: background 0.2s; }
+  .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+  .source-link .handle { font-weight: 600; }
+  .topic-link { display: block; padding: 4px 0; word-break: break-all; }
+  .tweet-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tweet-images img { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+  @media (prefers-color-scheme: light) {
+    .header .main-thesis { background: linear-gradient(135deg, rgba(9,105,218,0.06), rgba(130,80,223,0.06)); border-color: rgba(9,105,218,0.2); }
+    .source-link { background: rgba(9,105,218,0.06); border-color: rgba(9,105,218,0.2); }
+    .source-link:hover { background: rgba(9,105,218,0.12); }
+    .opp-list li, .watch-list li { border-bottom-color: rgba(208,215,222,0.5); }
+    .tweet-images img { border-color: var(--border); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tweet-images img { border: 1px solid rgba(139,148,158,0.4); }
+  }
+  .opportunities, .watchlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .opportunities h2, .watchlist h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .opp-list, .watch-list { list-style: none; padding: 0; }
+  .opp-list li, .watch-list li { font-size: 16px; padding: 8px 0 8px 20px; position: relative; line-height: 1.7; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .opp-list li:last-child, .watch-list li:last-child { border-bottom: none; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .nav .brand { font-size: 16px; font-weight: 700; }
+  .nav .brand a { color: var(--text); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="brand"><a href="../index.html">📡 AI 资讯日报</a></div>
+</div>
+<div class="header">
+  <h1>📡 AI 资讯日报</h1>
+  <div class="date">2027-01-01</div>
+  <div class="main-thesis">
+    <div class="label">🔥 今日主线</div>
+    <p>2027 年元旦前夜，模型架构与 Agent 工具生态出现两条清晰的交汇主线：一端是「循环 Transformer 与超稀疏记忆架构」同时在闭源旗舰与开源基座落子——SpaceX Super Intelligence 以 1.8T 循环 Transformer 推出 Grok 5 闭测，在 Artificial Analysis 综合指数追平 Gemini 4 Neon；前 xAI 联创 Igor Babuschkin 的 4 人团队开源 2.66T/52.8B 超稀疏基座 River-1-Base；Agnes 3.1 Flash 则用 42B/4.4B 稀疏激活叠加 20B 主机内存 n-gram 与权重共享循环层放出 Apache 2.0 权重与限时免费 API，而同日论文《Does Looping Really Reduce CoT Length?》用受控实验冷静拆穿了「权重共享自动缩短思维链」的直觉误区。另一端，面向开发者的本土化与低成本实用工具集体提速：Rust 图像检索工具 picgrep、纯 Swift 零依赖语音转写 Echo v2.1.0、开源语音控机 VoiceDive、39 个产品工程 Agent Skills、Meta MIT 音乐分轨 Stem Fission 与 525 行 Rust 多 Agent 蜂群底座 Spool 均已可查验代码上手；安全与合规边界也在收紧，Anthropic 因 Claude Desktop「Umber Finch」设备检测遭美国联邦法院提起拟议集体诉讼。
+
+覆盖说明（partial，覆盖不完整）：本期从X List页面有界采样：采到120条记录、36位可识别作者、58次DOM观察、50次滚动；成员总数与逐成员覆盖未核验，未读到不代表没有发帖。停止原因：bounded_list_observation。另附公开免登录补充源31条（GitHub 15、Hugging Face 14、RSS 2；HN源因上游502已优雅降级），补充源不改变X列表非全量采样属性。</p>
+  </div>
+</div>
+<div class="topic">
+  <div class="topic-title">🛠️ picgrep：Rust 本地图像视觉 grep 工具与 Agent MCP 检索层</div>
+  <div class="section"><div class="section-label event">一句话</div><p>用 Rust 与内置 ONNX Runtime 在本地离线检索图库，同时支持物体计数、空间布局、OCR 正则与 CLIP 语义复合查询，也可作为 MCP Server/Agent Skill 帮编程与视觉 Agent 省去大量读图 Token。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/sunmodza/picgrep" target="_blank">https://github.com/sunmodza/picgrep ↗</a></p>
+    <p><a href="https://sunmodza.github.io/picgrep/" target="_blank">https://sunmodza.github.io/picgrep/ ↗</a></p>
+    <p><a href="https://elsolitario.org/en/2026/12/31/picgrep-grep-for-images-ocr-clip" target="_blank">https://elsolitario.org/en/2026/12/31/picgrep-grep-for-images-ocr-clip ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>通过单行安装脚本、Homebrew、Cargo 或 Docker 安装静态二进制，直接对本地目录执行类似 `picgrep &quot;cat{2} on sofa -dog&quot; ./photos` 或 OCR/语义组合查询，全流程只读且零遥测；接入 Claude Code 等 Agent 时可启动 `picgrep mcp` 或用 `npx skills add` 安装对应 Skill（注意：独立博客 El Solitario 沙箱实测发现 `npx skills add` 依赖 Node &gt;= 22.20，在较旧 Node 18 环境会报错，但原生二进制与 Homebrew/Cargo/Docker 不受 Node 限制）。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>多模态 Agent 排查成百上千张截图或相册时，若逐张把原图塞进 VLM 既慢又费钱；picgrep 把 35 类本地 ONNX 检测、布局与文字模型封装成类似 ripgrep 的确定性过滤器。据项目基准及 El Solitario 12 月 31 日独立复现文章，其内存占用较 `rclip` 低约 1.9 倍（259 MB vs 492 MB），45 次跨模型 Agent 实测中在排除类查询上平均节省 26.5 倍 Token 且不读取原图。说明：本期核验基于 GitHub README、官方文档与第三方实测报道，未在本地安装运行。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>给 Claude Code 或桌面运维 Agent 挂载本地截图库检索能力，按报错文案（OCR）或界面元素快速定位目标截图而不耗尽视觉上下文预算。</li>
+    <li>摄影师、设计与内容团队对本地数万张素材离线按物体数量、人物构图与排除条件筛选（如「恰好两只猫且不含狗」），零云端上传隐私风险。</li>
+    <li>自动化 UI 回归或质检流水线中，用确定性 CLI 命令批量筛查包含特定图标、文字或异常布局的页面截屏。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/sunmodza/picgrep" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Echo v2.1.0：纯 Swift 零依赖 macOS 语音转文字工具，适配 Qwen-Audio-4-ASR-Streaming</div>
+  <div class="section"><div class="section-label event">一句话</div><p>MIT 开源的 macOS 菜单栏轻量听写工具发布 v2.1.0，正式接入阿里云百炼实时双工流式模型 Qwen-Audio-4-ASR-Streaming 与即时自定义热词，主打按住说话、松手秒出字。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/robbin/echo" target="_blank">https://github.com/robbin/echo ↗</a></p>
+    <p><a href="https://github.com/robbin/echo/releases" target="_blank">https://github.com/robbin/echo/releases ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>要求 macOS 14 及以上，可从 GitHub Releases 下载安装包或源码用脚本编译，在 `~/.config/echo/config.json` 中填入阿里云百炼或火山引擎 API Key 即可常驻菜单栏使用；支持按住快捷键直接输入光标处、中说英写（`Option+Shift+E`）以及配置专业术语热词，且自动绕过密码框并保留原有剪贴板内容。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>相比动辄按月高价订阅的云端 AI 听写客户端，Echo 采用纯 Swift 编写且零第三方依赖，安装包极小、无后台 Electron 内存膨胀；直接走官方流式 ASR API 按量计费（作者按日常高频使用估算约 ¥10–20/月）。v2.1.0 同步修复了上下文串台与多场景稳定性问题，很适合每天写提示词、写周报或做笔记的 Mac 重度用户。说明：本期核验基于原推、GitHub 仓库与 Releases 变更日志，未在本地实测语音链路。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>写长提示词（Prompt）、技术文档或即时回复微信/飞书消息时，用口述替代长时间键盘敲击，降低中英混输与专业术语纠错成本。</li>
+    <li>用内置热词表提前录入公司项目代号、模型名与代码库专有名词，减少中文场景下英文术语被误听写的概率。</li>
+    <li>跨语言沟通时启用中说英写模式，直接口述中文并在英文终端、GitHub Issue 或邮件编辑器中落盘英文。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/fankaishuoai/status/2138590632386150889" target="_blank"><span class="handle">@fankaishuoai</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/robbin/echo" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ VoiceDive：纯 Swift 轻量开源 macOS 语音控机助手（OpenAI SkyDive 平替）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>仅约 2MB 的原生 Swift macOS 桌面语音操控助手，通过自带 OpenRouter API 接入多款视觉模型驱动电脑操作，作为 $500/月 ChatGPT Pro 专属功能 OpenAI SkyDive 的低成本社区替代。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/KinGao294/voicedive" target="_blank">https://github.com/KinGao294/voicedive ↗</a></p>
+    <p><a href="https://hotrepo.ai/KinGao294/voicedive" target="_blank">https://hotrepo.ai/KinGao294/voicedive ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>仅支持 Apple Silicon 且要求 macOS 26 及以上系统，下载 Release 应用后授予辅助功能与录屏权限、配置 OpenRouter API Key，按下 `Q + Space` 语音下达指令即可连续执行屏幕识别与点击输入，支持语音播报反馈、本地 Markdown 记忆以及与 26 款 AI 编程/聊天 Agent 零 Token 接力。需要特别注意第三方审计站 HotRepo 指出的三项限制：其一，协议为 PolyForm Noncommercial 1.0.0（非 OSI 开源，严禁商用）；其二，目前仅开发者自签尚未经 Apple 公证，首次运行需在系统设置中手动放行；其三，尚不支持右键与拖拽操作，且官方提示自动化操作微信存在账号风控隐患。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>桌面 Computer-Use 正在从高门槛云端演示走向轻量原生常驻应用。VoiceDive 体积仅 2MB 却打通了屏幕理解、语音交互、本地 Markdown 长期记忆与外部 Agent 接力，作者估算使用 OpenRouter 路由折合约 ¥1.5/小时（具体取决于所选模型与任务步数），对个人探索语音驱动桌面工作流极具参考价值。说明：本期核验基于 GitHub README 与 HotRepo 独立审计页，未在本地 macOS 26 环境实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在个人 Apple Silicon（macOS 26+）设备上以按量 API 成本体验语音驱动浏览器查资料、填表单与跨应用操作，免去高额订阅门槛。</li>
+    <li>将长耗时编码或整理任务通过本地接力转交 Claude Code、Codex 等常驻 Agent，口述下发需求并靠本地 Markdown 维护个人偏好记忆。</li>
+    <li>开发者拆解其纯 Swift 辅助功能与截图闭环源码，用于研究低开销原生 macOS GUI Agent 架构（商用须另行获取授权或自行重写）。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/KinGao294/voicedive" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ product-engineering（Paweł Huryn）：39 个 MIT 开源产品工程 Agent Skills</div>
+  <div class="section"><div class="section-label event">一句话</div><p>基于 4 款已上线真实 SaaS 产品实战打磨的 39 个 `SKILL.md` 规范技能包，以 MIT 协议开源，覆盖从需求验证、架构设计、编码实现到「跨模型独立代码审查」上线的端到端闭环。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/phuryn/product-engineering" target="_blank">https://github.com/phuryn/product-engineering ↗</a></p>
+    <p><a href="https://hermes-ai.net/news/pawe-huryn-s-open-source-toolkit-ships-saas-products-with-45-agent-skills" target="_blank">https://hermes-ai.net/news/pawe-huryn-s-open-source-toolkit-ships-saas-products-with-45-agent-skills ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>支持 Claude Code、Codex、Cursor、Gemini CLI、OpenCode 与 GitHub Copilot 等遵循 `SKILL.md` 规范的编程代理，运行 `npx skills add phuryn/product-engineering` 一键安装后，在项目内执行 `/product:start-here` 进入分阶段引导流程，并可在实现阶段强制启用第二款异构模型执行独立 Code Review 循环。注：早期外媒报道曾称包含 45 个技能，但经直接核验当前 GitHub 仓库主分支实际整理为 39 个技能文件，且效果高度依赖团队是否严格执行其审查关卡。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>大多数开源 Prompt/Skill 合集停留在碎片化技巧层面，而这套库从真实商业化 SaaS 交付中反推工程纪律——把「写代码之前先验证需求」与「实现模型与审查模型分离」固化为可复用工作流，且附带真实案例复盘（CASE-STUDIES.md）与演练手册，免费 MIT 协议可直接按团队规范裁剪。说明：本期核验基于原推、GitHub 仓库目录与独立媒体报道，未实际执行安装演练。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>独立开发者或小团队用 Claude Code/Codex 从 0 到 1 搭建 SaaS 时，直接套用现成的需求拆解、脚手架评审与上线前自检流水线。</li>
+    <li>工程团队改造现有单模型「自写自查」习惯，引入其中跨模型独立审查 Skill 降低 AI 幻觉与边界条件遗漏。</li>
+    <li>作为企业内部编写自有 `SKILL.md` 规范库的结构模板，借鉴其阶段触发与门禁设计。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/shao__meng/status/2138451301184725216" target="_blank"><span class="handle">@shao__meng</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/phuryn/product-engineering" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/Ha1MdskWkAAzkQs?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/Ha1MdskWkAAzkQs?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Meta Stem Fission：MIT 开源 SOTA 4 轨音乐分离与去混响模型家族</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Meta FAIR 以 MIT 协议开源音频源分离模型 Stem Fission，在标准音乐分轨基准 MUSDB18-HQ 达到 14.97 dB cSDR 领先水平，并同步提供仅需 4GB 显存的 Small 轻量版与专业去混响权重。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/facebookresearch/stem-fission" target="_blank">https://github.com/facebookresearch/stem-fission ↗</a></p>
+    <p><a href="https://huggingface.co/facebook/stem-fission" target="_blank">https://huggingface.co/facebook/stem-fission ↗</a></p>
+    <p><a href="https://arxiv.org/abs/2612.27694" target="_blank">https://arxiv.org/abs/2612.27694 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>通过 `uv tool install` 或 pip 安装命令行工具后，一行命令即可把任意立体声音频拆分为人声、鼓、贝斯与其他乐器 4 轨（`v1-Large` 追求极限音质，`v1-Small` 速度提升约 40 倍且仅占 4GB 显存），或调用 `dereverb-v1-Large` 专门清除房间混响与底噪，模型权重自动从 Hugging Face 拉取。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>长期以来商用友好（MIT 协议）且音质能打的开源分轨工具选择有限，Stem Fission 既在学术基准刷新纪录，又兼顾消费级 GPU 可用性与工程包装（支持 `uv` 一键 CLI、Hugging Face 托管与清晰 PyTorch 推理接口），对播客降噪、混音采样与多模态音频数据清洗都极具性价比。说明：本期核验基于原推、GitHub 仓库、HF 模型卡与 arXiv 摘要，未在本地运行音频推理。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>播客制作人、网课讲师与视频创作者使用 `dereverb-v1-Large` 批量去除室内回声，快速提升非专业录音棚素材的人声清晰度。</li>
+    <li>音乐制作、翻唱伴奏与二创剪辑团队用 MIT 许可的 `v1-Large` / `v1-Small` 在本地提取干净干声、鼓点与器乐伴奏，无在线工具版权与上传顾虑。</li>
+    <li>语音识别（ASR）或歌声合成训练流水线中，作为前置数据清洗算子自动剔除背景配乐与混响干扰。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2138635564509462928" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/facebookresearch/stem-fission" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2138635116675317760/img/QeRhoAIUU-MV2hnj.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2138635116675317760/img/QeRhoAIUU-MV2hnj.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Spool：525 行 Rust + Python 开源多 Agent 蜂群调度与 MCP 桥接框架</div>
+  <div class="section"><div class="section-label event">一句话</div><p>用 525 行核心 Rust 路由搭配 Python 编排与 YAML 协议，在单机上把多 Agent 蜂群从「O(N²) 上下文爆炸」收束为常量分组看板通信，并内置支持 Hermes Agent、OpenCode 等工具的 MCP 桥接。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://github.com/matt-quant-heads-io/spool" target="_blank">https://github.com/matt-quant-heads-io/spool ↗</a></p>
+    <p><a href="https://afengblog.com/blog/spool-rust-middleware-109k-agent-swarm" target="_blank">https://afengblog.com/blog/spool-rust-middleware-109k-agent-swarm ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>MIT 协议开源，无需 GPU 即可在本地通过内置 Mock 模式与 Web UI 跑通 Peer-to-peer、Hierarchical、Debate、Recursive 与 Committee 五种 YAML 通信协议，也可通过 `bridge.py` 将蜂群封装为 `ask_swarm` / `swarm_result` MCP 工具接入 Hermes Agent、OpenCode、Pi 或 OpenClaw。需了解独立中文源码拆解文 AFeng Blog 揭示的真实工程边界：官方广为流传的「单机 109,000+ Agent、5.3 亿 Token 仅花 $5.72」是在租用 8×H200 上跑 `Qwen3-0.6B`，通过 13,625 个 8 人小组看板复用 4,096 个并发槽实现（实际全流程含空置/开销账单拆解约 $9.08），且默认 Web UI 限 16–10,000 节点、当前日志存在内存常驻上限，并非在普通笔记本上跑十万个大模型。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>多 Agent 系统真正卡脖子的往往不是模型智商，而是通信拓扑失控与权限越界。Spool 的核心设计极其克制——`main.rs`（176 行）与 `protocol.rs`（349 行）用声明式 YAML 和 `Bus::send` 原子权限门禁硬控谁能给谁发消息，既能当轻量 MCP 蜂群底座，也是极佳的多 Agent 系统架构教材。说明：本期核验基于 GitHub 仓库与 AFeng Blog 源码拆解，未在本地部署压测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>在个人或团队的 Hermes Agent / OpenCode 环境中挂载 `bridge.py` MCP 服务，遇到复杂调研或代码评审时按 Committee/Debate 协议并行拉起多视角子代理汇总结论。</li>
+    <li>多 Agent 平台架构师直接研读其 525 行 Rust 协议路由器与 8 人小组看板设计，借鉴常量级上下文控制思路避免大规模 Agent 协作费用失控。</li>
+    <li>研究人员在无 GPU 环境下快速原型验证不同多智能体协作拓扑（层级、辩论、递归）的消息流与收敛行为。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://github.com/matt-quant-heads-io/spool" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Agnes 3.1 Flash：Apache 2.0 稀疏多模态推理模型（1M 上下文 + 免费试用 API）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Agnes AI 以 Apache 2.0 协议开源约 42B 总参 / 4.4B 激活参数的稀疏多模态推理模型，融合 20B 主机内存 n-gram 嵌入表、权重共享循环层与 1M 上下文，并提供限时免费 API 试用。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash" target="_blank">https://huggingface.co/Agnes-AI/Agnes-3.1-Flash ↗</a></p>
+    <p><a href="https://www.tao.media/agnes-ai-releases-3-1-pro-for-3d-modeling-and-flash-with-free-api-access" target="_blank">https://www.tao.media/agnes-ai-releases-3-1-pro-for-3d-modeling-and-flash-with-free-api-access ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>个人开发者最快路径是直接申请官方推出的限时免费 API 体验编码与长文档工具调用；本地自托管需使用 vLLM 0.36 nightly 版本加载仓库自带的 `vllm_plugin/` 插件，BF16 精度约需 84GB 显存外加 41GB 主机内存（用于承载 20B 参数的 host-memory n-gram 表），适合单机 80GB+/双卡工作站或企业推理节点。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>Agnes 3.1 Flash 在一个 Apache 2.0 商用友好的中等体量模型上，同时集成了 2026 年底最受关注的四项效率技术——稀疏 MoE（4.4B 激活）、Gated DeltaNet + 稀疏注意力、主机内存卸载式 n-gram 记忆，以及第 16–27 层的权重共享循环推理块，并具备原生多模态与工具调用能力。客观边界方面：其官方自报 DeepSWE 1.1 达 73.45 表现亮眼，但模型卡也诚实披露其在 AA-Omniscience 事实性净分仅 -4.33（幻觉罚分仍明显），且所有跑分目前均属官方自报，待第三方榜单复核。说明：本期核验基于 HF 模型卡与 Tao Media 报道，未实际部署或调用其 API。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>个人开发者与中小团队先通过限时免费 API 在长上下文代码库问答、多轮工具调用与图文理解任务中做低成本对比评估。</li>
+    <li>拥有单卡 96GB / 双卡 48GB+ 大内存推理服务器的团队，部署 Apache 2.0 权重作为低激活算力成本的百万上下文内部 Agent 引擎（需搭配外部检索降低事实幻觉）。</li>
+    <li>推理引擎与架构研究者参考其 `vllm_plugin/` 实现，拆解 host-memory n-gram 与权重共享循环块在 vLLM 中的显存-内存协同调度方式。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ River-1-Base：Igor Babuschkin 团队开源 2.66T/52.8B 超稀疏 1M 上下文基座模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>前 xAI 联创 Igor Babuschkin 创立的 River 开源 2.66 万亿参数（单 token 仅激活 52.8B，稀疏比 50.4×）原生百万上下文基座模型，4 人团队耗时约 60 天、约 750 万美元算力训成。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/riverai-org/River-1-Base" target="_blank">https://huggingface.co/riverai-org/River-1-Base ↗</a></p>
+    <p><a href="https://river.ai/river-1-base" target="_blank">https://river.ai/river-1-base ↗</a></p>
+    <p><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank">https://simonwillison.net/2026/Dec/31/grok-5-river-1/ ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>权重托管在 Hugging Face（BF16 体量约 5.32 TB），面向具备多机 GPU 集群的模型研发机构与后训练团队开放下载，可用于 SFT、RLVR 强化学习与长上下文垂直领域继续预训练；普通个人开发者目前无法直接作为对话助手使用，因为它是尚未经过指令微调的纯 Base 模型。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>在动辄数百人团队与数亿美元训练预算的军备竞赛里，River 用 4 名核心成员、约 138 万 GB300 GPU 小时训出 2.66T 超稀疏架构（含 235B Engram 稀疏记忆模块，有效吞吐按 52.8B 激活计算），被 Simon Willison 评为跨年夜与 Grok 5 并列的另一大架构信号——它说明超稀疏 MoE + 大规模参数化记忆正在大幅压低前沿基座模型的团队与资金门槛。限制在于硬件门槛极高且尚无官方指令/对话版本。说明：本期核验基于 HF 模型页、River 官方博客与 Simon Willison 评述，未下载运行权重。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>大模型后训练团队与开源实验室将其作为新一代超稀疏百万上下文基座，开展领域 RLVR、代码推理微调或蒸馏小模型实验。</li>
+    <li>芯片与推理系统厂商用该开源权重实测 50.4× 超稀疏路由与 235B Engram 查表在多卡显存带宽与专家通信上的真实瓶颈。</li>
+    <li>AI 基础设施决策者对比其 4 人/60 天/$7.5M 训练公开披露数据，重新校准自研超稀疏基座的 ROI 与算力采购策略。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/riverai-org/River-1-Base" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ SkyCUA：双速实时 Computer-Use Agent，开源 27B/9B 权重与 vLLM 快动作引擎</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Accio 团队开源双速桌面/网页操控 Agent（SkyCUA-27B 与 9B），在统一 vLLM 引擎内共享常驻主干并叠加轻量快动作分支，让日常点击操作告别每步漫长思维链等待。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/papers/2612.48821" target="_blank">https://huggingface.co/papers/2612.48821 ↗</a></p>
+    <p><a href="https://github.com/Accio-org/SkyCUA" target="_blank">https://github.com/Accio-org/SkyCUA ↗</a></p>
+    <p><a href="https://huggingface.co/Accio-Lab/SkyCUA" target="_blank">https://huggingface.co/Accio-Lab/SkyCUA ↗</a></p>
+    <p><a href="https://arxiv.org/abs/2612.48821" target="_blank">https://arxiv.org/abs/2612.48821 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>在 Linux + NVIDIA CUDA 环境下安装仓库依赖，从 Hugging Face 拉取 `SkyCUA-9B` 或 `SkyCUA-27B` 权重后运行 `skycua-serve` 启动定制 vLLM 推理服务，再参考 `examples/predict.py` 接入截图输入与桌面/浏览器执行器即可实测双速决策切换。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>当前 GUI Agent 的最大痛点是「点一个按钮也要思考十秒」，难以胜任游戏、视频剪辑或高频网页交互。SkyCUA 在同一套服务进程里让快分支单次前向直出坐标，复杂规划才交回慢主干：论文报告其在 OSWorld-50 达 53.62%（9B，提速 3.93×）、WebArena-282 达 58.16%、ScaleWoB-162 达 77.78%（提速 6.74×），实时交互基准 Marsh Shot 较 OpenAI Skydive 提速达 8.70×。但论文也如实暴露了短板——在复杂动态博弈的 WebGames-22 上准确率下降 9.09 个百分点，说明快慢切换策略在高难度状态推理上仍有权衡。说明：本期核验基于 GitHub、HF 与 arXiv 原文，未本地部署实测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>自动化测试与 RPA 团队部署 9B/27B 本地权重，在隐私隔离内网中执行高响应速度的 ERP、后台管理与跨软件回归操作。</li>
+    <li>Computer-Use Agent 研发者借鉴其统一 vLLM 快动作 Overlay 架构，降低自有 GUI 代理的端到端延迟与推理成本。</li>
+    <li>多模态实时交互研究者在 OSWorld 与 WebArena 等开放基准上复现快慢双系统切换的精度-延迟权衡曲线。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.48821" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ WoRV-0：9B 紧凑具身 VLM 机器人控制模型（带记忆 + Adaptive Keypose）</div>
+  <div class="section"><div class="section-label event">一句话</div><p>Hugging Face 当日热榜第一（▲108）的开源具身操作模型，用 9B 视觉语言模型直接输出文本形态的自适应关键位姿与记忆回溯，以仅 401 小时 H200 训练在 RoboMME 取得 93.1% 成绩。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/papers/2612.47164" target="_blank">https://huggingface.co/papers/2612.47164 ↗</a></p>
+    <p><a href="https://github.com/worv-ai/WoRV-0" target="_blank">https://github.com/worv-ai/WoRV-0 ↗</a></p>
+    <p><a href="https://arxiv.org/abs/2612.47164" target="_blank">https://arxiv.org/abs/2612.47164 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>代码、模型权重及 24,902 条仿真演示数据已于 12 月 30–31 日陆续开源至 GitHub 与关联仓库，支持通过 `uv sync` 或仓库自带 Docker 镜像在 LIBERO-PRO 与 RoboMME 仿真基准中一键拉起评测与微调。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>传统 VLA（视觉-语言-动作）模型往往需要定制连续动作头且受限于短视记忆，WoRV-0 基于 `Qwen3.5-9B` 将机器人三维轨迹压缩为紧凑的 Adaptive Keypose 文本 token，既保留原 VLM 通用推理与长程记忆能力，又把训练算力压低至 401 个 H200 GPU 小时。论文报告其在需历史记忆的 RoboMME 基准取得 93.1%（高于 GPT-6 Astra 零样本的 92.1%）、LIBERO-PRO 达 71.5%。边界在于当前开源验证主要集中在仿真基准，跨真实机械臂硬件迁移仍需额外标定与真机微调。说明：本期核验基于 arXiv 摘要与 GitHub 仓库，未实际拉起仿真容器。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>高校与创业公司的具身智能团队在有限算力下复现记忆增强型 VLA 路线，并直接利用其 2.49 万条演示数据做预训练基线。</li>
+    <li>机器人操作算法工程师测试 Adaptive Keypose 文本表征在多步骤长程抓取（如记住先前放入抽屉的物品位置）中的泛化效果。</li>
+    <li>VLM 研究者对比纯文本动作 token 与独立扩散动作头（Diffusion Policy）在推理延迟与微调成本上的差异。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.47164" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ GroovaMusic（Producer）：蚂蚁 inclusionAI 开源 48kHz 立体声连续表征音乐生成模型</div>
+  <div class="section"><div class="section-label event">一句话</div><p>蚂蚁集团 inclusionAI 开源端到端自回归完整歌曲生成模型 GroovaMusic Producer，用连续声学表征 MSVAE 替代传统离散音频 token，支持 48kHz 立体声输出、可选 `--cot` ABC 乐谱规划与 SGLang 加速推理。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/inclusionAI/GroovaMusic" target="_blank">https://huggingface.co/inclusionAI/GroovaMusic ↗</a></p>
+    <p><a href="https://github.com/inclusionAI/GroovaMusic" target="_blank">https://github.com/inclusionAI/GroovaMusic ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>按 GitHub 说明配置 CUDA 环境与权重后，输入歌词与风格提示即可运行推理脚本生成完整歌曲；可加 `--cot` 参数先生成 ABC 记谱结构再合成音频以增强编曲连贯性，亦支持 `--backend sglang` 与 `--streaming` 降低长音频生成延迟。必须严格注意合规边界：该项目采用严格的非商业学术研究许可（禁止任何商业用途与生产部署），且当前开源权重仅包含 Producer 音频生成模块，不包含完整的 Composer 模块。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>离散音频 tokenizer 往往在高频细节与人声质感上损失明显，GroovaMusic 展示了连续表征自回归结合显式乐谱 CoT 的工程落地路径，并直接给出 SGLang 推理后端与流式接口，为开源音乐生成研究提供了难得的高采样率（48kHz 立体声）复现基座。说明：本期核验基于原推、Hugging Face 模型卡与 GitHub 仓库，未在本地生成试听。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>音频与音乐 AI 研究者对比连续 MSVAE 表征与传统离散编解码器在 48kHz 完整歌曲人声保真度与曲式结构上的差异。</li>
+    <li>探索 `--cot` ABC 记谱中间规划对副歌重复、和弦推进与节奏稳定性的可控性提升（仅限非商学术实验）。</li>
+    <li>推理框架开发者参考其 SGLang 流式音频解码适配方式，用于构建低首包延迟的多模态音频生成管线。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/Gorden_Sun/status/2138642191631483075" target="_blank"><span class="handle">@Gorden_Sun</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://huggingface.co/inclusionAI/GroovaMusic" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2138642040296775680/img/tCgMIxSA_0Yp93B0.jpg" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2138642040296775680/img/tCgMIxSA_0Yp93B0.jpg" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ Local LLM Leaderboard（OpenEvals）：本地开源量化模型 Agent 能力与 262k 显存帕累托前沿榜</div>
+  <div class="section"><div class="section-label event">一句话</div><p>交互式 Hugging Face Space 榜单（1.5k+ 点赞，12 月 31 日更新），专门评测可在本地跑的开源模型 GGUF/EXL3/vLLM 量化与微调版本在真实 Agent 编程任务上的得分，并可视化 262k 长上下文下的显存帕累托最优解。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard" target="_blank">https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard ↗</a></p>
+    <p><a href="https://github.com/NielsRogge/harbor-hf-jobs" target="_blank">https://github.com/NielsRogge/harbor-hf-jobs ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>直接打开网页即可按可用显存预算（如单卡 24GB/48GB/96GB 或统一内存 Mac）、量化格式（GGUF、EXL3、vLLM）筛选 Qwen4、Qwen3.8、DeepSeek-V4.1-Flash、Inkling 2 Mini 等模型的综合 Agent 得分与 262k 上下文显存曲线；若需复现或评测自家微调/量化权重，可直接克隆其开源底座 `NielsRogge/harbor-hf-jobs`，一键提交到 Hugging Face Jobs + Sandbox 上运行并自动上传完整轨迹与运行 `audit.py` 防作弊审计。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>很多本地模型榜单只测传统问答或短上下文，和真实 Coding Agent 体验严重脱节；该榜单直接用 DeepSWE 与 Terminal-Bench 2.1 两项硬核工程基准评估各种量化版本，帮你一眼看清「同样塞进 48GB 显存，是选大参数低比特量化还是小参数高精度更稳」，且评测脚本与原始执行轨迹完全透明可查。说明：本期核验基于 HF Space 页面与 `harbor-hf-jobs` GitHub 源码文档，未自行提交复跑作业。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>个人开发者在购置显卡或 Mac Studio 统一内存前，按 262k 上下文真实显存占用挑选最划算的本地 Coding Agent 模型与量化档位。</li>
+    <li>企业私有化 AI 团队验证不同 GGUF/EXL3 量化方案在 Terminal-Bench 等真实终端工具调用任务上的能力折损，避免盲目降比特导致工具调用崩坏。</li>
+    <li>开源模型微调作者直接复用 `harbor-hf-jobs` 评测管线，在公开透明的沙箱轨迹下发布自家量化/微调版本的客观基准成绩。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">🛠️ OmniALE（南大 × Qwen）：88 项专业音视频 Agent 开源评测套件与 17 模型榜单</div>
+  <div class="section"><div class="section-label event">一句话</div><p>南京大学与 Qwen 团队以 MIT 协议开源面向专业级音视频制作与分析的 Agent 基准套件（Docker 沙箱 + 88 项长程任务），实测揭示哪怕最强闭源旗舰在复杂多模态工程链路中也仅刚过及格线。</p></div>
+  <div class="section"><div class="section-label event">链接</div>
+    <p><a href="https://huggingface.co/papers/2612.48994" target="_blank">https://huggingface.co/papers/2612.48994 ↗</a></p>
+    <p><a href="https://github.com/NJU-LINK/OmniALE" target="_blank">https://github.com/NJU-LINK/OmniALE ↗</a></p>
+    <p><a href="https://arxiv.org/abs/2612.48994" target="_blank">https://arxiv.org/abs/2612.48994 ↗</a></p>
+  </div>
+  <div class="section"><div class="section-label analysis">怎么玩</div><p>代码与评测脚本采用 MIT 协议开源，克隆仓库并拉取官方 `omniale:v1.0` Docker GPU 容器即可在隔离沙箱中接入自有 Agent（支持命令行多媒体工具链调用、单任务最高 5 小时 GPU 时长上限），按确定性输出检验与多模态评分协议自动打分。</p></div>
+  <div class="section"><div class="section-label analysis">为什么值得关注</div><p>它把多模态 Agent 评测从「看图说话」拉进了真实的专业音视频生产深水区（涵盖复杂剪辑、音轨修复、字幕同步与跨模态工程脚本编排）。论文公布的 17 组主流模型榜单颇具警示意味：榜首 Claude Opus 5.6 仅得 62.34/100，而参测开源与国产模型整体落后榜首超 25 分，清晰标出了 2027 年多模态 Agent 工具链编排能力的巨大空白。限制在于完整复跑 88 项长程 GPU 任务算力与时间开销较高，适合团队按子集抽测。说明：本期核验基于 arXiv 原文与 GitHub 仓库，未实际拉起 Docker 评测。</p></div>
+  <div class="section"><div class="section-label usecase">应用场景</div><ul class="usecase-list">
+    <li>多模态模型与 Agent 框架团队选取其中代表性子任务作为回归测试集，衡量模型在 FFmpeg、音频处理与视频分析工具编排上的真实长程稳定性。</li>
+    <li>音视频软件与 AIGC 创作平台工程师参考 88 项专业任务拆解，补齐自家产品 Agent 在长程错误恢复与时间轴对齐上的短板。</li>
+    <li>评测选型负责人参考其 17 模型基线数据，理性评估当前闭源与开源模型在专业音视频自动化中的真实可用上限。</li>
+  </ul></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.48994" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 SpaceX Super Intelligence 发布 Grok 5 闭测：1.8T 循环 Transformer，22 万卡 11 天训成</div>
+  <div class="section"><div class="section-label event">事件</div><p>2026 年 12 月 31 日，SpaceX Super Intelligence（合并 xAI 后的前沿模型实体）正式宣布启动新一代旗舰模型 Grok 5 封闭测试。官方公告披露，Grok 5 采用约 1.8 万亿参数循环 Transformer（Looped Transformer）架构，基于全新自研 C++ 训练与纯 CUDA/PTX 推理栈，在 220,000 张 NVIDIA GPU 集群上仅耗时 11 天完成 100T token 训练，GB300 NVL72 机架中位功耗推至 136kW 额定功率的 86%。第三方机构 Artificial Analysis 同步公布独立评测结果：Grok 5 综合智能指数达 60 分，与 Gemini 4 Neon 持平，较上代 Grok 4.7 暴涨 25 分；在 AA-Briefcase 商业办公榜（1822 Elo）与 Terminal-Bench-Science（79%）登顶，幻觉率压低至 6%。闭测期间 API 按半价计费（输入 $2 / 输出 $6 每百万 token），目前仅限受邀白名单开放。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>Grok 5 释放了两重硬核技术信号：一是基础设施极度垂直整合带来的训练速度飞跃（11 天吃下 100T token 与 86% 机架满载率，几乎榨干了 GB300 集群物理极限）；二是将「循环 Transformer」首次在 1.8T 超大规模前沿闭源模型上跑出顶级榜单成绩，让固定参数量通过迭代计算换取更高推理深度成为 2027 年新范式。不过 Simon Willison 也指出，目前该模型仍处封闭测试且尚未向大众开放，包括其在内的多数独立开发者暂未实测其真实代码与长上下文体验，API 稳定价格与全面开放时间亦待观察。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>闭源第一梯队的格局在 2027 年第一天即被拉回贴身肉搏，Grok 5 的半价闭测定价（$2/$6）对同梯队高端推理 API 构成直接价格施压；对开源社区而言，循环架构与高效推理栈的组合或将加速新一轮「算力深度替代盲目堆参」的技术跟进。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2138774959824748988" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://spacexsi.com/news/grok-5" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://artificialanalysis.ai/articles/grok-5" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Anthropic 因 Claude Desktop「Umber Finch」隐蔽设备检测遭美国联邦集体诉讼</div>
+  <div class="section"><div class="section-label event">事件</div><p>继 12 月 27–29 日开发者社区曝光 Claude Desktop 暗中下发代号「Umber Finch」的设备检测组件（详见本报 12 月 29 日报道及 12 月 31 日自查脚本推荐）后，事件于 12 月 30 日正式升级为司法诉讼。两名个人用户 Ryan Boswell（得州）与 James Downey（密歇根州）在加州北区联邦法院向 Anthropic 提起长达 56 页的拟议全国集体诉讼（案号 3:26-cv-17205，Boswell and Downey v. Anthropic, PBC），提出涵盖计算机欺诈与滥用法（CFAA）、加州隐私法规等 11 项诉求，主张争议金额超 500 万美元。同期 Anthropic 于 12 月 29 日更新帮助中心承认，该防滥用试验组件在 12 月 15 日至 27 日间影响了不足 10% 的个人桌面账号，并坦言相关代码扫描范围超出必要边界，目前已全量移除并承诺删除所收集数据。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>严格从证据边界看，该案目前仅处于一审起诉阶段——原告指控尚未经过法院事实认定，亦未获集体诉讼认证，且起诉书自身承认目前尚无法证明两名原告设备实际触发了扫描逻辑；Anthropic 方面此前已将其定位为反欺诈风控误伤并主动回滚清理。但无论最终法律责任如何裁定，这次风波直接击中了桌面 AI 客户端的核心信任红线：当拥有本地文件与终端访问权限的 AI 应用在未获明示告知的前提下静默下发本地环境探测脚本，即便初衷是反黑产，也会迅速触发开发者反弹与合规诉讼。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>2027 年本地化 AI 桌面客户端与编程 Agent 的竞争将把「可审计遥测边界与最小权限披露」推向台前；企业安全团队大概率会收紧对闭源桌面 AI 应用本地权限的审批，并推动带完整本地日志与开源可审客户端的采用。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/xiaohu/status/2138630281288683735" target="_blank"><span class="handle">@xiaohu</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.datastudios.org/post/anthropic-sued-claude-desktop-umber-finch-class-action" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://aiparabellum.com/claude-users-sue-anthropic-umber-finch-device-checks" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/media/Ha0wIdzbwAAvW3c?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/Ha0wIdzbwAAvW3c?format=jpg&amp;name=medium" loading="lazy" /></a>
+    <a href="https://pbs.twimg.com/media/Ha0wKsBbUAA1_vZ?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/media/Ha0wKsBbUAA1_vZ?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 Tesla 公布 Optimus Gen 3 自主 1v1 踢球与失误恢复演示，量产交付仍指向 2027 年底</div>
+  <div class="section"><div class="section-label event">事件</div><p>2026 年 12 月 31 日，Tesla 放出一段 2 分 39 秒的 Optimus Gen 3 综合演示及 3 分钟 1v1 足球对抗视频，展示人形机器人在户外草坪自主追踪与带球射门、上下坡行走、双机协同抬沙发，以及在「Optimus Academy」货架抓取零食失败后自行重新定位抓起的片段。Tesla 宣称视频中所有动作均由机载纯视觉与端到端神经网络自主决策完成，全程无人工遥操作。但媒体同时指出，该亮相时间较马斯克原定的 2026 年 Q1 推迟了约 9 个月，对外商业交付目标目前指向 2027 年第四季度。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>在户外非结构化草皮上完成动态 1v1 踢球、双机受力协同以及展示「抓空后重试」的闭环恢复，确实展现了全身动力学平衡与视觉-动作控制链路相比早期僵硬步态的明显进步。但必须保持冷静的事实核验边界：此次放出的仍是经过剪辑的官方宣传片，混剪了不同批次机型，未公开连续运行时长、真实任务成功率、失败频次与电池续航，也尚未接受第三方独立现场审计；在无遥操作声明获外部实测验证前，宜将其视为工程阶段性进展而非量产落地凭证。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>人形机器人赛道在 2027 年进入「从炫技视频转向连续自主作业与成本爬坡」的兑现大考；相比遥遥领先的宣传预期，工业与消费级客户接下来更关注真实工厂节拍、平均无故障时间与单机 BOM 降本曲线。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://x.com/dotey/status/2138734557658513498" target="_blank"><span class="handle">@dotey</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://www.unite.ai/tesla-reveals-optimus-gen-3-with-autonomous-soccer-and-object-handling" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://therobotdaily.com/tesla-optimus-gen-3-soccer-no-teleoperation-reveal" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+  <div class="tweet-images">
+    <a href="https://pbs.twimg.com/amplify_video_thumb/2138703592022581249/img/cGhFBTHDLVvEXDJn?format=jpg&amp;name=medium" target="_blank"><img src="https://pbs.twimg.com/amplify_video_thumb/2138703592022581249/img/cGhFBTHDLVvEXDJn?format=jpg&amp;name=medium" loading="lazy" /></a>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-title">📡 《Does Looping Really Reduce CoT Length?》实证拆解循环 Transformer 迷思</div>
+  <div class="section"><div class="section-label event">事件</div><p>在 Grok 5 与 Agnes 3.1 Flash 同日将循环 Transformer（Looped Transformer）推上热点的节骨眼上，开源论文《Does Looping Really Reduce CoT Length?》（附代码仓库 `Lankshdj/Loop`）发表系统性受控实证研究。作者跨越 6 个开源基座（包括 Qwen3-4B、Qwen3.5-2B 及 4 个循环预训练基座）与 16 个 SFT 微调检查点，在严格控制每 token 计算量（matched per-token compute）的条件下检验循环层对显式思维链（CoT）长度与推理准确率的影响。</p></div>
+  <div class="section"><div class="section-label analysis">解读</div><p>结果打破了社区里流传甚广的「循环层在隐空间多想几步，就能自动缩短显式思维链」直觉——当单 token 计算量拉齐时，权重共享本身既不能提升准确率，也无法缩短 CoT 长度，反而是不共享权重的标准独立层模型在准确率与 CoT 简洁度上双双胜出。循环 Transformer 真正成立的价值不在于神奇的「隐式压缩思维」，而在于在固定显存/参数内存预算下通过重复执行换取更高单 token 计算深度（即以算力换显存，而非白嫖免费推理压缩）。</p></div>
+  <div class="section"><div class="section-label impact">影响评估</div><p>这篇受控实验恰好为 2027 年追捧循环架构的团队浇了一盆有价值的冷水——如果业务瓶颈在显存容量与权重搬运带宽（如端侧部署或超大集群内存墙），循环架构收益明确；但若指望仅靠套循环层就减少推理输出 token 费用，选型决策很可能南辕北辙。</p></div>
+  <div class="sources">
+    <div class="label">原文链接</div>
+    <div class="source-links">
+      <a class="source-link" href="https://huggingface.co/papers/2612.45939" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://arxiv.org/abs/2612.45939" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+      <a class="source-link" href="https://github.com/Lankshdj/Loop" target="_blank"><span class="handle">@</span> 查看原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="opportunities">
+  <h2>🌱 刚露头/早期信号</h2>
+  <ul class="opp-list">
+    <li>Bloodlathe：基于 Blood 语言的单图生成带骨骼与程序化动画 3D 游戏角色管线（MIT），可直接供 Claude Code/Codex 驱动并在浏览器预览，但作者自注尚处早期实验、架构变动频繁，且目前仅单源仓库、待外部独立核验 <a href="https://github.com/Sstobo/bloodlathe" target="_blank">→</a></li>
+    <li>unslop-dashboard：面向 Claude Code 的 MIT 开源 UI 美化 Skill，提供单文件设计规范与零依赖 `charts.js`，专门把 Vibe Coding 产出的粗糙前端仪表盘重构为克制专业界面，目前仅单源新仓库、待外部独立实测核验 <a href="https://github.com/yasirnoori/unslop-dashboard" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="watchlist">
+  <h2>🎯 值得关注</h2>
+  <ul class="watch-list">
+    <li>AI 论文审计浪潮实情核查（Science Audit / Audit Science）：针对 X 平台热议的 AI 批量筛查 200 万篇论文风波，独立核查数据显示近 30 天跨平台虽有 14,560 篇论文被 AI 标疑，但实际撤稿或发关切声明的仅 82 篇，对 1,458 篇随机抽检中 86% 无复现异常，生物医学标疑量高主因基数庞大与开放数据比例高，历史撤稿率最高的反而是电子工程与计算机领域（33.97 vs 14.65/万篇），AI 初筛线索不可等同造假定论 <a href="https://x.com/MarcusBuffett/status/2138448637042532678" target="_blank">→</a></li>
+    <li>Addy Osmani &amp; Ben Holmes（Warp）：重构 Coding Agent 验证闭环：两位一线工程负责人总结提升 Agent 代码交付质量的实操经验——果断清理脆弱 Mock 测试（案例中将 340 个冗余测试精简至 122 个并让 CI 提速近 6 倍）、引入 Linter 增量缓存降低等待延迟，并坚持把每一次漏网 Bug 沉淀为永久性属性测试或 verify Skill 护栏 <a href="https://x.com/shao__meng/status/2138543746522272170" target="_blank">→</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  由小赫自动生成 · 数据来源 <a href="https://x.com/i/lists/2029123995598258668">X List</a> · <a href="https://github.com/masiqi/ai-digest">GitHub</a>
+</div>
+</body>
+</html>
