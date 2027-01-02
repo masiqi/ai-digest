@@ -5,8 +5,15 @@
     <link>https://masiqi.github.io/ai-digest/</link>
     <description>每日深度解析AI圈动态，从技术本质到商业影响。数据来源 X List，由小赫自动生成。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 01 Jan 2027 01:12:13 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:53:15 GMT</lastBuildDate>
     <atom:link href="https://masiqi.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>📡 2027/01/02 AI 资讯日报</title>
+      <link>https://masiqi.github.io/ai-digest/daily/2027-01-02.html</link>
+      <guid isPermaLink="true">https://masiqi.github.io/ai-digest/daily/2027-01-02.html</guid>
+      <description>2027 年首个周末，AI 工程界呈现出鲜明的双线张力：一面是两大头部编程与桌面 AI 客户端相继陷入隐私与遥测信任危机——OpenAI Codex Desktop 与 VS Code 扩展被抓包曝出无视关闭开关上传原始 Git Diff，Anthropic 则正式致歉承认向风控商 Sift 误传用户对话标题长达两年半；另一面则是开源与本地优先基础设施全面提速，从 17.9 KiB 纯 C99 无神经网络语音检测、300 KiB QUIC 语音实时传输栈、Ampere 专用纯 C++ 推理引擎，到 482B 音视频大模型单卡 W4A8 本地化与声明式软件工厂规范，开发者正把算力、数据与工作流控...</description>
+      <pubDate>2027-01-02T08:30:00+08:00</pubDate>
+    </item>
     <item>
       <title>📡 2027/01/01 AI 资讯日报</title>
       <link>https://masiqi.github.io/ai-digest/daily/2027-01-01.html</link>
